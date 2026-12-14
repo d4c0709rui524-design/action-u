@@ -762,7 +762,7 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
  .hero{height:auto!important;min-height:0!important}
  .hero .ph{flex:none!important;width:100%!important;height:75vw!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
  .hero .ph img{width:100%!important;height:100%!important;object-fit:cover}
- .hero h1{font-size:19.5vw!important}
+ .hero h1{font-size:18vw;text-align:center;width:100%;max-width:100%}.hero .wrap,.hero .body{min-width:0;max-width:100%}
  .sec{min-height:0!important}
  .phone{height:210px!important;margin-top:-14px!important}
  .pp-fig,.sv-img{height:auto!important;aspect-ratio:16/10}
@@ -1012,7 +1012,14 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
  document.querySelectorAll('.sec').forEach(x=>new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in')}}),{threshold:.15}).observe(x));
  // intro + glow
  const intro=$('intro'),iv=$('iv'),glow=$('glow'),skip=$('skip'),snd=$('snd');let ended=false;
- const prepU=()=>{const u=document.querySelector('.hero h1 .h-u');if(!u)return;u.style.transform='none';const r=u.getBoundingClientRect();u.style.transform='';
+ const fitH1=()=>{const h=document.querySelector('.hero h1');if(!h)return;h.style.removeProperty('font-size');if(innerWidth>900)return;
+   const p=h.parentElement,cs=getComputedStyle(p),av=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+   const a=h.querySelector('.h-a'),u=h.querySelector('.h-u');const sa=a.style.transform,su=u.style.transform;a.style.transform='none';u.style.transform='none';
+   for(let i=0;i<3;i++){const w=u.getBoundingClientRect().right-a.getBoundingClientRect().left;if(w>0)h.style.setProperty('font-size',(parseFloat(getComputedStyle(h).fontSize)*av*.97/w)+'px','important')}
+   a.style.transform=sa;u.style.transform=su};
+ fitH1();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitH1);addEventListener('load',fitH1);
+ {let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;fitH1()}})}
+ const prepU=()=>{fitH1();const u=document.querySelector('.hero h1 .h-u');if(!u)return;u.style.transform='none';const r=u.getBoundingClientRect();u.style.transform='';
    const sc=Math.min(innerWidth*.62/r.width,innerHeight*.5/r.height);
    u.style.setProperty('--ux',(innerWidth/2-(r.left+r.width/2))+'px');u.style.setProperty('--uy',(innerHeight/2-(r.top+r.height/2))+'px');u.style.setProperty('--us',sc)};
  const finish=()=>{if(ended)return;ended=true;document.documentElement.classList.remove('intro-on');skip.style.display='none';snd.style.display='none';

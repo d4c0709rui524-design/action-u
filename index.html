@@ -99,9 +99,9 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{build(
 </style>
 <div id="intro" aria-label="オープニング"><video id="iv" src="video/intro.mp4" muted playsinline preload="auto"></video></div>
 <div id="glow" aria-hidden="true"></div>
-<button id="skip" type="button">スキップ →</button>
+<button id="snd" type="button" aria-pressed="false"><span aria-hidden="true">♪</span> SOUND ON</button><button id="skip" type="button">スキップ →</button>
 
-<style>
+<style>#snd{position:fixed;left:max(4vw,16px);bottom:24px;z-index:102;font:700 13px/1 Archivo,"Noto Sans JP",sans-serif;letter-spacing:.08em;min-height:44px;padding:0 18px;border:1px solid #f4f4f2;background:transparent;color:#f4f4f2;cursor:pointer;display:none;mix-blend-mode:difference}#snd:hover{background:#f4f4f2;color:#0b0b0b;mix-blend-mode:normal}</style><style>
 header{position:sticky;top:0;z-index:20;height:var(--hh);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
 header .wrap{display:flex;align-items:center;gap:20px;height:100%}
 .logo{font-weight:900;font-size:21px;letter-spacing:-.01em;text-decoration:none}
@@ -904,8 +904,8 @@ body.preland .hero h1,body.preland .hero .copy,body.preland .hero .sub2,body.pre
  const dots=[...document.querySelectorAll('#dots a')];const secs=dots.map(a=>document.querySelector(a.getAttribute('href')));
  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const i=secs.indexOf(en.target);dots.forEach((d,k)=>d.classList.toggle('on',k===i))}})},{threshold:.55});secs.forEach(x=>x&&io.observe(x));
  // intro + glow
- const intro=$('intro'),iv=$('iv'),glow=$('glow'),skip=$('skip');let ended=false;
- const finish=()=>{if(ended)return;ended=true;skip.style.display='none';
+ const intro=$('intro'),iv=$('iv'),glow=$('glow'),skip=$('skip'),snd=$('snd');let ended=false;
+ const finish=()=>{if(ended)return;ended=true;skip.style.display='none';snd.style.display='none';
   const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(RMq){intro.classList.add('done');return}
   glow.className='';glow.style.opacity='';void glow.offsetWidth;glow.classList.add('zap');document.body.classList.add('preland');
@@ -913,9 +913,14 @@ body.preland .hero h1,body.preland .hero .copy,body.preland .hero .sub2,body.pre
   setTimeout(()=>{intro.classList.add('done');intro.classList.remove('zap');document.body.classList.remove('land','preland');void document.body.offsetWidth;document.body.classList.add('land')},430);
   setTimeout(()=>{glow.classList.remove('zap');glow.style.opacity=0},1900);
   setTimeout(()=>document.body.classList.remove('land'),2600)};
- const play=()=>{ended=false;intro.classList.remove('done','zap');skip.style.display='';glow.className='';glow.style.opacity=0;iv.currentTime=0;const pr=iv.play();if(pr&&pr.catch)pr.catch(()=>finish());clearTimeout(window.__ivT);window.__ivT=setTimeout(finish,12000)};
+ const arm=()=>{clearTimeout(window.__ivT);window.__ivT=setTimeout(finish,12000)};
+ const play=(withSound)=>{ended=false;intro.classList.remove('done','zap');skip.style.display='';glow.className='';glow.style.opacity=0;iv.currentTime=0;
+  iv.muted=false;iv.volume=.85;const pr=iv.play();
+  const muteFallback=()=>{iv.muted=true;snd.style.display='block';snd.setAttribute('aria-pressed','false');const p2=iv.play();if(p2&&p2.catch)p2.catch(()=>finish())};
+  if(pr&&pr.then)pr.then(()=>{snd.style.display='none'}).catch(muteFallback);arm()};
+ snd.addEventListener('click',()=>{iv.muted=false;iv.volume=.85;iv.currentTime=0;snd.style.display='none';const p=iv.play();if(p&&p.catch)p.catch(()=>{});arm()});
  iv.addEventListener('ended',()=>setTimeout(finish,120));iv.addEventListener('error',finish);skip.addEventListener('click',finish);
- $('replay').addEventListener('click',()=>{window.scrollTo(0,0);play()});
+ $('replay').addEventListener('click',()=>{window.scrollTo(0,0);play(true)});
  if(innerHeight>innerWidth*1.1){iv.src='video/intro-v.mp4'}
  let seen=false;try{seen=sessionStorage.getItem('au-intro')==='1';sessionStorage.setItem('au-intro','1')}catch(e){}
  if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){intro.classList.add('done');skip.style.display='none';ended=true}else play();

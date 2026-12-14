@@ -752,7 +752,7 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",syst
 /* ---- intro: page held at the top; mobile: no costly paint effects ---- */
 html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:none}
 @media(max-width:900px){
- .btn,.btn.o,nav a.cta,.th[aria-selected=true],.tv[aria-selected=true],.pseg button,.pnum button,.nom button,.mb,.pc,.pd,.pp-panel,.wz,.rp,.ft-btn,#works .wi[aria-selected=true]{background-image:none!important;box-shadow:none!important}
+ .btn,.btn.o,nav a.cta,header .cta,.th[aria-selected=true],.tv[aria-selected=true],.pseg button,.pnum button,.nom button,.mb,.pc,.pd,.pp-panel,.wz,.rp,.ft-btn,#works .wi[aria-selected=true]{background-image:none!important;box-shadow:none!important}
  .phone img,.tic,.oic{filter:none!important}
  [aria-selected=true] .tic{filter:invert(1) hue-rotate(180deg)!important}
  #dots{display:none!important}
@@ -760,7 +760,8 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
 /* ---- mobile: layout never depends on the viewport height (no jumps when the toolbar moves) ---- */
 @media(max-width:900px){
  .hero{height:auto!important;min-height:0!important}
- .hero .ph{flex:none!important;height:auto!important;min-height:0!important;aspect-ratio:4/3}
+ .hero .ph{flex:none!important;width:100%!important;height:75vw!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
+ .hero .ph img{width:100%!important;height:100%!important;object-fit:cover}
  .hero h1{font-size:19.5vw!important}
  .sec{min-height:0!important}
  .phone{height:210px!important;margin-top:-14px!important}

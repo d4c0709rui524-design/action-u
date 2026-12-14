@@ -143,7 +143,7 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 </style>
 <section class="hero" id="top">
  <div class="wrap">
-  <h1 class="en">ACTION U</h1>
+  <h1 class="en"><span class="h-a">ACTION</span> <span class="h-u">U</span></h1>
   <div class="body">
    <p class="copy"><span>伝わるデザインを、</span><br><span>論理でつくる。</span></p>
    <p class="sub2">感覚だけに頼らない、クリエイティブ。</p>
@@ -230,24 +230,24 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
    <article class="pd" style="--c:var(--cyan)">
     <div>
      <div class="tag"><i></i>語学 × コミュニケーション</div>
-     <h3 class="lg"><img src="img/app/vavel.png" alt="" class="appic">VAVEL</h3>
+     <h3 class="lg"><img loading="lazy" decoding="async" src="img/app/vavel.png" alt="" class="appic">VAVEL</h3>
      <p class="catch">世界と話すたび、言葉が身につく。</p>
      <p class="d">自分の言葉で、世界の友だちと。毎日の会話が、そのまま語学学習になるメッセージアプリ。12言語に対応。</p>
      <span class="st">App Store 審査中</span>
      <div class="acts"><button class="btn s" type="button" data-g="vavel">アプリ画面を見る</button><button class="btn s o" type="button" data-prod="vavel"><span class="t2">サービスについて</span><span class="t3">詳しく見る →</span></button></div>
     </div>
-    <button class="phone" type="button" data-g="vavel" aria-label="VAVELの画面を見る"><img src="img/sc/vavel-3.png" alt="VAVELのトーク一覧"></button>
+    <button class="phone" type="button" data-g="vavel" aria-label="VAVELの画面を見る"><img loading="lazy" decoding="async" src="img/sc/vavel-3.png" alt="VAVELのトーク一覧"></button>
    </article>
    <article class="pd" style="--c:var(--yel)">
     <div>
      <div class="tag"><i></i>アルバイト × 業務支援</div>
-     <h3 class="lg"><img src="img/app/kiite.png" alt="" class="appic">Kiite</h3>
+     <h3 class="lg"><img loading="lazy" decoding="async" src="img/app/kiite.png" alt="" class="appic">Kiite</h3>
      <p class="catch">わからないを、聞ける安心に。</p>
      <p class="d">新人の「これ、どうするんだっけ？」をその場で解決。お店の知識を、いつでも聞けるアプリ。</p>
      <span class="st">App Store 公開準備中</span>
      <div class="acts"><button class="btn s" type="button" data-g="kiite">アプリ画面を見る</button><button class="btn s o" type="button" data-prod="kiite"><span class="t2">サービスについて</span><span class="t3">詳しく見る →</span></button></div>
     </div>
-    <button class="phone" type="button" data-g="kiite" aria-label="Kiiteの画面を見る"><img src="img/sc/kiite-2.png" alt="Kiiteのホーム画面"></button>
+    <button class="phone" type="button" data-g="kiite" aria-label="Kiiteの画面を見る"><img loading="lazy" decoding="async" src="img/sc/kiite-2.png" alt="Kiiteのホーム画面"></button>
    </article>
   </div>
  </div>
@@ -408,7 +408,7 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 <section class="sec" id="news">
  <div class="wrap">
   <div class="ix"><i></i>08 / 10</div><div class="hd"><h2 class="en">News</h2><p>お知らせと、社内のプロジェクトの記事。</p></div>
-  <div class="nwg"><div class="nl" id="nw"></div><figure class="deco" aria-hidden="true"><img src="img/kit/ty-u.jpg" alt=""></figure></div>
+  <div class="nwg"><div class="nl" id="nw"></div><figure class="deco" aria-hidden="true"><img loading="lazy" decoding="async" src="img/kit/ty-u.jpg" alt=""></figure></div>
  </div>
 </section>
 
@@ -723,11 +723,35 @@ footer .ft{display:block;padding-block:clamp(40px,7vw,88px) 24px}
 .ft-bot button,.ft-bot a{all:unset;cursor:pointer;font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;color:#d6d6d2}
 .ft-bot button:hover,.ft-bot a:hover{color:#fff;text-decoration:underline}
 footer{overflow:hidden}
+/* ---- landing continues the film: the U comes back out of the white ---- */
+.hero h1 .h-u,.hero h1 .h-a{display:inline-block}
+body.land .hero h1{animation:none!important;clip-path:none!important;opacity:1!important}
+body.land .hero h1 .h-u{animation:landU 1.05s cubic-bezier(.65,0,.2,1) both;transform-origin:50% 55%}
+body.land .hero h1 .h-a{animation:landUp .8s .55s cubic-bezier(.22,1,.36,1) both}
+body.land .hero .copy{animation-delay:.7s!important}
+body.land .hero .sub2,body.land .hero .desc{animation-delay:.8s!important}
+body.land .hero .ctas{animation-delay:.88s!important}
+body.land .hero .hsv{animation-delay:.95s!important}
+body.land .hero .ph{animation-delay:.6s!important}
+@keyframes landU{0%{opacity:0;transform:translate(var(--ux,0),var(--uy,0)) scale(var(--us,1))}12%{opacity:1}100%{opacity:1;transform:none}}
+@media(max-width:900px){@keyframes landPh{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}}
+/* ---- mobile: lighter scrolling, every button visible ---- */
+@media(max-width:900px){
+ header,#bcta{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ header{background:var(--bg)!important}#bcta{background:color-mix(in srgb,var(--bg) 97%,transparent)!important}
+ .pd .acts [data-g]{display:inline-flex!important}
+ .pd .acts [data-prod]{background-color:var(--bg)!important;color:var(--ink)!important}
+ .phone img{filter:drop-shadow(0 14px 16px #0002)}
+ .sec{padding-bottom:104px!important}
+ html{scroll-padding-bottom:84px}
+}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif}
 /* tactile details: letterpress papers (AI-generated textures) */
 @media (prefers-color-scheme:light){
- .btn:not(.o):not(:hover),nav a.cta,.th[aria-selected=true],.tv[aria-selected=true],.pseg button[aria-selected=true],.pnum button[aria-current=true],.nom button[aria-checked=true],.wi[aria-selected=true],#wlist .wi[aria-selected=true]{background-color:#121212;background-image:url(img/kit/tex-black.jpg);background-size:256px}
+ .btn:not(.o):not(:hover),nav a.cta,.th[aria-selected=true],.tv[aria-selected=true],.pseg button[aria-selected=true],.pnum button[aria-current=true],.nom button[aria-checked=true]{background-color:#121212;background-image:url(img/kit/tex-black.jpg);background-size:256px}
  .btn:not(.o),nav a.cta{box-shadow:inset 0 1px 0 #ffffff17,0 1px 0 #0000001f}
  .btn.o:not(:hover){background-image:url(img/kit/tex-paper.jpg);background-size:256px}
+ #works .wi[aria-selected=true]{background-color:#f2f2ef;background-image:url(img/kit/tex-paper.jpg);background-size:256px;color:#101010}
  .mb,.pc,.pd,.pp-panel,.wz,.rp{background-image:url(img/kit/tex-paper.jpg);background-size:256px}
 }
 .ft-btn{background:#f4f4f1 url(img/kit/tex-paper.jpg) 0 0/256px}.ft-btn:hover{background:transparent}
@@ -834,7 +858,7 @@ footer{overflow:hidden}
  const PC=['var(--red)','var(--yel)','var(--red)','var(--yel)','var(--cyan)','var(--ink)'];
  pt.innerHTML=PI.map((x,i)=>`<button class="tv" role="tab" type="button" id="pt${i}" aria-selected="${i?'false':'true'}" tabindex="${i?-1:0}" style="--c:${PC[i]}"><i></i>${esc(x.t)}<small>${esc(x.sym.split(' ')[1]||'')}</small></button>`).join('');
  const selP=i=>{[...pt.children].forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});const x=PI[i];
-  pp.innerHTML=`<figure class="pp-fig fade"><img src="img/phil-${i+1}.jpg" alt="${esc(x.t)}のイメージ"><figcaption><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${x.svg}</svg></figcaption></figure><div class="pp-txt fade"><span class="sym">${esc(x.sym)}</span><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p><button class="btn o s" type="button" id="pmore">なぜ・どうやって？ を見る</button><div class="pn"><button class="btn o s" type="button" id="pprev">← 前へ</button><span style="font:800 14px Archivo,sans-serif">0${i+1} / 06</span><button class="btn s" type="button" id="pnext">次へ →</button></div></div>`;
+  pp.innerHTML=`<figure class="pp-fig fade"><img loading="lazy" decoding="async" src="img/phil-${i+1}.jpg" alt="${esc(x.t)}のイメージ"><figcaption><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${x.svg}</svg></figcaption></figure><div class="pp-txt fade"><span class="sym">${esc(x.sym)}</span><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p><button class="btn o s" type="button" id="pmore">なぜ・どうやって？ を見る</button><div class="pn"><button class="btn o s" type="button" id="pprev">← 前へ</button><span style="font:800 14px Archivo,sans-serif">0${i+1} / 06</span><button class="btn s" type="button" id="pnext">次へ →</button></div></div>`;
   $('pnum').innerHTML=PI.map((_,k)=>`<button type="button" aria-current="${k===i}" aria-label="${k+1}番目">0${k+1}</button>`).join('');
   $('pprev').onclick=()=>selP((i+5)%6);$('pnext').onclick=()=>selP((i+1)%6);
   $('pmore').onclick=()=>{db.innerHTML=`<div class="prof"><div class="l"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.5" style="width:120px;height:120px" aria-hidden="true">${x.svg}</svg><div class="n" style="font-size:clamp(24px,3vw,34px);line-height:1.35">${esc(x.t)}</div><div class="ro" style="font-style:italic">${esc(x.sym)}</div></div><div class="rt"><h4>なぜ、こだわるのか</h4><p>${esc(x.why)}</p><h4>具体的にしていること</h4><ul>${x.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div></div>`;open('こだわり',x.sym)}};
@@ -848,9 +872,9 @@ footer{overflow:hidden}
   {en:'UI Review',ja:'UI提案・改善',pick:'UI提案・改善',c:'var(--red)',img:'img/proc-3.jpg',h:'今ある画面を、もっと伝わる画面に。',p:'すでにあるWebサイトやアプリの画面を見直し、どこで迷うか・なぜ伝わらないかを洗い出して、改善案と試作画面でお返しします。つくり直す前の相談にも使えます。',list:['画面・導線の診断','改善ポイントのレポート','改善案のデザイン','動く試作画面','優先順位づけ','開発チームへの引き継ぎ'],price:'内容に合わせてご相談'}
  ];
  const st=$('stabs'),sp=$('spanel');
- st.innerHTML=SV.map((x,i)=>`<button class="th" role="tab" type="button" aria-selected="${i?'false':'true'}" tabindex="${i?-1:0}" style="--c:${x.c}"><img class="tic" src="img/kit/${['icon-web','icon-app','icon-ux'][i]}.png" alt=""><b>${x.en}</b><span>${x.ja}</span></button>`).join('');
+ st.innerHTML=SV.map((x,i)=>`<button class="th" role="tab" type="button" aria-selected="${i?'false':'true'}" tabindex="${i?-1:0}" style="--c:${x.c}"><img loading="lazy" decoding="async" class="tic" src="img/kit/${['icon-web','icon-app','icon-ux'][i]}.png" alt=""><b>${x.en}</b><span>${x.ja}</span></button>`).join('');
  const selS=i=>{[...st.children].forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});const x=SV[i];
-  sp.innerHTML=`<div class="sv-img fade"><img src="${x.img}" alt="${esc(x.ja)}の制作イメージ"></div><div class="sv-txt fade"><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p><ul class="dl">${x.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><details class="ml"><summary>具体的な制作内容</summary><ul>${x.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></details><div class="pr">料金の目安　${x.price}</div><div class="acts"><a class="btn" href="#contact" data-pick="${esc(x.pick)}">${esc(x.ja)}を相談する <span class="ar">→</span></a></div></div>`};
+  sp.innerHTML=`<div class="sv-img fade"><img loading="lazy" decoding="async" src="${x.img}" alt="${esc(x.ja)}の制作イメージ"></div><div class="sv-txt fade"><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p><ul class="dl">${x.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><details class="ml"><summary>具体的な制作内容</summary><ul>${x.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></details><div class="pr">料金の目安　${x.price}</div><div class="acts"><a class="btn" href="#contact" data-pick="${esc(x.pick)}">${esc(x.ja)}を相談する <span class="ar">→</span></a></div></div>`};
  st.addEventListener('click',e=>{const b=e.target.closest('.th');if(b)selS([...st.children].indexOf(b))});tabs(st,selS);selS(0);
 
  // products detail
@@ -867,9 +891,9 @@ footer{overflow:hidden}
   {k:'trace',lg:'img/app/trace.png',t:'TRACE',h:'撮りたい構図を、直感的に再現する。',roles:['Concept','UI/UX','iOS App'],kind:'自社アプリ',sub:'構図再現カメラアプリ',img:'img/trace.jpg',th:'img/sc/trace-2.jpg',n:4,p:'「好きな写真を、撮影の設計図に。」お手本の写真をカメラ映像に半透明で重ね、位置・大きさ・濃さを指で合わせて撮影。撮った後は、お手本と左右スライダーで見比べられます。iOSアプリとして開発中。'}
  ];
  const wl=$('wlist'),wm=$('wmain');
- wl.innerHTML=WK.map((x,i)=>`<button class="wi" role="tab" type="button" aria-selected="${i?'false':'true'}" tabindex="${i?-1:0}"><img src="${x.th}" alt=""><span><b>${x.lg?`<img src="${x.lg}" alt="" class="wlg">`:''}<span>${esc(x.t)}</span></b><small>${esc(x.sub)}</small></span><em>${esc(x.kind)}</em></button>`).join('');
+ wl.innerHTML=WK.map((x,i)=>`<button class="wi" role="tab" type="button" aria-selected="${i?'false':'true'}" tabindex="${i?-1:0}"><img loading="lazy" decoding="async" src="${x.th}" alt=""><span><b>${x.lg?`<img loading="lazy" decoding="async" src="${x.lg}" alt="" class="wlg">`:''}<span>${esc(x.t)}</span></b><small>${esc(x.sub)}</small></span><em>${esc(x.kind)}</em></button>`).join('');
  const selW=i=>{[...wl.children].forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});const x=WK[i];
-  wm.innerHTML=`<button class="fig fade" type="button" data-g="${x.k}"><img src="${x.img}" alt="${esc(x.t)}"><span>${x.n?`${x.k==='trace'?'画面イメージを見る':'実際の画面を見る'}（${x.n}枚）`:'イメージを見る'}</span></button><div class="meta fade"><h3>${esc(x.t)}</h3><span class="k">${esc(x.kind)}</span><b style="font-size:15px">${esc(x.sub)}</b></div><p class="wh fade">${esc(x.h)}</p><p class="fade">${esc(x.p)}</p><div class="roles fade">${x.roles.map(r=>`<span>${esc(r)}</span>`).join('')}</div>${x.url?`<a class="btn s o wurl fade" href="${x.url}" target="_blank" rel="noopener">公開中のサイトを見る ↗</a>`:''}`};
+  wm.innerHTML=`<button class="fig fade" type="button" data-g="${x.k}"><img loading="lazy" decoding="async" src="${x.img}" alt="${esc(x.t)}"><span>${x.n?`${x.k==='trace'?'画面イメージを見る':'実際の画面を見る'}（${x.n}枚）`:'イメージを見る'}</span></button><div class="meta fade"><h3>${esc(x.t)}</h3><span class="k">${esc(x.kind)}</span><b style="font-size:15px">${esc(x.sub)}</b></div><p class="wh fade">${esc(x.h)}</p><p class="fade">${esc(x.p)}</p><div class="roles fade">${x.roles.map(r=>`<span>${esc(r)}</span>`).join('')}</div>${x.url?`<a class="btn s o wurl fade" href="${x.url}" target="_blank" rel="noopener">公開中のサイトを見る ↗</a>`:''}`};
  wl.addEventListener('click',e=>{const b=e.target.closest('.wi');if(b)selW([...wl.children].indexOf(b))});tabs(wl,selW);selW(0);
 
  // preload images
@@ -886,7 +910,7 @@ footer{overflow:hidden}
  const sps=$('steps'),stp=$('stp');let cs=0;
  sps.innerHTML=PROC.map(([en,ja],i)=>`<button class="sp" role="tab" type="button" aria-selected="${i?'false':'true'}" tabindex="${i?-1:0}"><b>0${i+1}</b><span>${en}</span><em>${ja}</em></button>`).join('');
  const selC=i=>{cs=(i+PROC.length)%PROC.length;[...sps.children].forEach((b,k)=>{b.setAttribute('aria-selected',k===cs);b.tabIndex=k===cs?0:-1;b.classList.toggle('done',k<cs)});const [en,ja,pu,tx,doing,out]=PROC[cs];
-  stp.innerHTML=`<div class="fade"><div class="num">0${cs+1}<small>/06</small></div><h3>${en}</h3><div class="ja">${ja}　<span class="pu">${pu}</span></div><p>${tx}</p><div class="out"><div><small>すること</small>${doing}</div><div><small>できるもの</small>${out}</div></div></div><figure class="fig fade"><img src="img/proc-${cs+1}.jpg" alt="${ja}の工程のイメージ"><figcaption><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${FIG[cs]}</svg>0${cs+1} ${en}</figcaption></figure>`;
+  stp.innerHTML=`<div class="fade"><div class="num">0${cs+1}<small>/06</small></div><h3>${en}</h3><div class="ja">${ja}　<span class="pu">${pu}</span></div><p>${tx}</p><div class="out"><div><small>すること</small>${doing}</div><div><small>できるもの</small>${out}</div></div></div><figure class="fig fade"><img loading="lazy" decoding="async" src="img/proc-${cs+1}.jpg" alt="${ja}の工程のイメージ"><figcaption><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${FIG[cs]}</svg>0${cs+1} ${en}</figcaption></figure>`;
   $('sprev').disabled=cs===0;$('snext').textContent=cs===PROC.length-1?'相談する →':'次の工程 →'};
  sps.addEventListener('click',e=>{const b=e.target.closest('.sp');if(b)selC([...sps.children].indexOf(b))});tabs(sps,selC);
  $('sprev').onclick=()=>selC(cs-1);$('snext').onclick=()=>{if(cs===PROC.length-1){location.hash='#contact';return}selC(cs+1)};selC(0);
@@ -911,14 +935,14 @@ footer{overflow:hidden}
  // team
  $('team').innerHTML=TEAM.map((m,i)=>`<button class="mb" type="button" data-m="${i}" style="--c:${m.c}">${m.img?`<span class="pt ph"><img src="${m.img}" alt="${esc(m.n)}" loading="lazy"><span>${m.r}</span><i></i></span>`:`<span class="pt">${m.r}<i></i></span>`}<span class="tx"><span class="n">${esc(m.n)}</span><span class="d">${esc(m.d)}</span></span></button>`).join('');
  document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=TEAM[+b.dataset.m];
-  db.innerHTML=`<div class="prof"><div class="l">${m.img?`<img src="${m.img}" alt="${esc(m.n)}" style="width:100%;max-width:280px;aspect-ratio:1;object-fit:cover;margin-bottom:18px">`:''}<div class="r">${m.r}</div><div class="n">${esc(m.n)}</div>${m.ro?`<div class="ro en">${esc(m.ro)}</div>`:''}<div class="ro" style="margin-top:6px">${esc(m.un)}</div></div><div class="rt"><h4>${esc(m.d)}</h4><p>${esc(m.about)}</p>${m.list.length>1?`<h4>経歴</h4><ul>${m.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></div>`;open(m.r,m.d)});
+  db.innerHTML=`<div class="prof"><div class="l">${m.img?`<img loading="lazy" decoding="async" src="${m.img}" alt="${esc(m.n)}" style="width:100%;max-width:280px;aspect-ratio:1;object-fit:cover;margin-bottom:18px">`:''}<div class="r">${m.r}</div><div class="n">${esc(m.n)}</div>${m.ro?`<div class="ro en">${esc(m.ro)}</div>`:''}<div class="ro" style="margin-top:6px">${esc(m.un)}</div></div><div class="rt"><h4>${esc(m.d)}</h4><p>${esc(m.about)}</p>${m.list.length>1?`<h4>経歴</h4><ul>${m.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></div>`;open(m.r,m.d)});
 
  // contact wizard
  const FORM='https://docs.google.com/forms/d/e/1FAIpQLSendqvqKUcRB1zrZBHTU6QPXP_VnwK5zs40tBhArLrpimMmag/formResponse',wz=$('wz');const S={kinds:[],msg:'',bud:'未定・相談したい',due:'未定',nm:'',org:'',em:''};let step=0;
  const KINDS=['Webサイト','アプリUI','UI提案・改善','Kiiteの導入','まだ決まっていない'];
  const bar=i=>`<div class="sn">${[0,1,2].map(k=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><div class="sl">STEP 0${i+1} / 03</div>`;
  const render=()=>{
-  if(step===0)wz.innerHTML=`${bar(0)}<h3>どんなことをお考えですか？</h3><p class="hint">まだ具体的に決まっていなくても大丈夫です。複数選べます。</p><div class="opts">${KINDS.map((k,ki)=>`<label class="opt"><input type="checkbox" name="k" value="${k}" ${S.kinds.includes(k)?'checked':''}><img class="oic" src="${['img/kit/icon-web.png','img/kit/icon-app.png','img/kit/icon-ux.png','img/app/kiite.png','img/kit/icon-talk.png'][ki]}" alt="">${k}</label>`).join('')}</div><p class="err" id="er"></p><div class="acts"><span></span><button class="btn" type="button" id="nx">次へ →</button></div>`;
+  if(step===0)wz.innerHTML=`${bar(0)}<h3>どんなことをお考えですか？</h3><p class="hint">まだ具体的に決まっていなくても大丈夫です。複数選べます。</p><div class="opts">${KINDS.map((k,ki)=>`<label class="opt"><input type="checkbox" name="k" value="${k}" ${S.kinds.includes(k)?'checked':''}><img loading="lazy" decoding="async" class="oic" src="${['img/kit/icon-web.png','img/kit/icon-app.png','img/kit/icon-ux.png','img/app/kiite.png','img/kit/icon-talk.png'][ki]}" alt="">${k}</label>`).join('')}</div><p class="err" id="er"></p><div class="acts"><span></span><button class="btn" type="button" id="nx">次へ →</button></div>`;
   if(step===1)wz.innerHTML=`${bar(1)}<h3>どんな内容ですか？</h3><p class="hint">わかる範囲で大丈夫です。</p><div class="fl"><label class="f">作りたいもの・ご相談内容<textarea id="msg" placeholder="例：カフェの新メニューのInstagram投稿画像を毎月4枚お願いしたい">${esc(S.msg)}</textarea></label><div class="row"><label class="f">ご予算の目安<select id="bud">${['未定・相談したい','50〜70万円','70〜100万円','100〜200万円','200万円以上'].map(o=>`<option ${o===S.bud?'selected':''}>${o}</option>`).join('')}</select></label><label class="f">希望の時期<select id="due">${['未定','1か月以内','1〜3か月','3か月以上先'].map(o=>`<option ${o===S.due?'selected':''}>${o}</option>`).join('')}</select></label></div></div><p class="err" id="er"></p><div class="acts"><button class="btn o" type="button" id="bk">← 戻る</button><button class="btn" type="button" id="nx">次へ →</button></div>`;
   if(step===2)wz.innerHTML=`${bar(2)}<h3>ご連絡先を教えてください</h3><p class="hint">いただいた情報は、ご相談への返信にのみ使います。</p><div class="fl"><div class="row"><label class="f">お名前<input class="t" id="nm" autocomplete="name" value="${esc(S.nm)}"></label><label class="f">会社・団体・店舗名<input class="t" id="org" autocomplete="organization" value="${esc(S.org)}"></label></div><label class="f">返信先メールアドレス<input class="t" id="em" type="email" inputmode="email" autocomplete="email" placeholder="example@mail.com" value="${esc(S.em)}"></label></div><p class="err" id="er"></p><div class="acts"><button class="btn o" type="button" id="bk">← 戻る</button><button class="btn" type="button" id="nx">この内容で送信する →</button></div>`;
   if(step===3){wz.innerHTML=`<div class="done">${bar(2)}<h3>送信しています…</h3></div>`;
@@ -957,12 +981,15 @@ footer{overflow:hidden}
  document.querySelectorAll('.sec').forEach(x=>new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in')}}),{threshold:.15}).observe(x));
  // intro + glow
  const intro=$('intro'),iv=$('iv'),glow=$('glow'),skip=$('skip'),snd=$('snd');let ended=false;
+ const prepU=()=>{const u=document.querySelector('.hero h1 .h-u');if(!u)return;u.style.transform='none';const r=u.getBoundingClientRect();u.style.transform='';
+   const sc=Math.min(innerWidth*.62/r.width,innerHeight*.5/r.height);
+   u.style.setProperty('--ux',(innerWidth/2-(r.left+r.width/2))+'px');u.style.setProperty('--uy',(innerHeight/2-(r.top+r.height/2))+'px');u.style.setProperty('--us',sc)};
  const finish=()=>{if(ended)return;ended=true;skip.style.display='none';snd.style.display='none';
   const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(RMq){intro.classList.add('done');return}
   glow.className='';glow.style.opacity='';void glow.offsetWidth;glow.classList.add('zap');document.body.classList.add('preland');
   intro.classList.add('zap');
-  setTimeout(()=>{intro.classList.add('done');intro.classList.remove('zap');document.body.classList.remove('land','preland');void document.body.offsetWidth;document.body.classList.add('land')},430);
+  setTimeout(()=>{intro.classList.add('done');intro.classList.remove('zap');document.body.classList.remove('land','preland');void document.body.offsetWidth;prepU();document.body.classList.add('land')},430);
   setTimeout(()=>{glow.classList.remove('zap');glow.style.opacity=0},1900);
   setTimeout(()=>document.body.classList.remove('land'),2600)};
  const arm=()=>{clearTimeout(window.__ivT);window.__ivT=setTimeout(finish,12000)};

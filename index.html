@@ -747,6 +747,14 @@ body.preland .hero h1{opacity:1!important}body.preland .hero h1 .h-a{opacity:0}b
  html{scroll-padding-bottom:84px}
 }
 body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif}
+/* ---- intro: page held at the top; mobile: no costly paint effects ---- */
+html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:none}
+@media(max-width:900px){
+ .btn,.btn.o,nav a.cta,.th[aria-selected=true],.tv[aria-selected=true],.pseg button,.pnum button,.nom button,.mb,.pc,.pd,.pp-panel,.wz,.rp,.ft-btn,#works .wi[aria-selected=true]{background-image:none!important;box-shadow:none!important}
+ .phone img,.tic,.oic{filter:none!important}
+ [aria-selected=true] .tic{filter:invert(1) hue-rotate(180deg)!important}
+ #dots{display:none!important}
+}
 /* tactile details: letterpress papers (AI-generated textures) */
 @media (prefers-color-scheme:light){
  .btn:not(.o):not(:hover),nav a.cta,.th[aria-selected=true],.tv[aria-selected=true],.pseg button[aria-selected=true],.pnum button[aria-current=true],.nom button[aria-checked=true]{background-color:#121212;background-image:url(img/kit/tex-black.jpg);background-size:256px}
@@ -985,7 +993,7 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",syst
  const prepU=()=>{const u=document.querySelector('.hero h1 .h-u');if(!u)return;u.style.transform='none';const r=u.getBoundingClientRect();u.style.transform='';
    const sc=Math.min(innerWidth*.62/r.width,innerHeight*.5/r.height);
    u.style.setProperty('--ux',(innerWidth/2-(r.left+r.width/2))+'px');u.style.setProperty('--uy',(innerHeight/2-(r.top+r.height/2))+'px');u.style.setProperty('--us',sc)};
- const finish=()=>{if(ended)return;ended=true;skip.style.display='none';snd.style.display='none';
+ const finish=()=>{if(ended)return;ended=true;document.documentElement.classList.remove('intro-on');skip.style.display='none';snd.style.display='none';
   const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(RMq){intro.classList.add('done');return}
   glow.className='';glow.style.opacity='';void glow.offsetWidth;glow.classList.add('zap');prepU();document.body.classList.add('preland');
@@ -994,11 +1002,13 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",syst
   setTimeout(()=>{glow.classList.remove('zap');glow.style.opacity=0},1900);
   setTimeout(()=>document.body.classList.remove('land'),2600)};
  const arm=()=>{clearTimeout(window.__ivT);window.__ivT=setTimeout(finish,12000)};
- const play=(withSound)=>{ended=false;intro.classList.remove('done','zap');skip.style.display='';glow.className='';glow.style.opacity=0;iv.currentTime=0;
+ const play=(withSound)=>{ended=false;document.documentElement.classList.add('intro-on');window.scrollTo(0,0);intro.classList.remove('done','zap');skip.style.display='';glow.className='';glow.style.opacity=0;iv.currentTime=0;
   iv.muted=false;iv.volume=.85;const pr=iv.play();
   const muteFallback=()=>{iv.muted=true;snd.style.display='grid';snd.style.placeItems='center';snd.setAttribute('aria-pressed','false');const p2=iv.play();if(p2&&p2.catch)p2.catch(()=>finish())};
   if(pr&&pr.then)pr.then(()=>{snd.style.display='none'}).catch(muteFallback);arm()};
  snd.addEventListener('click',()=>{iv.muted=false;iv.volume=.85;iv.currentTime=0;snd.style.display='none';const p=iv.play();if(p&&p.catch)p.catch(()=>{});arm()});
+ ['wheel','touchmove'].forEach(ev=>intro.addEventListener(ev,()=>{if(!ended)finish()},{passive:true}));
+ addEventListener('keydown',e=>{if(!ended&&['ArrowDown','PageDown',' ','Escape'].includes(e.key))finish()});
  iv.addEventListener('ended',()=>setTimeout(finish,120));iv.addEventListener('error',finish);skip.addEventListener('click',finish);
  $('replay').addEventListener('click',()=>{window.scrollTo(0,0);play(true)});
  if(innerHeight>innerWidth*1.1){iv.src='video/intro-v.mp4'}

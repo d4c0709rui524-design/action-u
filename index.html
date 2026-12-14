@@ -16,7 +16,7 @@
 <meta name="claude:search" content="東京理科大学発の会社ACTION Uのサイト。「伝わるデザインを、論理でつくる。」を理念に、自社アプリVAVEL・Kiiteと、Web制作・アプリUIデザイン・UI提案の受託を紹介。開くとロゴが数学の図形から組み上がるオープニング動画と画面の縁が光る演出。理念・サービスはタブで切り替え、実績はギャラリー、制作過程はステップ表示、相談は3ステップのフォーム。白黒に赤・黄・水色のスイス・スタイル。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital@1&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#0f0f0f);--paper:light-dark(#ffffff,#171717);--ink:light-dark(#0b0b0b,#f2f2ef);--mute:light-dark(#5c5c5a,#a3a3a0);--line:light-dark(#0b0b0b14,#ffffff1c);--tx:light-dark(#333333,#d6d6d2);--ease:cubic-bezier(.22,1,.36,1);--red:#ff2020;--yel:#ffd600;--cyan:#28cbef;--hh:64px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -57,27 +57,6 @@ img{max-width:100%;display:block}a{color:inherit}button{font:inherit;color:inher
 </style>
 </head>
 <body>
-<canvas id="sun" aria-hidden="true"></canvas>
-<style>#sun{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:-1;mix-blend-mode:multiply;filter:blur(4px);opacity:0;transition:opacity 2.4s ease}#sun.on{opacity:.9}@media (prefers-color-scheme:dark){#sun{display:none}}</style>
-<script>(()=>{const cv=document.getElementById('sun');if(!cv||matchMedia('(prefers-color-scheme: dark)').matches)return;const g=cv.getContext('2d');const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,Q=.25,trees=[];
-function build(){W=innerWidth;H=innerHeight;cv.width=Math.ceil(W*Q);cv.height=Math.ceil(H*Q);let sd=21;const r=()=>{sd=sd*16807%2147483647;return sd/2147483647};trees=[];const m=Math.max(Math.min(W,H),560),mob=W<900;
-const roots=mob?[[-.2,-.1,1.25],[.8,-.14,1.75],[1.15,.6,-2.7]]:[[-.1,-.22,1.2],[.36,-.28,1.7],[.86,-.24,1.5],[1.08,.7,-2.7],[-.12,1.15,-1.5]];
-roots.forEach(([nx,ny,a],ti)=>{const segs=[],leaves=[];const grow=(x0,y0,a,len,w,d)=>{const x1=x0+Math.cos(a)*len,y1=y0+Math.sin(a)*len;segs.push([x0,y0,x1,y1,w]);if(d<=2){const n=d<=1?10:5;for(let i=0;i<n;i++){const u=r();const sz=m*(.013+r()*.014);leaves.push([x0+(x1-x0)*u+(r()-.5)*len*.55,y0+(y1-y0)*u+(r()-.5)*len*.55,r()*3.14,sz*(1.3+r()*.6),sz*(.55+r()*.25),r()*6.28,d])}}if(d>0){const k=r()<.3?3:2;for(let i=0;i<k;i++)grow(x1,y1,a+(i-(k-1)/2)*(.45+r()*.35)+(r()-.5)*.25,len*(.68+r()*.12),w*.66,d-1)}};
-grow(nx*W,ny*H,a,m*(.34+r()*.1),m*.02,mob?5:6);trees.push({segs,leaves,rx:nx*W,ry:ny*H,ph:ti*1.7})})}
-function draw(ms){const t=ms/1000,e=.5+.5*Math.sin(t/45);g.setTransform(1,0,0,1,0,0);g.fillStyle='#f6f4ef';g.fillRect(0,0,cv.width,cv.height);
-const sk=-.3+.6*e,st=.95+.2*e;g.setTransform(Q,0,0,Q,0,0);g.transform(1,0,sk,st,-sk*H*.1,0);g.fillStyle=g.strokeStyle='rgb(228,230,237)';g.lineCap='round';
-trees.forEach(tr=>{const sw=Math.sin(t*1.1+tr.ph)*.018+Math.sin(t*2.3+tr.ph*2)*.006;g.save();g.translate(tr.rx,tr.ry);g.rotate(sw);g.translate(-tr.rx,-tr.ry);
-tr.segs.forEach(s=>{g.lineWidth=s[4];g.beginPath();g.moveTo(s[0],s[1]);g.lineTo(s[2],s[3]);g.stroke()});
-g.beginPath();tr.leaves.forEach(l=>{const f=Math.sin(t*2.6+l[5])*(l[6]<=1?3:1.5),cx=l[0]+f,cy=l[1]+f*.6,ro=l[2]+Math.sin(t*1.9+l[5])*.12;g.moveTo(cx+Math.cos(ro)*l[3],cy+Math.sin(ro)*l[3]);g.ellipse(cx,cy,l[3],l[4],ro,0,6.2832)});g.fill();g.restore()});
-g.setTransform(Q,0,0,Q,0,0);g.fillStyle='#fffefb';g.shadowColor='#fffefb';g.shadowBlur=26*Q*4;
-RECTS.forEach(r=>{const p=Math.min(40,r[3]*.6+14);g.beginPath();g.roundRect(r[0]-p,r[1]-p*.8,r[2]+p*2,r[3]+p*1.6,p);g.fill()});g.shadowBlur=0}
-let RECTS=[];const SEL='h1,h2,h3,h4,p,li,label,figcaption,dt,dd,th,td,.btn,.copy,.desc';
-function scan(){const out=[];document.querySelectorAll(SEL).forEach(el=>{if(out.length>140)return;const r=el.getBoundingClientRect();if(r.width<4||r.height<4||r.bottom<-60||r.top>H+60||r.right<0||r.left>W)return;if(el.closest('#intro'))return;out.push([r.left,r.top,r.width,r.height])});RECTS=out}
-let sq=0;const qs=()=>{if(sq)return;sq=requestAnimationFrame(()=>{sq=0;scan();if(RM)draw(performance.now())})};addEventListener('scroll',qs,{passive:true});setInterval(scan,700);
-let last=-1e9;const loop=ms=>{if(!document.hidden&&ms-last>42){draw(ms);last=ms}requestAnimationFrame(loop)};
-build();scan();draw(0);requestAnimationFrame(()=>cv.classList.add('on'));if(!RM)requestAnimationFrame(loop);
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{build();draw(performance.now())},150)})})();</script>
-
 <style>
 @property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
 #intro{position:fixed;inset:0;z-index:100;background:#fafafa;display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
@@ -99,7 +78,7 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{build(
 </style>
 <div id="intro" aria-label="オープニング"><video id="iv" src="video/intro.mp4" muted playsinline preload="auto"></video></div>
 <div id="glow" aria-hidden="true"></div>
-<button id="snd" type="button" aria-pressed="false"><span aria-hidden="true">♪</span> SOUND ON</button><button id="skip" type="button">スキップ →</button>
+<button id="snd" type="button" aria-pressed="false"><span aria-hidden="true">♪</span><b style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">サウンドをオンにする</b></button><button id="skip" type="button">スキップ →</button>
 
 <style>#snd{position:fixed;left:max(4vw,16px);bottom:24px;z-index:102;font:700 13px/1 Archivo,"Noto Sans JP",sans-serif;letter-spacing:.08em;min-height:44px;padding:0 18px;border:1px solid #f4f4f2;background:transparent;color:#f4f4f2;cursor:pointer;display:none;mix-blend-mode:difference}#snd:hover{background:#f4f4f2;color:#0b0b0b;mix-blend-mode:normal}</style><style>
 header{position:sticky;top:0;z-index:20;height:var(--hh);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
@@ -695,9 +674,72 @@ body.preland .hero h1,body.preland .hero .copy,body.preland .hero .sub2,body.pre
 @keyframes landPh{from{clip-path:inset(0 0 0 100%);filter:brightness(1.6)}to{clip-path:inset(0 0 0 0);filter:none}}
 @media (prefers-reduced-motion:reduce){body.land *{animation:none!important}}
 </style>
+<style id="v2">
+/* ---- RATIONAL / STRUCTURAL / CINEMATIC : design refresh ---- */
+:root{--bg:light-dark(#fafaf8,#0f0f0f);--grid:light-dark(#0b0b0b0b,#ffffff0d);--rule:light-dark(#0b0b0b26,#ffffff26)}
+body{background-image:none!important}
+#top,#philosophy,#flow{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:80px 80px;background-position:-1px -1px}
+@media(max-width:900px){#top,#philosophy,#flow{background-size:40px 40px}}
+.sec{border-bottom:1px solid var(--rule)}
+#services{background:light-dark(#eaeae7,#141414)}
+@media (prefers-color-scheme:light){#services{background:linear-gradient(#ececeacc,#ececeacc),#eaeae7 url(img/kit/concrete-light.jpg) center/cover}}
+#works{--bg:#101010;--paper:#171717;--ink:#f2f2ef;--mute:#a3a3a0;--line:#ffffff1c;--tx:#d6d6d2;--rule:#ffffff26;background:#101010 url(img/kit/concrete-dark.jpg) center/cover;color:var(--ink)}
+/* type roles */
+.hd h2{font-family:"Space Grotesk",Archivo,sans-serif!important;font-weight:700!important;letter-spacing:-.045em!important}
+.ix{font-family:"IBM Plex Mono",monospace!important;font-weight:500!important;letter-spacing:.04em}
+.hd{position:relative;padding-bottom:14px}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.sec.in .hd::after{transform:none}
+@media(prefers-reduced-motion:reduce){.hd::after{transform:none;transition:none}}
+/* landing light: monochrome, no rainbow */
+#glow.zap{background:linear-gradient(#fff,#fff)!important;filter:none!important;animation:zap 1.4s linear forwards!important}
+/* sound toggle: small */
+#snd{width:44px;height:44px;padding:0!important;min-height:0!important;border-radius:50%;font-size:0!important;display:none}
+#snd span{font-size:18px}
+/* mobile: secondary CTA as text link */
+@media(max-width:900px){.hero .ctas .btn.o{background:none!important;border:0!important;min-height:36px!important;color:var(--ink)!important;text-decoration:underline;text-underline-offset:4px;font-weight:700}}
+/* footer: architecture-magazine back cover */
+footer{background:#101010!important;color:#f2f2ef}
+footer .stripe{height:3px!important}
+footer .ft{display:block;padding-block:clamp(40px,7vw,88px) 24px}
+.ft-top{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.ft-k{font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;color:#a3a3a0;margin:0 0 18px}.ft-k span{color:var(--red)}
+.ft-c{font:700 clamp(26px,3vw,40px)/1.35 "Noto Sans JP",sans-serif;margin:0 0 24px;letter-spacing:.02em}
+.ft-btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 26px;background:#f2f2ef;color:#101010;font-weight:700;text-decoration:none;border:1px solid #f2f2ef;transition:background .15s,color .15s}
+.ft-btn:hover{background:transparent;color:#f2f2ef}
+.ft-nav{display:grid!important;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;height:auto!important;margin:0!important}.ft-nav>div{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.ft-nav h3{padding:0!important;font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;color:#7d7d7a;margin:4px 0 16px}
+.ft-nav a{display:block!important;color:#f2f2ef!important;background:none!important;padding:0!important;margin:0!important;height:auto!important;min-height:0!important;text-decoration:none;font:500 15px/2.1 "Space Grotesk",sans-serif!important}
+.ft-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.ft-logo{position:relative;margin-top:clamp(48px,8vw,110px);border-top:1px solid #ffffff26}
+.ft-logo .huge{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(64px,16.5vw,260px);line-height:.72;letter-spacing:-.045em;margin:0;padding:.14em 0 .02em;white-space:nowrap}
+.ft-logo .cap,.ft-logo .base{position:absolute;left:-100vw;right:-100vw;height:1px;background:#ffffff2e}
+.ft-logo .cap{top:.15em;font-size:clamp(64px,16.5vw,260px)}
+.ft-logo .base{bottom:.03em;font-size:clamp(64px,16.5vw,260px)}
+.ft-logo .o{position:relative}.ft-logo .o::after{content:"";position:absolute;left:50%;top:48%;width:1.02em;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #ffffff3d;border-radius:50%;pointer-events:none}
+.ft-note{position:absolute;right:0;top:12px;font:italic 400 clamp(14px,1.4vw,20px) "STIX Two Text",serif;color:#a3a3a0}
+.ft-bot{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-top:28px;padding-top:18px;border-top:1px solid #ffffff1f}
+.ft-bot small{font-size:13px;color:#a3a3a0}
+.ft-bot span{display:flex;gap:22px}
+.ft-bot button,.ft-bot a{all:unset;cursor:pointer;font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;color:#d6d6d2}
+.ft-bot button:hover,.ft-bot a:hover{color:#fff;text-decoration:underline}
+footer{overflow:hidden}
+@media(max-width:900px){.ft-top{grid-template-columns:1fr}.ft-nav{gap:12px}.ft-nav a{font-size:14px}.ft-logo .o::after{display:none}.ft-note{top:-28px}}
+</style>
 <footer>
  <div class="stripe"><i style="background:var(--red)"></i><i style="background:var(--yel)"></i><i style="background:var(--cyan)"></i></div>
- <div class="wrap"><p class="huge">ACTION U</p><small>© 2026 ACTION U　伝わるデザインを、論理でつくる。　<button type="button" id="replay" style="all:unset;cursor:pointer;text-decoration:underline">オープニングをもう一度見る</button></small></div>
+ <div class="wrap ft">
+  <div class="ft-top">
+   <div class="ft-cta"><p class="ft-k">TOKYO, JAPAN <span>/</span> DESIGN · WEB · APP</p><p class="ft-c">次の可能性を、<br>一緒につくる。</p><a class="ft-btn" href="#contact">制作について相談する <span aria-hidden="true">→</span></a></div>
+   <nav class="ft-nav" aria-label="フッターメニュー">
+    <div><h3>STUDIO</h3><a href="#philosophy">Philosophy</a><a href="#about">About</a><a href="#news">News</a></div>
+    <div><h3>PROJECTS</h3><a href="#business">Products</a><a href="#works">Works</a><a href="#flow">Process</a></div>
+    <div><h3>SERVICES</h3><a href="#services" data-svc="0">Web</a><a href="#services" data-svc="1">App UI</a><a href="#services" data-svc="2">UI Review</a><a href="#price">Price</a></div>
+   </nav>
+  </div>
+  <div class="ft-logo"><p class="huge">ACTI<span class="o">O</span>N U</p><i class="cap" aria-hidden="true"></i><i class="base" aria-hidden="true"></i><em class="ft-note" aria-hidden="true">x² + y² = r²</em></div>
+  <div class="ft-bot"><small>© 2026 ACTION U　伝わるデザインを、論理でつくる。</small><span><button type="button" id="replay">Replay intro</button><a href="#top">Back to top ↑</a></span></div>
+ </div>
 </footer>
 
 <script>
@@ -903,6 +945,7 @@ body.preland .hero h1,body.preland .hero .copy,body.preland .hero .sub2,body.pre
  // section dots
  const dots=[...document.querySelectorAll('#dots a')];const secs=dots.map(a=>document.querySelector(a.getAttribute('href')));
  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const i=secs.indexOf(en.target);dots.forEach((d,k)=>d.classList.toggle('on',k===i))}})},{threshold:.55});secs.forEach(x=>x&&io.observe(x));
+ document.querySelectorAll('.sec').forEach(x=>new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in')}}),{threshold:.15}).observe(x));
  // intro + glow
  const intro=$('intro'),iv=$('iv'),glow=$('glow'),skip=$('skip'),snd=$('snd');let ended=false;
  const finish=()=>{if(ended)return;ended=true;skip.style.display='none';snd.style.display='none';
@@ -916,7 +959,7 @@ body.preland .hero h1,body.preland .hero .copy,body.preland .hero .sub2,body.pre
  const arm=()=>{clearTimeout(window.__ivT);window.__ivT=setTimeout(finish,12000)};
  const play=(withSound)=>{ended=false;intro.classList.remove('done','zap');skip.style.display='';glow.className='';glow.style.opacity=0;iv.currentTime=0;
   iv.muted=false;iv.volume=.85;const pr=iv.play();
-  const muteFallback=()=>{iv.muted=true;snd.style.display='block';snd.setAttribute('aria-pressed','false');const p2=iv.play();if(p2&&p2.catch)p2.catch(()=>finish())};
+  const muteFallback=()=>{iv.muted=true;snd.style.display='grid';snd.style.placeItems='center';snd.setAttribute('aria-pressed','false');const p2=iv.play();if(p2&&p2.catch)p2.catch(()=>finish())};
   if(pr&&pr.then)pr.then(()=>{snd.style.display='none'}).catch(muteFallback);arm()};
  snd.addEventListener('click',()=>{iv.muted=false;iv.volume=.85;iv.currentTime=0;snd.style.display='none';const p=iv.play();if(p&&p.catch)p.catch(()=>{});arm()});
  iv.addEventListener('ended',()=>setTimeout(finish,120));iv.addEventListener('error',finish);skip.addEventListener('click',finish);

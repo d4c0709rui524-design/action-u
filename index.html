@@ -893,7 +893,7 @@ body.preland .hero h1,body.preland .hero .copy,body.preland .hero .sub2,body.pre
   setTimeout(()=>{intro.classList.add('done');intro.classList.remove('zap');document.body.classList.remove('land','preland');void document.body.offsetWidth;document.body.classList.add('land')},430);
   setTimeout(()=>{glow.classList.remove('zap');glow.style.opacity=0},1900);
   setTimeout(()=>document.body.classList.remove('land'),2600)};
- const play=()=>{ended=false;intro.classList.remove('done','zap');skip.style.display='';glow.className='';glow.style.opacity=0;iv.currentTime=0;const pr=iv.play();if(pr&&pr.catch)pr.catch(()=>finish());clearTimeout(window.__ivT);window.__ivT=setTimeout(finish,9000)};
+ const play=()=>{ended=false;intro.classList.remove('done','zap');skip.style.display='';glow.className='';glow.style.opacity=0;iv.currentTime=0;const pr=iv.play();if(pr&&pr.catch)pr.catch(()=>finish());clearTimeout(window.__ivT);window.__ivT=setTimeout(finish,12000)};
  iv.addEventListener('ended',()=>setTimeout(finish,120));iv.addEventListener('error',finish);skip.addEventListener('click',finish);
  $('replay').addEventListener('click',()=>{window.scrollTo(0,0);play()});
  if(innerHeight>innerWidth*1.1){iv.src='video/intro-v.mp4'}

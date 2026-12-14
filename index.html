@@ -639,6 +639,8 @@ footer small{font-size:14px;opacity:.8}
 @media(max-width:900px){.pc{padding:12px 16px!important}.pc ul li{padding-block:4px!important}.pc .lb{margin-bottom:6px!important}.pc .nom{margin-bottom:6px!important}}
 @media(max-width:900px) and (max-height:700px){.pc .yen .py{font-size:38px!important}.pc .tl2{display:none!important}.pzn{margin-top:4px!important}}
 @media(max-width:900px) and (max-height:700px){.wz textarea{min-height:68px!important;height:68px!important}.wz .f{gap:2px!important}.wz select{min-height:40px!important}}
+
+#intro{background:#060606!important}#intro video{object-fit:cover!important;background:#060606!important}
 </style>
 <footer>
  <div class="stripe"><i style="background:var(--red)"></i><i style="background:var(--yel)"></i><i style="background:var(--cyan)"></i></div>
@@ -854,6 +856,7 @@ footer small{font-size:14px;opacity:.8}
  const play=()=>{ended=false;intro.classList.remove('done');skip.style.display='';glow.style.opacity='';glow.classList.remove('flash');void glow.offsetWidth;glow.classList.add('on');iv.currentTime=0;const pr=iv.play();if(pr&&pr.catch)pr.catch(()=>finish());setTimeout(finish,8200)};
  iv.addEventListener('ended',()=>setTimeout(finish,500));iv.addEventListener('error',finish);skip.addEventListener('click',finish);
  $('replay').addEventListener('click',()=>{window.scrollTo(0,0);play()});
+ if(innerHeight>innerWidth*1.1){iv.src='video/intro-v.mp4'}
  let seen=false;try{seen=sessionStorage.getItem('au-intro')==='1';sessionStorage.setItem('au-intro','1')}catch(e){}
  if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){intro.classList.add('done');skip.style.display='none';ended=true}else play();
 }

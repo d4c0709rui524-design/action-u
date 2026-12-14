@@ -691,8 +691,6 @@ body{background-image:none!important}
 .hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
 .sec.in .hd::after{transform:none}
 @media(prefers-reduced-motion:reduce){.hd::after{transform:none;transition:none}}
-/* landing light: monochrome, no rainbow */
-#glow.zap{background:linear-gradient(#fff,#fff)!important;filter:none!important;animation:zap 1.4s linear forwards!important}
 /* sound toggle: small */
 #snd{width:44px;height:44px;padding:0!important;min-height:0!important;border-radius:50%;font-size:0!important;display:none}
 #snd span{font-size:18px}
@@ -724,6 +722,16 @@ footer .ft{display:block;padding-block:clamp(40px,7vw,88px) 24px}
 .ft-bot button,.ft-bot a{all:unset;cursor:pointer;font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;color:#d6d6d2}
 .ft-bot button:hover,.ft-bot a:hover{color:#fff;text-decoration:underline}
 footer{overflow:hidden}
+/* tactile details: letterpress papers (AI-generated textures) */
+@media (prefers-color-scheme:light){
+ .btn:not(.o):not(:hover),nav a.cta,.th[aria-selected=true],.tv[aria-selected=true],.pseg button[aria-selected=true],.pnum button[aria-current=true],.nom button[aria-checked=true],.wi[aria-selected=true],#wlist .wi[aria-selected=true]{background-color:#121212;background-image:url(img/kit/tex-black.jpg);background-size:256px}
+ .btn:not(.o),nav a.cta{box-shadow:inset 0 1px 0 #ffffff17,0 1px 0 #0000001f}
+ .btn.o:not(:hover){background-image:url(img/kit/tex-paper.jpg);background-size:256px}
+ .mb,.pc,.pd,.pp-panel,.wz,.rp{background-image:url(img/kit/tex-paper.jpg);background-size:256px}
+}
+.ft-btn{background:#f4f4f1 url(img/kit/tex-paper.jpg) 0 0/256px}.ft-btn:hover{background:transparent}
+.btn:active,.ft-btn:active,nav a.cta:active{transform:translateY(1px)}
+.tic,.oic{image-rendering:auto}
 @media(max-width:900px){.ft-top{grid-template-columns:1fr}.ft-nav{gap:12px}.ft-nav a{font-size:14px}.ft-logo .o::after{display:none}.ft-note{top:-28px}}
 </style>
 <footer>
@@ -839,7 +847,7 @@ footer{overflow:hidden}
   {en:'UI Review',ja:'UI提案・改善',pick:'UI提案・改善',c:'var(--red)',img:'img/proc-3.jpg',h:'今ある画面を、もっと伝わる画面に。',p:'すでにあるWebサイトやアプリの画面を見直し、どこで迷うか・なぜ伝わらないかを洗い出して、改善案と試作画面でお返しします。つくり直す前の相談にも使えます。',list:['画面・導線の診断','改善ポイントのレポート','改善案のデザイン','動く試作画面','優先順位づけ','開発チームへの引き継ぎ'],price:'内容に合わせてご相談'}
  ];
  const st=$('stabs'),sp=$('spanel');
- st.innerHTML=SV.map((x,i)=>`<button class="th" role="tab" type="button" aria-selected="${i?'false':'true'}" tabindex="${i?-1:0}" style="--c:${x.c}"><img class="tic" src="img/kit/${['ic-web','ic-app','ic-ux'][i]}.svg" alt=""><b>${x.en}</b><span>${x.ja}</span></button>`).join('');
+ st.innerHTML=SV.map((x,i)=>`<button class="th" role="tab" type="button" aria-selected="${i?'false':'true'}" tabindex="${i?-1:0}" style="--c:${x.c}"><img class="tic" src="img/kit/${['icon-web','icon-app','icon-ux'][i]}.png" alt=""><b>${x.en}</b><span>${x.ja}</span></button>`).join('');
  const selS=i=>{[...st.children].forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});const x=SV[i];
   sp.innerHTML=`<div class="sv-img fade"><img src="${x.img}" alt="${esc(x.ja)}の制作イメージ"></div><div class="sv-txt fade"><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p><ul class="dl">${x.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><details class="ml"><summary>具体的な制作内容</summary><ul>${x.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></details><div class="pr">料金の目安　${x.price}</div><div class="acts"><a class="btn" href="#contact" data-pick="${esc(x.pick)}">${esc(x.ja)}を相談する <span class="ar">→</span></a></div></div>`};
  st.addEventListener('click',e=>{const b=e.target.closest('.th');if(b)selS([...st.children].indexOf(b))});tabs(st,selS);selS(0);
@@ -909,7 +917,7 @@ footer{overflow:hidden}
  const KINDS=['Webサイト','アプリUI','UI提案・改善','Kiiteの導入','まだ決まっていない'];
  const bar=i=>`<div class="sn">${[0,1,2].map(k=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><div class="sl">STEP 0${i+1} / 03</div>`;
  const render=()=>{
-  if(step===0)wz.innerHTML=`${bar(0)}<h3>どんなことをお考えですか？</h3><p class="hint">まだ具体的に決まっていなくても大丈夫です。複数選べます。</p><div class="opts">${KINDS.map((k,ki)=>`<label class="opt"><input type="checkbox" name="k" value="${k}" ${S.kinds.includes(k)?'checked':''}><img class="oic" src="${['img/kit/ic-web.svg','img/kit/ic-app.svg','img/kit/ic-ux.svg','img/app/kiite.png','img/kit/ic-talk.svg'][ki]}" alt="">${k}</label>`).join('')}</div><p class="err" id="er"></p><div class="acts"><span></span><button class="btn" type="button" id="nx">次へ →</button></div>`;
+  if(step===0)wz.innerHTML=`${bar(0)}<h3>どんなことをお考えですか？</h3><p class="hint">まだ具体的に決まっていなくても大丈夫です。複数選べます。</p><div class="opts">${KINDS.map((k,ki)=>`<label class="opt"><input type="checkbox" name="k" value="${k}" ${S.kinds.includes(k)?'checked':''}><img class="oic" src="${['img/kit/icon-web.png','img/kit/icon-app.png','img/kit/icon-ux.png','img/app/kiite.png','img/kit/icon-talk.png'][ki]}" alt="">${k}</label>`).join('')}</div><p class="err" id="er"></p><div class="acts"><span></span><button class="btn" type="button" id="nx">次へ →</button></div>`;
   if(step===1)wz.innerHTML=`${bar(1)}<h3>どんな内容ですか？</h3><p class="hint">わかる範囲で大丈夫です。</p><div class="fl"><label class="f">作りたいもの・ご相談内容<textarea id="msg" placeholder="例：カフェの新メニューのInstagram投稿画像を毎月4枚お願いしたい">${esc(S.msg)}</textarea></label><div class="row"><label class="f">ご予算の目安<select id="bud">${['未定・相談したい','50〜70万円','70〜100万円','100〜200万円','200万円以上'].map(o=>`<option ${o===S.bud?'selected':''}>${o}</option>`).join('')}</select></label><label class="f">希望の時期<select id="due">${['未定','1か月以内','1〜3か月','3か月以上先'].map(o=>`<option ${o===S.due?'selected':''}>${o}</option>`).join('')}</select></label></div></div><p class="err" id="er"></p><div class="acts"><button class="btn o" type="button" id="bk">← 戻る</button><button class="btn" type="button" id="nx">次へ →</button></div>`;
   if(step===2)wz.innerHTML=`${bar(2)}<h3>ご連絡先を教えてください</h3><p class="hint">いただいた情報は、ご相談への返信にのみ使います。</p><div class="fl"><div class="row"><label class="f">お名前<input class="t" id="nm" autocomplete="name" value="${esc(S.nm)}"></label><label class="f">会社・団体・店舗名<input class="t" id="org" autocomplete="organization" value="${esc(S.org)}"></label></div><label class="f">返信先メールアドレス<input class="t" id="em" type="email" inputmode="email" autocomplete="email" placeholder="example@mail.com" value="${esc(S.em)}"></label></div><p class="err" id="er"></p><div class="acts"><button class="btn o" type="button" id="bk">← 戻る</button><button class="btn" type="button" id="nx">この内容で送信する →</button></div>`;
   if(step===3){wz.innerHTML=`<div class="done">${bar(2)}<h3>送信しています…</h3></div>`;

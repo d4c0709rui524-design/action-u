@@ -733,7 +733,8 @@ body.land .hero .sub2,body.land .hero .desc{animation-delay:.8s!important}
 body.land .hero .ctas{animation-delay:.88s!important}
 body.land .hero .hsv{animation-delay:.95s!important}
 body.land .hero .ph{animation-delay:.6s!important}
-@keyframes landU{0%{opacity:0;transform:translate(var(--ux,0),var(--uy,0)) scale(var(--us,1))}12%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes landU{0%{opacity:1;transform:translate(var(--ux,0),var(--uy,0)) scale(var(--us,1))}100%{opacity:1;transform:none}}
+body.preland .hero h1{opacity:1!important}body.preland .hero h1 .h-a{opacity:0}body.preland .hero h1 .h-u{opacity:1;transform:translate(var(--ux,0),var(--uy,0)) scale(var(--us,1));transform-origin:50% 55%}
 @media(max-width:900px){@keyframes landPh{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}}
 /* ---- mobile: lighter scrolling, every button visible ---- */
 @media(max-width:900px){
@@ -987,7 +988,7 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",syst
  const finish=()=>{if(ended)return;ended=true;skip.style.display='none';snd.style.display='none';
   const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(RMq){intro.classList.add('done');return}
-  glow.className='';glow.style.opacity='';void glow.offsetWidth;glow.classList.add('zap');document.body.classList.add('preland');
+  glow.className='';glow.style.opacity='';void glow.offsetWidth;glow.classList.add('zap');prepU();document.body.classList.add('preland');
   intro.classList.add('zap');
   setTimeout(()=>{intro.classList.add('done');intro.classList.remove('zap');document.body.classList.remove('land','preland');void document.body.offsetWidth;prepU();document.body.classList.add('land')},430);
   setTimeout(()=>{glow.classList.remove('zap');glow.style.opacity=0},1900);

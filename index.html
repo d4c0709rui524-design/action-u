@@ -318,8 +318,10 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
  <div class="wrap">
   <div class="ix"><i></i>05 / 10</div><div class="hd"><h2 class="en">Works</h2><p>実績。選ぶと切り替わり、写真を押すと実際の画面が見られます。</p></div>
   <div class="wg"><div class="wmain" id="wmain"></div><div class="wlist" role="tablist" aria-label="実績" id="wlist"></div></div>
+  <a class="cwk" href="works/index.html"><span>CONCEPT WORKS</span><b>架空ブランドで見せる、10の世界観。</b><em>鮨店・アパレル・建築・美容室・AI・学習塾・ホテル・商店街・化粧品・精密加工 ／ 自主制作</em><i aria-hidden="true">→</i></a>
  </div>
 </section>
+<style>.cwk{display:grid;grid-template-columns:auto auto 1fr auto;grid-template-areas:"k b e i";gap:0 18px;align-items:center;margin-top:clamp(8px,1.4vh,16px);padding:9px 16px;border:1px solid var(--rule);text-decoration:none;color:var(--ink);transition:background .25s,color .25s}.cwk span{grid-area:k;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--yel)}.cwk b{grid-area:b;font-size:15px}.cwk em{grid-area:e;font-style:normal;font-size:12px;color:var(--mute)}.cwk i{grid-area:i;font-style:normal;font-size:20px}.cwk:hover{background:#f2f2ef;color:#101010}.cwk:hover em{color:#555}@media(max-width:1100px){.cwk{grid-template-columns:1fr auto;grid-template-areas:"k i" "b i" "e i"}}</style>
 
 <style>
 .steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:clamp(14px,3vh,32px)}
@@ -799,7 +801,7 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
    <div class="ft-cta"><p class="ft-k">TOKYO, JAPAN <span>/</span> DESIGN · WEB · APP</p><p class="ft-c">次の可能性を、<br>一緒につくる。</p><a class="ft-btn" href="#contact">制作について相談する <span aria-hidden="true">→</span></a></div>
    <nav class="ft-nav" aria-label="フッターメニュー">
     <div><h3>STUDIO</h3><a href="philosophy.html">Our Philosophy</a><a href="value.html">Value of Design</a><a href="calculator.html">Value Calculator</a><a href="founder.html">Why We Seek Beauty</a><a href="#philosophy">Philosophy</a><a href="#about">About</a><a href="#news">News</a></div>
-    <div><h3>PROJECTS</h3><a href="#business">Products</a><a href="#works">Works</a><a href="#flow">Process</a></div>
+    <div><h3>PROJECTS</h3><a href="#business">Products</a><a href="#works">Works</a><a href="works/index.html">Concept Works</a><a href="#flow">Process</a></div>
     <div><h3>SERVICES</h3><a href="#services" data-svc="0">Web</a><a href="#services" data-svc="1">App UI</a><a href="#services" data-svc="2">UI Review</a><a href="#price">Price</a></div>
    </nav>
   </div>

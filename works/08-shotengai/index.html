@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>晴ノ坂商店街 — Concept Work by ACTION U（架空ブランド）</title>
+<meta name="description" content="ACTION Uによる自主制作のコンセプト作品。架空の商店街の観光Webサイト制作例です。実在の商店街・店舗ではありません。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-back="../../index.html#works">
+
+<header class="noren">
+ <a class="logo" href="#top">晴ノ坂<span>商店街</span></a>
+ <a class="t" href="#history">歴史</a><a class="t" href="#shops">お店</a><a class="t" href="#map">地図</a><a class="t" href="#events">催し</a><a class="t" href="#access">道順</a>
+</header>
+
+<main id="top">
+ <section class="cover" aria-labelledby="h1">
+  <figure><img src="assets/hero.webp" alt="夕方、提灯が灯る石畳の坂道と木造の店並み" fetchpriority="high"></figure>
+  <div class="tt">
+   <div class="sun" aria-hidden="true"></div>
+   <h1 id="h1">晴ノ坂を<br>歩こう。</h1>
+   <p class="vol">晴ノ坂商店街 散歩帖<br>VOL.01 ／ 秋の号<br>※ 架空の商店街です</p>
+  </div>
+  <p class="catch">坂をのぼるたび、<br>ひとつ寄り道したくなる。</p>
+ </section>
+ <div class="band" aria-hidden="true"></div>
+
+ <section class="sec his" id="history" aria-labelledby="h-h">
+  <div>
+   <span class="kicker">歴史</span>
+   <h2 class="h2" id="h-h" data-reveal>百年、<em>坂</em>とともに。</h2>
+   <p data-reveal>宿場町の坂道に、旅人向けの茶屋が並んだのがはじまり。いまは三十を超える店が、昔ながらの商いを続けています。（設定上の歴史です）</p>
+   <ol class="tl">
+    <li data-reveal><b>1924</b>坂の上に最初の茶屋がひらく</li>
+    <li data-reveal><b>1958</b>石畳を敷き、提灯を灯しはじめる</li>
+    <li data-reveal><b>2024</b>百年祭。いまも職人の店が残る</li>
+   </ol>
+  </div>
+  <figure data-reveal><img src="assets/craft.webp" alt="藍染めの布を広げる職人の手元" loading="lazy"></figure>
+ </section>
+ <div class="ichi" aria-hidden="true"></div>
+
+ <section class="sec shops" id="shops" aria-labelledby="h-s">
+  <span class="kicker">お店と地図</span>
+  <h2 class="h2" id="h-s">寄り道、<em>どこから</em>はじめる？</h2>
+  <div class="flt" role="group" aria-label="種類で絞り込む" id="flt">
+   <button type="button" data-filter="all" aria-pressed="true">すべて</button><button type="button" data-filter="eat" aria-pressed="false">食べる</button><button type="button" data-filter="buy" aria-pressed="false">買う</button><button type="button" data-filter="exp" aria-pressed="false">体験する</button>
+  </div>
+  <div class="mapwrap" id="map">
+   <div class="map">
+    <svg viewBox="0 0 600 420" role="img" aria-label="晴ノ坂商店街の架空の地図。坂道に沿って店が並んでいる">
+     <rect width="600" height="420" fill="#f8f2e4"/>
+     <path d="M30 380 C160 330 230 260 300 210 S470 80 580 40" fill="none" stroke="#e3d6b8" stroke-width="44" stroke-linecap="round"/>
+     <path d="M30 380 C160 330 230 260 300 210 S470 80 580 40" fill="none" stroke="#1f2b4a" stroke-width="2" stroke-dasharray="6 8"/>
+     <path d="M0 300 Q120 260 200 300 T420 330 T600 300" fill="none" stroke="#9cc3de" stroke-width="14" opacity=".6"/>
+     <g fill="#e8dcc2" stroke="#1f2b4a" stroke-width="1.5"><rect x="80" y="300" width="50" height="34"/><rect x="170" y="250" width="56" height="36"/><rect x="250" y="180" width="48" height="34"/><rect x="330" y="150" width="60" height="38"/><rect x="420" y="100" width="54" height="34"/><rect x="500" y="62" width="50" height="32"/><rect x="200" y="330" width="60" height="30"/><rect x="380" y="220" width="56" height="34"/></g>
+     <text x="34" y="410" font-family="serif" font-size="13" fill="#1f2b4a">駅 ↙</text><text x="520" y="30" font-family="serif" font-size="13" fill="#1f2b4a">坂の上 ↗</text>
+     <g id="pins"></g>
+    </svg>
+   </div>
+   <div class="card" id="card" aria-live="polite"></div>
+  </div>
+  <div class="list" id="list"></div>
+ </section>
+
+ <section class="sec" id="events" aria-labelledby="h-e">
+  <span class="kicker">催し</span>
+  <h2 class="h2" id="h-e">今月の<em>催し</em></h2>
+  <div class="ev">
+   <article data-reveal><p class="date">10.12<small>土</small></p><h3>坂の朝市</h3><p>坂の上から下まで、地元の野菜と手づくりの品が並びます。</p></article>
+   <article data-reveal><p class="date">10.19<small>土</small></p><h3>提灯あかり散歩</h3><p>日暮れから、すべての提灯に灯りが入る一夜だけの催し。</p></article>
+   <article data-reveal><p class="date">10.26<small>土</small></p><h3>藍染め体験の日</h3><p>工房で、ハンカチ一枚を自分の手で染められます。</p></article>
+  </div>
+  <p style="font-size:12px;margin-top:18px">※ 催しはすべて設定上のものです。</p>
+ </section>
+
+ <section class="sec acc" id="access" aria-labelledby="h-a">
+  <span class="kicker" style="background:var(--shu)">道順</span>
+  <h2 class="h2" id="h-a">晴ノ坂への行き方</h2>
+  <dl>
+   <dt>電車</dt><dd>架空の路線「晴ノ坂駅」から坂の下まで徒歩3分（設定上）</dd>
+   <dt>営業</dt><dd>店により異なります（おおむね10:00〜18:00）</dd>
+   <dt>所在地</dt><dd>架空の商店街のため、実在の住所はありません</dd>
+  </dl>
+  <a class="hanko" href="#" data-demo>散歩帖を<br>もらう</a>
+  <span class="cw">CONCEPT WORK — FICTIONAL BRAND ／ 自主制作・架空ブランド　※ 実在の商店街・店舗ではありません。</span>
+ </section>
+ <footer class="f">晴ノ坂商店街</footer>
+</main>
+
+<script src="../shared/common.js" defer></script>
+<script>
+(()=>{const S=[
+ {n:'茶屋 ひなた',c:'eat',k:'食べる',x:105,y:300,d:'炭火で焼くみたらし団子が名物。坂の下で一休み。',im:'food-1'},
+ {n:'坂の上せんべい',c:'eat',k:'食べる',x:198,y:250,d:'目の前で一枚ずつ焼く、香ばしい醤油せんべい。',im:'food-2'},
+ {n:'むすび処 こめ',c:'eat',k:'食べる',x:230,y:330,d:'地元の米と漬物のおにぎり。朝7時から。',im:'food-3'},
+ {n:'甘味 うぐいす',c:'eat',k:'食べる',x:360,y:150,d:'抹茶と季節の上生菓子。縁側の席がおすすめ。',im:'food-4'},
+ {n:'藍の工房 さかい',c:'exp',k:'体験する',x:274,y:180,d:'藍染めのハンカチづくりを体験できる工房。',im:'craft'},
+ {n:'荒物 かね吉',c:'buy',k:'買う',x:447,y:100,d:'ほうき、ざる、竹かご。暮らしの道具の店。',im:'shop'},
+ {n:'藍布 のれん',c:'buy',k:'買う',x:408,y:220,d:'職人が染めた藍の布小物を扱う小さな店。',im:'shop'},
+ {n:'坂の上 書庫',c:'exp',k:'体験する',x:525,y:62,d:'古い商家を改装した貸本屋。読書会も開催。',im:'hero'}];
+ const col={eat:'#d9472b',buy:'#1f2b4a',exp:'#c48a1d'};
+ const pins=document.getElementById('pins'),card=document.getElementById('card'),list=document.getElementById('list');
+ pins.innerHTML=S.map((s,i)=>`<g class="pin" data-cat="${s.c}" data-i="${i}" tabindex="0" role="button" aria-label="${s.n}" style="animation-delay:${.2+i*.12}s"><path d="M${s.x} ${s.y-2} l-9 -16 a10 10 0 1 1 18 0 z" fill="${col[s.c]}"/><circle cx="${s.x}" cy="${s.y-21}" r="4" fill="#fff"/></g>`).join('');
+ list.innerHTML=S.map((s,i)=>`<button type="button" data-cat="${s.c}" data-i="${i}"><span>${s.k}</span><b>${s.n}</b></button>`).join('');
+ const show=i=>{const s=S[i];card.innerHTML=`<figure><img src="assets/${s.im}.webp" alt="${s.n}のイメージ"></figure><div class="in"><span class="cat" style="background:${col[s.c]}">${s.k}</span><h3>${s.n}</h3><p>${s.d}</p><p style="font-size:11px;margin-top:8px;opacity:.6">※ 架空の店舗です</p></div>`};
+ document.getElementById('map').addEventListener('click',e=>{const p=e.target.closest('[data-i]');if(p)show(+p.dataset.i)});
+ list.addEventListener('click',e=>{const p=e.target.closest('[data-i]');if(p)show(+p.dataset.i)});
+ pins.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const p=e.target.closest('[data-i]');if(p){e.preventDefault();show(+p.dataset.i)}}});
+ document.getElementById('flt').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;const f=b.dataset.filter;document.querySelectorAll('#flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  pins.querySelectorAll('.pin').forEach(p=>p.classList.toggle('off',f!=='all'&&p.dataset.cat!==f));
+  list.querySelectorAll('button').forEach(x=>x.hidden=f!=='all'&&x.dataset.cat!==f);
+  const first=S.findIndex(s=>f==='all'||s.c===f);if(first>=0)show(first)});
+ show(0)})();
+</script>
+<script type="application/json" id="au-note">{"q": "百年続く商店街。若い世代や観光客に「歩いてみたい」と思ってもらうには。", "r": [["色", "朱と紺と生成り", "提灯と暖簾と和紙の色です。商店街にもともとある色だけを使いました。"], ["文字", "太い見出しと、明朝の本文", "手に取って持ち歩く「散歩帖（冊子）」の表紙のような文字組みです。"], ["配置", "のれん型のタブと、描いた地図", "めくる・歩くという商店街の体験を、画面の操作に置き換えました。"], ["写真", "店主の手と、店先の品", "商店街の魅力は人の商いです。建物より人の手元を写しました。"], ["機能", "地図と、目的での絞り込み", "「食べる・買う・体験する」で選ぶと、地図のピンも一緒に絞られ、寄り道先を決められます。"]]}</script>
+</body>
+</html>

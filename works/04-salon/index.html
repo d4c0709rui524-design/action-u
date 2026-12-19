@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRUHA — Concept Work by ACTION U（架空ブランド）</title>
+<meta name="description" content="ACTION Uによる自主制作のコンセプト作品。架空の美容室のWebサイト制作例です。実際の予約・営業は行っていません。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400&family=EB+Garamond:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-back="../../index.html#works">
+
+<a class="logo" href="#top">MIRUHA</a>
+<nav class="pill" aria-label="メニュー"><a href="#concept">concept</a><a href="#styles">style</a><a href="#menu">menu</a><a class="rs" href="#reserve">reserve</a></nav>
+
+<main id="top">
+ <section class="hero" aria-label="MIRUHA">
+  <div class="c"><p class="it">hair salon</p><p style="font-size:12px;margin-top:10px">余白のある髪を。</p></div>
+  <figure><img src="assets/hero.webp" alt="窓辺に座る女性の、柔らかなミディアムヘアの後ろ姿" fetchpriority="high"></figure>
+  <p class="v">そのままの、きれい。</p>
+ </section>
+
+ <div class="dot"></div>
+
+ <section class="sec cpt" id="concept" aria-labelledby="h-c">
+  <div>
+   <span class="it">concept</span>
+   <h2 class="h2" id="h-c" data-reveal>つくりこまない、<br>美しさ。</h2>
+   <p data-reveal>朝、鏡の前で頑張らなくても、きれいでいられる髪。MIRUHAが大切にしているのは、毎日の暮らしになじむ「自然体」のスタイルです。</p>
+   <p data-reveal>髪質やくせ、生活のリズムまで伺ってから、切る。光が透けるような軽さと、手ぐしでまとまる形をつくります。</p>
+  </div>
+  <figure data-reveal><img src="assets/items.webp" alt="ガラス瓶と木の櫛、白いタオルの静物" loading="lazy"></figure>
+ </section>
+
+ <div class="dot"></div>
+
+ <section class="sec" id="styles" aria-labelledby="h-s">
+  <span class="it">hair style</span>
+  <h2 class="h2" id="h-s">スタイル</h2>
+  <div class="flt" data-filter-group="#stylelist" role="group" aria-label="長さで絞り込む">
+   <button type="button" data-filter="all" aria-pressed="true">ALL</button><button type="button" data-filter="short" aria-pressed="false">SHORT</button><button type="button" data-filter="bob" aria-pressed="false">BOB</button><button type="button" data-filter="medium" aria-pressed="false">MEDIUM</button><button type="button" data-filter="long" aria-pressed="false">LONG</button>
+  </div>
+  <div class="styles" id="stylelist">
+   <article class="st" data-cat="short" data-reveal><figure><img src="assets/style-1.webp" alt="ショートヘアの後ろ姿" loading="lazy"></figure><h3>くびれショート<span class="it" style="font-size:13px">short</span></h3></article>
+   <article class="st" data-cat="bob" data-reveal><figure><img src="assets/style-2.webp" alt="ボブヘアの後ろ姿" loading="lazy"></figure><h3>透けるボブ<span class="it" style="font-size:13px">bob</span></h3></article>
+   <article class="st" data-cat="medium" data-reveal><figure><img src="assets/style-3.webp" alt="ミディアムヘアの後ろ姿" loading="lazy"></figure><h3>ゆるレイヤー<span class="it" style="font-size:13px">medium</span></h3></article>
+   <article class="st" data-cat="long" data-reveal><figure><img src="assets/style-4.webp" alt="ロングヘアの後ろ姿" loading="lazy"></figure><h3>まっすぐロング<span class="it" style="font-size:13px">long</span></h3></article>
+  </div>
+ </section>
+
+ <section class="sec menu" id="menu" aria-labelledby="h-m">
+  <span class="it">menu &amp; price</span>
+  <h2 class="h2" id="h-m">メニュー</h2>
+  <div class="mn">
+   <dl>
+    <div><dt>カット<small>シャンプー・ブロー込み</small></dt><dd>¥7,700</dd></div>
+    <div><dt>カット＋カラー</dt><dd>¥15,400</dd></div>
+    <div><dt>透明感カラー<small>ブリーチなし</small></dt><dd>¥9,900</dd></div>
+   </dl>
+   <dl>
+    <div><dt>髪質改善トリートメント</dt><dd>¥8,800</dd></div>
+    <div><dt>前髪カット</dt><dd>¥1,650</dd></div>
+    <div><dt>ヘッドスパ 30分</dt><dd>¥4,400</dd></div>
+   </dl>
+  </div>
+  <p class="note">※ 架空の美容室のため、メニューと価格は設定上のものです（税込表記）。</p>
+ </section>
+
+ <section class="sec salon" aria-labelledby="h-sa">
+  <figure data-reveal><img src="assets/interior.webp" alt="白い壁と木の床、丸い鏡と一脚の椅子がある店内" loading="lazy"></figure>
+  <div class="cap"><div><span class="it">salon</span><h2 class="h2" id="h-sa" style="margin-bottom:0">一席だけの、静かな時間。</h2></div><p style="max-width:26em;margin:0">午後の光が入る、一席だけのプライベートサロン。ほかのお客様を気にせず、ゆっくりご相談いただけます。</p></div>
+ </section>
+
+ <section class="sec rsv" id="reserve" aria-labelledby="h-r">
+  <span class="it">reservation</span>
+  <h2 class="h2" id="h-r">ご予約</h2>
+  <p>初めての方は、カウンセリングを含めて少し長めにお時間をいただきます。</p>
+  <a class="btn" href="#" data-demo>予約する</a>
+  <span class="cw">concept work — fictional brand ／ 自主制作・架空ブランド<br>このボタンはデモです。実際の予約は受け付けていません。</span>
+ </section>
+ <footer class="f">MIRUHA</footer>
+</main>
+
+<script src="../shared/common.js" defer></script>
+<script type="application/json" id="au-note">{"q": "一席だけの美容室。「つくりこまない、自然体の髪」という考えを、予約の前に伝えるには。", "r": [["色", "アイボリーと淡いベージュ", "化粧っ気のない、素の肌や髪に近い色です。強い色を使わないこと自体がメッセージです。"], ["文字", "細く丸い和文と、小文字の英字", "力の抜けた話し方を、文字の形で表しました。"], ["配置", "画面下の丸いメニュー", "予約はスマホからが中心なので、片手の親指で届く位置にまとめました。"], ["写真", "午後の光と、髪の透け感", "このサロンが売っているのは「軽さ」です。光が髪を通る瞬間を選びました。"], ["機能", "長さで絞り込み", "来店前のお客様は「自分の長さ」で探すため、ショートからロングで分けました。"]]}</script>
+</body>
+</html>

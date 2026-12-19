@@ -1,0 +1,81 @@
+/* WORK 04 — 美容室（CONCEPT WORK / FICTIONAL BRAND） */
+:root{--iv:#f6f2ea;--gy:#d9d6d0;--be:#cbb79b;--tx:#6f665c;--dk:#4a433b;--j:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;--s:"EB Garamond","Cormorant Garamond",Georgia,serif;--ease:cubic-bezier(.33,.0,.2,1)}
+body{background:var(--iv);color:var(--tx);font:300 14px/2.2 var(--j);letter-spacing:.08em}
+a{text-decoration:none}
+.it{font:italic 400 16px/1 var(--s);letter-spacing:.04em;color:var(--be)}
+
+/* floating pill nav (bottom center) */
+.pill{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:4px;padding:6px;background:#fffdf8e6;border-radius:99px;box-shadow:0 10px 30px #8a6f4f1f;backdrop-filter:blur(8px)}
+.pill a{padding:9px 16px;border-radius:99px;font:400 12px/1 var(--j);letter-spacing:.14em;color:var(--dk)}
+.pill a:hover{background:var(--iv)}
+.pill a.rs{background:var(--be);color:#fff}
+.logo{position:fixed;top:56px;left:clamp(20px,4vw,56px);z-index:39;font:400 14px/1 var(--s);letter-spacing:.5em;color:var(--dk)}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr minmax(260px,32vw) 1fr;align-items:center;padding:90px 24px 120px}
+.hero figure{grid-column:2;margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:2px;animation:float 9s ease-in-out infinite alternate}
+.hero figure img{width:100%;height:100%;object-fit:cover;animation:in 2.4s var(--ease) both}
+@keyframes in{from{opacity:0;transform:scale(1.04)}}
+@keyframes float{to{transform:translateY(-10px)}}
+.hero .v{grid-column:3;justify-self:start;margin-left:clamp(24px,4vw,64px);writing-mode:vertical-rl;font:300 15px/2.4 var(--j);letter-spacing:.5em;color:var(--dk)}
+.hero .c{grid-column:1;justify-self:end;margin-right:clamp(24px,4vw,64px);align-self:end;text-align:right}
+.hero .c p{margin:0}
+
+.sec{padding:clamp(110px,16vh,190px) clamp(24px,10vw,180px)}
+.dot{height:0;border-top:1px dotted var(--be);margin:0 clamp(24px,10vw,180px)}
+.h2{font:300 clamp(20px,1.8vw,26px)/2 var(--j);letter-spacing:.24em;color:var(--dk);margin:14px 0 36px}
+
+/* concept */
+.cpt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,140px);align-items:end}
+.cpt p{margin:0 0 1.6em;max-width:26em}
+.cpt figure{margin:0;aspect-ratio:4/5;overflow:hidden;width:80%;justify-self:end}
+.cpt figure img{width:100%;height:100%;object-fit:cover}
+
+/* styles + filter */
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.flt button{all:unset;cursor:pointer;padding:10px 22px;border-radius:99px;border:1px solid var(--be);font:400 12px/1 var(--j);letter-spacing:.2em;color:var(--dk);transition:background .4s,color .4s}
+.flt button[aria-pressed=true],.flt button:hover{background:var(--be);color:#fff}
+.styles{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px)}
+.st figure{margin:0;aspect-ratio:3/4;overflow:hidden;border-radius:2px}
+.st img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.st:hover img{transform:scale(1.03)}
+.st h3{margin:14px 0 0;font:300 13px/1.6 var(--j);letter-spacing:.2em;color:var(--dk)}
+.st h3 span{display:block}
+
+/* menu */
+.menu{background:#fffdf8}
+.mn{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(40px,8vw,120px);max-width:900px}
+.mn dl{margin:0}
+.mn div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 0;border-bottom:1px dotted var(--be)}
+.mn dt{color:var(--dk)}
+.mn dd{margin:0;font:400 15px var(--s);letter-spacing:.06em}
+.mn small{display:block;font-size:11px;color:#a69c8f;letter-spacing:.04em}
+.note{font-size:11px;color:#a69c8f;margin-top:24px}
+
+/* salon */
+.salon{padding:0}
+.salon figure{margin:0;height:min(80svh,760px);overflow:hidden}
+.salon img{width:100%;height:100%;object-fit:cover}
+.salon .cap{display:flex;justify-content:space-between;gap:24px;padding:24px clamp(24px,10vw,180px);flex-wrap:wrap}
+
+/* reserve */
+.rsv{text-align:center}
+.btn{display:inline-block;margin-top:28px;padding:18px 56px;border-radius:99px;background:var(--be);color:#fff;font:400 13px/1 var(--j);letter-spacing:.3em;transition:background .5s}
+.btn:hover{background:var(--dk)}
+.cw{display:block;margin-top:40px;font:italic 400 13px/1.8 var(--s);color:#a69c8f;letter-spacing:.06em}
+footer.f{text-align:center;padding:60px 24px 120px;font:400 13px/1 var(--s);letter-spacing:.5em;color:var(--dk)}
+
+[data-reveal]{transform:translateY(10px);transition:opacity 2s var(--ease),transform 2s var(--ease)}
+
+@media(max-width:900px){
+ .logo{top:44px;left:20px}
+ .hero{grid-template-columns:1fr;padding:110px 28px 120px;gap:28px}
+ .hero figure,.hero .v,.hero .c{grid-column:1;justify-self:center;margin:0}
+ .hero figure{width:78%}
+ .hero .v{writing-mode:horizontal-tb;letter-spacing:.3em;text-align:center}
+ .hero .c{text-align:center}
+ .cpt,.mn{grid-template-columns:1fr}.cpt figure{width:100%}
+ .styles{grid-template-columns:1fr 1fr}
+ .pill a{padding:9px 11px;font-size:11px;letter-spacing:.08em}
+ .salon figure{height:56svh}
+}

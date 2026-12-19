@@ -1,0 +1,86 @@
+/* WORK 09 — 化粧品・スキンケア（CONCEPT WORK / FICTIONAL BRAND） */
+:root{--pk:#f6e9ec;--pk2:#efdde2;--w:#fff;--sv:#c9cdd3;--tx:#6e5961;--dk:#3e3135;--b:"Bodoni Moda","Didot","Bodoni 72",serif;--s:"Jost","Helvetica Neue",Arial,"Hiragino Sans",sans-serif;--ease:cubic-bezier(.25,.1,.1,1)}
+body{background:var(--w);color:var(--tx);font:300 14px/2.1 var(--s);letter-spacing:.06em}
+a{text-decoration:none}
+
+.top{position:fixed;left:0;right:0;top:32px;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px clamp(20px,4vw,56px);transition:background .5s}
+.top.solid{background:#ffffffd9;backdrop-filter:blur(12px);top:0}
+.top nav{display:flex;gap:24px}.top nav.r{justify-content:flex-end}
+.top nav a{font:400 11px var(--s);letter-spacing:.3em;text-transform:uppercase;color:var(--dk)}
+.top .logo{font:400 26px/1 var(--b);letter-spacing:.3em;padding-left:.3em;color:var(--dk)}
+
+/* hero: product centered, symmetric copy */
+.hero{position:relative;min-height:100svh;overflow:hidden;display:grid;place-items:center}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,#fff6 0,transparent 60%);pointer-events:none}
+.hero .l,.hero .r{position:absolute;top:50%;transform:translateY(-50%);z-index:1;color:var(--dk)}
+.hero .l{left:clamp(20px,8vw,140px);text-align:left}.hero .r{right:clamp(20px,8vw,140px);text-align:right}
+.hero .l p,.hero .r p{margin:0}
+.hero h1{margin:0 0 10px;font:400 clamp(34px,4vw,60px)/1.05 var(--b);letter-spacing:.04em;font-style:italic}
+.light{position:absolute;inset:-20%;background:radial-gradient(circle at 30% 40%,#ffffff99,transparent 30%),radial-gradient(circle at 70% 60%,#ffffff66,transparent 25%);animation:drift 12s ease-in-out infinite alternate;mix-blend-mode:soft-light;pointer-events:none}
+@keyframes drift{to{transform:translate(6%,-4%)}}
+
+.glow{height:60px;background:linear-gradient(90deg,transparent,var(--pk2),#fff,var(--pk2),transparent);filter:blur(18px);opacity:.9}
+.sec{padding:clamp(100px,13vw,180px) clamp(24px,8vw,140px)}
+.eye{display:block;font:400 11px var(--s);letter-spacing:.4em;text-transform:uppercase;color:#b39aa3;margin-bottom:18px;text-align:center}
+.h2{margin:0 0 28px;text-align:center;font:400 clamp(30px,3.6vw,54px)/1.25 var(--b);color:var(--dk);letter-spacing:.04em}
+.h2 i{font-style:italic}
+.lead{max-width:34em;margin:0 auto;text-align:center}
+
+/* products */
+.pr{background:var(--pk)}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,48px);margin-top:48px}
+.prod{text-align:center}
+.prod figure{margin:0 0 20px;aspect-ratio:4/5;overflow:hidden;border-radius:200px 200px 0 0;background:#fff}
+.prod img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.prod:hover img{transform:scale(1.04)}
+.prod h3{margin:0;font:400 22px var(--b);color:var(--dk);font-style:italic}
+.prod .p{font-size:13px;color:#a58f97}
+
+/* ingredients */
+.ing{position:relative;background:url(assets/texture.webp) center/cover}
+.ing::before{content:"";position:absolute;inset:0;background:#ffffffc7}
+.ing>*{position:relative}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:1px solid var(--sv)}
+.feat div{padding:28px 24px;text-align:center;border-right:1px solid var(--sv)}
+.feat div:last-child{border-right:0}
+.feat b{display:block;font:400 40px/1 var(--b);font-style:italic;color:var(--dk);margin-bottom:12px}
+.feat span{display:block;font:400 11px var(--s);letter-spacing:.3em;text-transform:uppercase;color:#b39aa3;margin-bottom:8px}
+
+/* diagnosis */
+.diag{background:var(--w)}
+.qz{max-width:680px;margin:40px auto 0;text-align:center}
+.qz .step{font:400 11px var(--s);letter-spacing:.3em;color:#b39aa3}
+.qz h3{margin:10px 0 24px;font:400 24px/1.5 var(--b);color:var(--dk)}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ch button{all:unset;cursor:pointer;padding:18px 12px;border:1px solid var(--sv);border-radius:999px;font:400 13px var(--s);letter-spacing:.1em;color:var(--dk);transition:background .5s,border-color .5s}
+.ch button:hover,.ch button:focus-visible{background:var(--pk);border-color:var(--pk2)}
+.bar{height:2px;background:var(--pk);margin:28px 0 0;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#c99aa8;transition:width .6s var(--ease)}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;text-align:left}
+.result figure{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:200px 200px 0 0}
+.result img{width:100%;height:100%;object-fit:cover}
+.result h3{margin:6px 0 10px;font:400 30px var(--b);font-style:italic;color:var(--dk)}
+.again{all:unset;cursor:pointer;margin-top:18px;font:400 11px var(--s);letter-spacing:.3em;text-transform:uppercase;border-bottom:1px solid var(--sv);padding-bottom:4px}
+.note{font-size:11px;color:#a58f97;margin-top:18px}
+
+/* shop */
+.shop{background:var(--pk2)}
+.shop .row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.shop figure{margin:0;aspect-ratio:1;overflow:hidden}
+.shop img{width:100%;height:100%;object-fit:cover}
+.shop .h2,.shop .eye{text-align:left}
+.btn{display:inline-block;margin-top:24px;padding:16px 44px;border:1px solid var(--sv);border-radius:999px;font:400 12px var(--s);letter-spacing:.3em;text-transform:uppercase;color:var(--dk);background:linear-gradient(90deg,var(--pk) 50%,transparent 50%) 100% 0/200% 100%;transition:background-position .6s var(--ease)}
+.btn:hover{background-position:0 0}
+.cw{display:block;margin-top:18px;font-size:11px;color:#a58f97}
+footer.f{text-align:center;padding:64px 20px;font:400 22px var(--b);letter-spacing:.3em;color:var(--dk)}
+
+[data-reveal]{transform:translateY(8px);transition:opacity 1.8s var(--ease),transform 1.8s var(--ease)}
+
+@media(max-width:900px){
+ .top{grid-template-columns:auto 1fr}.top nav{display:none}.top .logo{font-size:20px}
+ .hero .l,.hero .r{top:auto;transform:none}.hero .l{top:110px}.hero .r{bottom:40px}
+ .prods,.feat{grid-template-columns:1fr}.feat div{border-right:0;border-bottom:1px solid var(--sv)}
+ .ch{grid-template-columns:1fr}
+ .result,.shop .row{grid-template-columns:1fr}
+}

@@ -107,11 +107,11 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 </style>
 <div id="mnav" role="dialog" aria-modal="true" aria-label="メニュー"><div class="top"><b>ACTION U</b><button class="x2" type="button" id="mx" aria-label="メニューを閉じる">×</button></div>
 <ol><li><a href="#top" data-mclose><b>01</b><span>Top</span><small>トップ</small></a></li><li><a href="#philosophy" data-mclose><b>02</b><span>Philosophy</span><small>理念とこだわり</small></a></li><li><a href="#business" data-mclose><b>03</b><span>Products</span><small>自社プロダクト</small></a></li><li><a href="#services" data-mclose><b>04</b><span>Services</span><small>サービス</small></a></li><li><a href="#works" data-mclose><b>05</b><span>Works</span><small>実績</small></a></li><li><a href="#flow" data-mclose><b>06</b><span>Process</span><small>制作過程</small></a></li><li><a href="#price" data-mclose><b>07</b><span>Price</span><small>料金</small></a></li><li><a href="#news" data-mclose><b>08</b><span>News</span><small>お知らせ</small></a></li><li><a href="#about" data-mclose><b>09</b><span>About</span><small>チーム</small></a></li><li><a href="#contact" data-mclose><b>10</b><span>Contact</span><small>お問い合わせ</small></a></li></ol>
-<a class="btn mcta" href="#contact" data-mclose>制作について相談する <span class="ar">→</span></a></div>
+<p class="mthk"><a href="philosophy.html">Our Philosophy</a><a href="value.html">Value of Design</a><a href="calculator.html">Value Calculator</a><a href="founder.html">Why We Seek Beauty</a></p><style>.mthk{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.mthk a{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;color:#f4f4f2;border:1px solid #ffffff55;padding:8px 10px;text-decoration:none}</style><a class="btn mcta" href="#contact" data-mclose>制作について相談する <span class="ar">→</span></a></div>
 <div id="bcta"><a class="btn" href="#contact">制作について相談する <span class="ar">→</span></a></div>
 <header><div class="wrap"><a class="logo en" href="#top">ACTION U</a>
 <button class="hb" type="button" id="hb" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
-<nav class="en"><a class="sub" href="#philosophy">Philosophy</a><a class="sub" href="#business">Products</a><a class="sub" href="#services">Services</a><a class="sub" href="#works">Works</a><a class="sub" href="#price">Price</a><a class="sub" href="#about">About</a><a class="cta" href="#contact">Contact</a></nav></div></header>
+<nav class="en"><a class="sub" href="philosophy.html">Philosophy</a><a class="sub" href="#business">Products</a><a class="sub" href="#services">Services</a><a class="sub" href="#works">Works</a><a class="sub" href="#price">Price</a><a class="sub" href="#about">About</a><a class="cta" href="#contact">Contact</a></nav></div></header>
 
 <style>
 .hero{position:relative;overflow:hidden;height:calc(100svh - var(--hh));min-height:520px;display:flex;flex-direction:column;border-bottom:1px solid var(--ink)}
@@ -199,8 +199,10 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
    <div class="pnum" id="pnum" aria-label="こだわりの番号"></div>
    <div class="pp-panel" id="ppanel" role="tabpanel"></div>
   </div>
+  <nav class="thk" aria-label="ACTION Uの考え方"><span>READ MORE</span><a href="philosophy.html"><b>01</b>Our Philosophy<em>制作思想</em></a><a href="value.html"><b>02</b>The Value of Design<em>デザインの価値</em></a><a href="calculator.html"><b>03</b>Value Calculator<em>価値シミュレーター</em></a><a href="founder.html"><b>04</b>Why We Seek Beauty<em>創業者の思想</em></a></nav>
  </div>
 </section>
+<style>.thk{display:flex;flex-wrap:wrap;align-items:stretch;border-top:1px solid var(--ink);margin-top:clamp(14px,2.4vh,28px)}.thk span{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--mute);padding:12px 16px 12px 0;align-self:center}.thk a{flex:1 1 0;min-width:150px;text-decoration:none;padding:10px 14px;border-left:1px solid var(--line);font:700 14px/1.3 "Space Grotesk",Archivo,sans-serif;transition:background .25s,color .25s}.thk a:hover{background:var(--ink);color:var(--bg)}.thk b{display:block;font:500 10px "IBM Plex Mono",monospace;color:var(--red);margin-bottom:2px}.thk em{display:block;font:400 11px "Hiragino Sans",sans-serif;font-style:normal;color:var(--mute);margin-top:2px}.thk a:hover em{color:inherit}@media(max-width:900px){.thk a{min-width:45%;flex:1 1 45%;border-bottom:1px solid var(--line)}.thk span{width:100%}}</style>
 
 <style>
 .prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
@@ -796,7 +798,7 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
   <div class="ft-top">
    <div class="ft-cta"><p class="ft-k">TOKYO, JAPAN <span>/</span> DESIGN · WEB · APP</p><p class="ft-c">次の可能性を、<br>一緒につくる。</p><a class="ft-btn" href="#contact">制作について相談する <span aria-hidden="true">→</span></a></div>
    <nav class="ft-nav" aria-label="フッターメニュー">
-    <div><h3>STUDIO</h3><a href="#philosophy">Philosophy</a><a href="#about">About</a><a href="#news">News</a></div>
+    <div><h3>STUDIO</h3><a href="philosophy.html">Our Philosophy</a><a href="value.html">Value of Design</a><a href="calculator.html">Value Calculator</a><a href="founder.html">Why We Seek Beauty</a><a href="#philosophy">Philosophy</a><a href="#about">About</a><a href="#news">News</a></div>
     <div><h3>PROJECTS</h3><a href="#business">Products</a><a href="#works">Works</a><a href="#flow">Process</a></div>
     <div><h3>SERVICES</h3><a href="#services" data-svc="0">Web</a><a href="#services" data-svc="1">App UI</a><a href="#services" data-svc="2">UI Review</a><a href="#price">Price</a></div>
    </nav>

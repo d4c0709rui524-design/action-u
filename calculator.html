@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VALUE CALCULATOR｜Webデザイン投資価値シミュレーター — ACTION U</title>
+<meta name="description" content="価格ではなく、価値を計算する。Web制作費用を使用期間・訪問数・回収条件・総保有コストから多角的に試算できるシミュレーター。計算はブラウザ内で完結します。">
+<link rel="canonical" href="https://d4c0709rui524-design.github.io/action-u/calculator.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ACTION U"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="VALUE CALCULATOR｜Webデザイン投資価値シミュレーター — ACTION U"><meta property="og:description" content="価格ではなく、価値を計算する。Web制作費用を使用期間・訪問数・回収条件・総保有コストから多角的に試算できるシミュレーター。計算はブラウザ内で完結します。">
+<meta property="og:url" content="https://d4c0709rui524-design.github.io/action-u/calculator.html"><meta property="og:image" content="https://d4c0709rui524-design.github.io/action-u/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f4f2">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="ph-h"><div class="wrap"><a class="logo" href="./">ACTION U</a>
+<nav aria-label="メインメニュー"><a class="sub" href="./#services">Services</a><a class="sub" href="./#works">Works</a><a class="sub" href="./#price">Price</a><a class="sub" href="./#about">About</a><a class="cta" href="./#contact">Contact</a></nav></div></header>
+<nav class="subnav" aria-label="ACTION Uの考え方"><div class="wrap"><a href="philosophy.html">01 PHILOSOPHY</a><a href="value.html">02 VALUE OF DESIGN</a><a href="calculator.html">03 VALUE CALCULATOR</a><a href="founder.html">04 WHY WE SEEK BEAUTY</a></div></nav>
+<main id="main">
+<style>
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.ch button{all:unset;cursor:pointer;padding:10px 14px;border:1px solid var(--ink);font-size:14px;line-height:1.3;background:#fff}
+.ch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ch button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.mode{display:inline-flex;border:1px solid var(--ink)}
+.mode button{all:unset;cursor:pointer;padding:10px 16px;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em}
+.mode button[aria-pressed=true]{background:var(--ink);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(24px,4vw,64px)}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+.stp{border-top:1px solid var(--ink);padding:20px 0 8px}
+.stp h3{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.12em;margin:0 0 14px;display:flex;gap:10px;align-items:center}
+.stp h3 span{color:var(--mute)}
+.f{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.f label{font-size:14px;line-height:1.5}
+.f .help{grid-column:1/-1;font-size:12px;color:var(--mute);line-height:1.6}
+.f .iv{display:flex;align-items:baseline;gap:6px}
+.f input[type=number]{width:9.5em;border:0;border-bottom:1.5px solid var(--ink);background:transparent;font:700 20px "Space Grotesk",Archivo,sans-serif;text-align:right;padding:2px 0}
+.f .u{font-size:12px;color:var(--mute);min-width:2.2em}
+.f input[type=range]{grid-column:1/-1;width:100%;accent-color:#111;height:22px}
+.f.skip input[type=number]{color:#aaa}
+.tag{display:inline-block;font:500 10px "IBM Plex Mono",monospace;letter-spacing:.08em;background:var(--yel);padding:2px 6px;margin-left:6px;vertical-align:2px}
+.sim{padding:clamp(72px,9vw,128px) 0;border-bottom:1px solid var(--line)}
+.sim .hd{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,32px);margin-bottom:clamp(28px,4vw,48px)}
+.sim .hd>div:first-child{grid-column:1/7}.sim .hd>div:last-child{grid-column:7/13}
+@media(max-width:900px){.sim .hd>div{grid-column:1/-1!important}}
+.sim .no{font:700 clamp(64px,8vw,128px)/.8 "Space Grotesk",Archivo,sans-serif;letter-spacing:-.06em;-webkit-text-stroke:1px #111;color:transparent;display:block;margin-bottom:12px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--ink)}
+.res>div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}
+.res span{display:block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--mute);margin-bottom:6px}
+.res b{font:700 clamp(26px,3vw,42px)/1.05 "Space Grotesk",Archivo,sans-serif;letter-spacing:-.03em;word-break:break-all}
+.res b small{font-size:.42em;margin-left:3px;letter-spacing:0}
+.res .key b{color:var(--red)}
+details.fx{margin-top:18px;border:1px solid var(--line);background:#fff}
+details.fx summary{cursor:pointer;padding:12px 16px;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em}
+details.fx pre{margin:0;padding:0 16px 16px;font:400 13px/1.9 "IBM Plex Mono",monospace;white-space:pre-wrap}
+.warn{font-size:13px;line-height:1.8;color:#444;background:#fff;border-left:3px solid var(--yel);padding:12px 16px;margin-top:16px}
+.bars{margin-top:24px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(110px,180px) 1fr auto;gap:12px;align-items:center;font-size:13px}
+.bar i{display:block;height:18px;background:#111;width:var(--w,0%);transition:width .5s var(--ease);min-width:1px}
+.bar.web i{background:var(--red)}
+.bar em{font:500 12px "IBM Plex Mono",monospace;font-style:normal;white-space:nowrap}
+@media(max-width:600px){.bar{grid-template-columns:1fr auto}.bar i{grid-column:1/-1;order:3}}
+.cmp-rows .row{display:grid;grid-template-columns:1.4fr 1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.cmp-rows input,.cmp-rows select{border:1px solid #11111140;background:#fff;padding:8px;font-size:14px;width:100%}
+.cmp-rows button{all:unset;cursor:pointer;padding:6px 10px;font-size:18px}
+@media(max-width:600px){.cmp-rows .row{grid-template-columns:1fr 1fr}.cmp-rows .row>:nth-child(3){grid-column:1}}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:#fff;border:1px solid #11111126;padding:18px}
+.plan h4{margin:0 0 10px;font:700 15px "Space Grotesk",Archivo,sans-serif;display:flex;justify-content:space-between;gap:8px}
+.plan h4 input{border:0;border-bottom:1px solid #ccc;font:inherit;width:100%;background:transparent}
+.plan .pf2{display:grid;grid-template-columns:1fr 7.5em;gap:6px 8px;align-items:center;font-size:12.5px;margin-bottom:6px}
+.plan .pf2 input{border:1px solid #11111140;padding:6px;font:500 14px "Space Grotesk",Archivo,sans-serif;text-align:right;width:100%}
+.plan .tot{border-top:1px solid var(--ink);margin-top:12px;padding-top:10px;font:700 24px "Space Grotesk",Archivo,sans-serif}
+.plan .tot small{display:block;font:500 11px "IBM Plex Mono",monospace;color:var(--mute);letter-spacing:.08em}
+@media(max-width:900px){.plans{grid-template-columns:1fr}}
+.pay{display:grid;grid-template-columns:1fr 2fr;gap:24px}
+.pay .tl{display:grid;grid-template-columns:3fr 3fr 4fr;gap:4px}
+.pay .tl div{background:#111;color:#fff;padding:14px;font-size:13px}.pay .tl div:nth-child(2){background:#333}.pay .tl div:nth-child(3){background:#555}
+.pay .tl b{display:block;font:700 22px "Space Grotesk",Archivo,sans-serif}
+.pay .one{background:#111;color:#fff;padding:14px;font-size:13px}.pay .one b{display:block;font:700 22px "Space Grotesk",Archivo,sans-serif}
+@media(max-width:800px){.pay{grid-template-columns:1fr}.pay .tl{grid-template-columns:1fr}}
+.wp{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--line)}
+.wp li{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wp button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:16px;min-height:96px}
+.wp button:hover,.wp button[aria-expanded=true]{background:#111;color:#fff}
+.wp button:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.wp .n{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.1em;opacity:.6;display:block;margin-bottom:6px}
+.wp .t{font-weight:700;font-size:15px}
+@media(max-width:900px){.wp{grid-template-columns:repeat(2,1fr)}}
+.wpd{margin-top:16px;background:#fff;border:1px solid var(--ink);padding:24px;display:none}
+.wpd.on{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.wpd h4{margin:0 0 6px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--mute)}
+.wpd p{margin:0;font-size:14px;line-height:1.8}
+@media(max-width:800px){.wpd.on{grid-template-columns:1fr}}
+.qa{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(24px,4vw,64px)}
+.qa div{border-top:1px solid #ffffff33;padding:18px 0}
+.qa b{display:block;font-size:16px;margin-bottom:6px}
+.qa p{margin:0;font-size:14px;line-height:1.8;color:#cfcfcb}
+.qa .st{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.1em;border:1px solid #ffffff66;padding:2px 6px;margin-left:6px;vertical-align:2px;color:#fff}
+@media(max-width:800px){.qa{grid-template-columns:1fr}}
+.report{background:#fff;border:1px solid var(--ink);padding:clamp(24px,4vw,56px)}
+.report h3{font:700 clamp(28px,4vw,56px)/.95 "Space Grotesk",Archivo,sans-serif;letter-spacing:-.04em;margin:0 0 6px}
+.report table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14px}
+.report th,.report td{text-align:left;padding:11px 8px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.report th{font-weight:500;color:#444;width:46%}
+.report td{font:700 16px "Space Grotesk","Hiragino Sans",sans-serif}
+.report .meta{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.report input{border:0;border-bottom:1.5px solid var(--ink);font-size:16px;padding:4px 0;background:transparent;min-width:14em}
+@media print{
+ body *{visibility:hidden}
+ #report,#report *{visibility:visible}
+ #report{position:absolute;left:0;top:0;width:100%;border:0;padding:0}
+ .noprint{display:none!important}
+}
+</style>
+<!--JS:js/calc-core.js,js/calculator.js-->
+
+<section class="hero" aria-labelledby="c01" style="min-height:auto;background:#0b0b0b">
+ <div class="bg" style="opacity:.55"><img src="img/kit/bg-construct.jpg" alt="" style="filter:invert(1) grayscale(1) brightness(.5)"></div>
+ <svg class="draft" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <line class="draw" x1="120" y1="780" x2="1540" y2="780"/><line class="draw" x1="120" y1="80" x2="120" y2="780" style="animation-delay:.2s"/>
+  <path class="draw acc" d="M120 780 C420 760 640 520 900 380 S1350 160 1540 120" style="animation-delay:.6s"/>
+  <text x="1380" y="800">t (years)</text><text x="132" y="96">value</text><text x="1120" y="190">V(t) = Σ value − cost</text>
+ </svg>
+ <div class="wrap in stg" style="padding-block:clamp(72px,10vw,150px)">
+  <p class="k"><i></i><b>ACTION U VALUE CALCULATOR.</b> Webデザイン投資価値シミュレーター</p>
+  <h1 class="huge" id="c01">VALUE<br>CALCULATOR.</h1>
+  <p class="copy">70万円のWebサイトは、<br>本当に高いのでしょうか。</p>
+  <p class="sub">制作費用だけを見れば、大きな金額に感じるかもしれません。しかし、そのWebサイトは何年間、何人の顧客に、あなたの企業の価値を伝えるのでしょうか。価格だけでは見えない価値を、さまざまな角度から考えてみましょう。</p>
+  <div class="btns" style="margin-top:28px"><a class="btn" href="#setup" style="background:#fff;color:#111;border-color:#fff">あなたの企業の投資価値を計算する <span aria-hidden="true">↓</span></a></div>
+  <p class="note" style="color:#b5b5b1;margin-top:20px">※ 70万円は説明用の仮の金額です（ACTION UのWeb制作は70万円〜）。入力した数値はこのブラウザの中だけで計算され、外部に送信・保存されません。</p>
+ </div>
+</section>
+
+<section class="sec tight gridbg" id="setup" aria-labelledby="c-setup">
+ <div class="wrap">
+  <div class="grid12" style="align-items:end;margin-bottom:28px">
+   <div class="c1-6"><p class="k"><i class="c"></i><b>SETUP</b> 共通の入力</p><h2 class="jh" id="c-setup" style="margin-top:18px">価格ではなく、<br>価値を計算する。</h2></div>
+   <div class="c7-12"><p class="lead" style="margin:0">ここで入力した数値は、下の7つのシミュレーターすべてに反映されます。わからない項目は空欄のままで構いません。初期値はすべて<b>シミュレーション用の仮定値</b>で、業界平均ではありません。</p></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;margin-bottom:20px">
+   <div><p class="k" style="margin-bottom:10px" id="ind-l"><b>業種</b></p><div class="ch" id="ind" role="group" aria-labelledby="ind-l"></div></div>
+   <div><p class="k" style="margin-bottom:10px" id="mode-l"><b>表示モード</b></p><div class="mode" id="mode" role="group" aria-labelledby="mode-l"><button data-m="simple" aria-pressed="true">簡易モード</button><button data-m="detail" aria-pressed="false">詳細モード（経営者向け）</button></div></div>
+  </div>
+  <div class="steps" id="steps"></div>
+  <div class="btns noprint" style="margin-top:20px"><button class="btn o" type="button" id="reset">入力をリセット</button></div>
+ </div>
+</section>
+
+<div id="sims"></div>
+
+<section class="sec" aria-labelledby="c-pay">
+ <span class="num">WHAT YOU ARE PAYING FOR</span>
+ <div class="wrap">
+  <div class="grid12" style="margin-bottom:36px"><div class="c1-6"><p class="k"><i class="y"></i><b>WHAT YOU ARE PAYING FOR</b></p><h2 class="jh" id="c-pay" style="margin-top:18px">制作費用の中には、<br>どのような仕事があるのでしょうか。</h2></div><div class="c7-12 lead"><p>Webサイトの制作費用には、プログラミング以外にもさまざまな仕事が含まれます。工程を選ぶと、具体的な作業内容、目的、お客様にとっての価値が表示されます。</p><p class="note">工程ごとの金額は、案件ごとのお見積もりで提示します。ここでは仕事の中身のみを紹介しています。</p></div></div>
+  <ul class="wp" id="wp"></ul>
+  <div class="wpd" id="wpd" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="sec tight paper" aria-labelledby="c-ba">
+ <div class="wrap grid12" style="align-items:center">
+  <div class="c1-6"><p class="k"><i class="c"></i><b>BEFORE &amp; AFTER</b></p><h2 class="jh" id="c-ba" style="margin-top:18px">同じ商品、同じ価格。<br>デザインだけが違う。</h2></div>
+  <div class="c7-12"><p class="lead" style="margin:0 0 20px">寿司店、化粧品、ホテル、アパレル、学習塾。掲載情報が同じ二つのサイトを見比べて、どちらに惹かれるかを選べます。正解はありません。題材はすべて架空のサンプルです。</p><a class="btn" href="value.html#v05">比較体験へ — THE VALUE OF DESIGN <span aria-hidden="true">→</span></a></div>
+ </div>
+</section>
+
+<section class="sec dark" aria-labelledby="c-conf" style="background:#0b0b0b">
+ <span class="num" style="color:#8a8a86">PURCHASE CONFIDENCE</span>
+ <div class="wrap">
+  <div class="grid12" style="margin-bottom:40px"><div class="c1-6"><p class="k"><i></i><b>PURCHASE CONFIDENCE</b></p><h2 class="jh" id="c-conf" style="margin-top:18px">依頼する前の不安に、<br>先に答えておきたい。</h2></div><div class="c7-12 lead"><p>価格への抵抗は、金額そのものだけではなく、完成するデザインへの不安から生まれることがあります。ACTION Uの取り組みをまとめました。</p><p class="note">「検討中」は現在準備している取り組みです。正式な条件はお見積もり・ご契約時にお伝えします。</p></div></div>
+  <div class="qa">
+   <div><b>完成イメージがわからない</b><p>制作工程を可視化し、各段階でデザインを確認いただきます。契約前のデザインプレビューも準備しています。<span class="st">検討中</span></p></div>
+   <div><b>自社の世界観が伝わるか不安</b><p>最初に企業理念・歴史・お客様について丁寧にヒアリングし、言葉にしてから設計を始めます。</p></div>
+   <div><b>好みのデザインになるかわからない</b><p>方向性の異なる複数のデザイン案を比較できる形でご提示し、対話を通して絞り込みます。</p></div>
+   <div><b>追加料金が発生するか不安</b><p>お見積もりは総額で提示し、追加費用が発生しうる条件を事前に明示します。</p></div>
+   <div><b>修正してもらえるか不安</b><p>修正の範囲と回数は、ご契約前に条件として明示します。無制限・無料を前提とはしていません。</p></div>
+   <div><b>公開後の運用が不安</b><p>更新・保守のご相談を承ります。具体的なプランと費用はご相談の上でご提案します。</p></div>
+   <div><b>制作する必要性がわからない</b><p>現状のWebサイトについて、改善できる点をご相談の中で整理します（UI提案・改善）。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="rep-sec" aria-labelledby="c-rep">
+ <span class="num">PERSONAL INVESTMENT REPORT</span>
+ <div class="wrap">
+  <div class="report" id="report">
+   <div class="meta"><div><p class="k" style="margin:0 0 12px"><b>ACTION U VALUE CALCULATOR</b></p><h3 id="c-rep">YOUR DESIGN<br>INVESTMENT REPORT.</h3></div><div class="noprint"><label class="k" for="co" style="margin-bottom:6px"><b>企業名（任意）</b></label><input id="co" type="text" autocomplete="organization" placeholder="未入力でも作成できます"></div></div>
+   <table><tbody id="rep"></tbody></table>
+   <p class="note" style="margin-top:20px" id="rep-note"></p>
+   <div class="btns noprint" style="margin-top:20px"><button class="btn" type="button" id="print">レポートを印刷・PDFで保存</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="final dark" aria-labelledby="c-end" style="background:#0b0b0b;min-height:auto;text-align:left">
+ <div class="wrap" style="position:relative;padding-block:clamp(110px,14vw,200px)">
+  <p class="jh rv" id="c-end" style="font-size:clamp(30px,5vw,72px);line-height:1.4;margin:0 0 48px">価格は、支払う金額。<br>価値は、その先に生まれるもの。</p>
+  <div class="lead rv"><p>Webサイトは、企業の価値を社会に伝える玄関です。何年間も、何千人もの人々に、あなたの企業の理念や世界観を届ける場所になるかもしれません。</p><p>だからこそ、制作費用だけで判断するのではなく、そのWebサイトが企業にとってどのような役割を持つのかを考えてほしい。</p><p>私たちは、安さだけで選ばれる会社を目指していません。企業の価値を理解し、その価値にふさわしいデザインをつくる会社でありたいと考えています。<b>美しさで心を動かし、数字で納得していただく。</b></p></div>
+  <p class="rv" style="font:900 clamp(40px,6vw,84px)/.9 Archivo,sans-serif;letter-spacing:-.03em;margin:56px 0 12px">ACTION U</p>
+  <p class="rv" style="margin:0 0 40px;font-weight:700">伝わるデザインを、論理でつくる。</p>
+  <div class="btns rv"><a class="btn" href="./#contact">自社のWebサイトについて相談する</a><a class="btn o" href="./#contact">デザインプレビューについて相談する</a><a class="btn o" href="philosophy.html">ACTION Uの制作思想を見る</a><a class="btn o" href="./#works">制作例を見る</a></div>
+ </div>
+</section>
+</main>
+<footer class="pf"><div class="wrap">
+<div class="stripe"><i style="background:var(--red)"></i><i style="background:var(--yel)"></i><i style="background:var(--cyan)"></i></div>
+<div class="cols">
+ <div><h3>ACTION U</h3><p style="margin:0;font-size:15px;line-height:2;color:#d9d9d5">伝わるデザインを、論理でつくる。<br>東京理科大学発のデザインチーム。</p></div>
+ <div><h3>THINKING</h3><a href="philosophy.html">Our Philosophy</a><a href="value.html">The Value of Design</a><a href="calculator.html">Value Calculator</a><a href="founder.html">Why We Seek Beauty</a></div>
+ <div><h3>STUDIO</h3><a href="./#services">Services</a><a href="./#works">Works</a><a href="./#flow">Process</a><a href="./#price">Price</a></div>
+ <div><h3>CONTACT</h3><a href="./#contact">制作について相談する</a><a href="./#about">About</a><a href="./">Top</a></div>
+</div>
+<p class="logo" aria-hidden="true">ACTION U</p>
+<small>© 2026 ACTION U　伝わるデザインを、論理でつくる。</small>
+</div></footer>
+<script src="js/pages.js" defer></script>
+<script src="js/calc-core.js" defer></script>
+<script src="js/calculator.js" defer></script>
+</body>
+</html>

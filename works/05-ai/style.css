@@ -1,0 +1,90 @@
+/* WORK 05 — AIスタートアップ（CONCEPT WORK / FICTIONAL BRAND） */
+:root{--bg:#05070d;--bg2:#0a0e18;--bl:#2f6bff;--cy:#7fb2ff;--sv:#c7ccd6;--mu:#6b7385;--ln:#2f6bff33;--g:"Space Grotesk","Helvetica Neue",Arial,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+body{background:var(--bg);color:var(--sv);font:400 15px/1.85 var(--g),"Hiragino Sans",sans-serif}
+a{text-decoration:none}
+.m{font-family:var(--m);font-size:11px;letter-spacing:.08em;color:var(--mu)}
+.cut{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+
+/* header */
+.hd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;height:56px;padding:0 24px;background:#05070dcc;backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.hd .logo{font:700 13px var(--g);letter-spacing:.24em;color:#fff}
+.hd .logo i{display:inline-block;width:8px;height:8px;background:var(--bl);margin-right:8px;transform:rotate(45deg)}
+.hd nav{margin-left:auto;display:flex;gap:22px}
+.hd nav a{font:400 11px var(--m);letter-spacing:.1em;color:var(--sv)}
+.hd nav a:hover{color:var(--cy)}
+.hd .clk{font:400 11px var(--m);color:var(--mu);min-width:9em;text-align:right}
+.menu-btn{all:unset;display:none;cursor:pointer;font:400 11px var(--m);letter-spacing:.1em;margin-left:auto}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 88px);overflow:hidden;display:flex;align-items:center}
+.hero .bg{position:absolute;inset:0;background:url(assets/hero.webp) center/cover;opacity:.55}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero svg *{vector-effect:non-scaling-stroke;fill:none}
+.grid line{stroke:#2f6bff1f}
+.ax{stroke:#2f6bff80}
+.rot{transform-origin:1100px 450px;animation:rot 40s linear infinite}
+.rot2{transform-origin:1100px 450px;animation:rot 26s linear infinite reverse}
+.rot circle,.rot polygon,.rot2 polygon{stroke:var(--cy);stroke-width:1}
+.draw{stroke-dasharray:2000;stroke-dashoffset:2000;animation:dr 3s ease-out forwards}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes dr{to{stroke-dashoffset:0}}
+.hero .in{position:relative;padding:0 clamp(24px,6vw,96px);max-width:1000px}
+.hero h1{margin:16px 0 24px;font:500 clamp(44px,6.4vw,100px)/.98 var(--g);letter-spacing:-.03em;color:#fff}
+.hero h1 span{color:var(--cy)}
+.hero p{max-width:34em;color:#aab3c5}
+.btn{display:inline-flex;align-items:center;gap:14px;margin-top:28px;padding:16px 24px;border:1px solid var(--bl);color:#fff;font:500 13px var(--m);letter-spacing:.08em;background:#2f6bff14;transition:background .3s}
+.btn:hover{background:var(--bl)}
+.coord{position:absolute;right:24px;bottom:20px;text-align:right}
+
+.sec{padding:clamp(96px,12vw,170px) clamp(24px,6vw,96px);border-top:1px solid var(--ln)}
+.h2{margin:14px 0 28px;font:500 clamp(30px,3.6vw,56px)/1.1 var(--g);letter-spacing:-.02em;color:#fff}
+
+/* mission */
+.mis{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.mis figure{margin:0;aspect-ratio:3/2;overflow:hidden}
+.mis img{width:100%;height:100%;object-fit:cover}
+.big{font:400 clamp(20px,2vw,28px)/1.7 var(--g);color:#fff;margin:0 0 20px}
+
+/* services */
+.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln)}
+.sv article{background:var(--bg);padding:32px 28px 40px;position:relative;min-height:300px}
+.sv article::after{content:"";position:absolute;right:20px;top:20px;width:44px;height:44px;border:1px solid var(--bl);transform:rotate(45deg);transition:transform .8s}
+.sv article:hover::after{transform:rotate(225deg)}
+.sv h3{margin:48px 0 12px;font:500 22px/1.3 var(--g);color:#fff}
+.sv p{margin:0;font-size:14px;color:#9aa3b5}
+
+/* how it works */
+.how{background:var(--bg2) url(assets/data-space.webp) center/cover;position:relative}
+.how::before{content:"";position:absolute;inset:0;background:#05070de0}
+.how>*{position:relative}
+.steps{display:flex;gap:0;border:1px solid var(--ln);width:max-content;max-width:100%;flex-wrap:wrap}
+.steps button{all:unset;cursor:pointer;padding:14px 20px;font:400 12px var(--m);letter-spacing:.08em;color:var(--mu);border-right:1px solid var(--ln)}
+.steps button:last-child{border-right:0}
+.steps button[aria-selected=true]{color:#fff;background:#2f6bff26;box-shadow:inset 0 -2px 0 var(--bl)}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:28px;min-height:280px}
+.panel svg{width:100%;height:auto}
+.panel svg *{vector-effect:non-scaling-stroke}
+.panel h3{margin:0 0 12px;font:500 26px/1.3 var(--g);color:#fff}
+
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.case{border-top:1px solid var(--bl);padding-top:18px}
+.case b{display:block;font:500 18px/1.4 var(--g);color:#fff;margin:10px 0}
+.case p{margin:0;font-size:14px;color:#9aa3b5}
+
+/* contact */
+.ct{background:var(--bg) url(assets/texture.webp) center/cover;position:relative}
+.ct::before{content:"";position:absolute;inset:0;background:#05070dcc}
+.ct>*{position:relative}
+.cw{display:block;margin-top:28px}
+footer.f{display:flex;justify-content:space-between;padding:18px 24px;border-top:1px solid var(--ln)}
+
+[data-reveal]{transform:translateY(12px)}
+
+@media(max-width:900px){
+ .hd nav,.hd .clk{display:none}.menu-btn{display:block}
+ .hd nav.is-open{display:flex;flex-direction:column;position:fixed;inset:56px 0 auto 0;background:var(--bg);padding:20px 24px;gap:18px;border-bottom:1px solid var(--ln)}
+ .mis,.panel{grid-template-columns:1fr}
+ .sv,.cases{grid-template-columns:1fr}
+ .coord{display:none}
+}

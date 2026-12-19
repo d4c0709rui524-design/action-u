@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QORIVEN AI — Concept Work by ACTION U（架空ブランド）</title>
+<meta name="description" content="ACTION Uによる自主制作のコンセプト作品。架空のAIスタートアップのWebサイト制作例です。実在の企業・サービスではありません。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-back="../../index.html#works">
+
+<header class="hd">
+ <a class="logo" href="#top"><i></i>QORIVEN</a>
+ <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">[ MENU ]</button>
+ <nav id="menu" aria-label="メニュー"><a href="#mission">/mission</a><a href="#services">/services</a><a href="#how">/how-it-works</a><a href="#cases">/cases</a><a href="#contact">/contact</a></nav>
+ <span class="clk" id="clk" aria-hidden="true">TYO 00:00:00</span>
+</header>
+
+<main id="top">
+ <section class="hero" aria-labelledby="h1">
+  <div class="bg" aria-hidden="true"></div>
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <g class="grid" id="grid"></g>
+   <line class="ax draw" x1="0" y1="450" x2="1600" y2="450"/><line class="ax draw" x1="1100" y1="0" x2="1100" y2="900" style="animation-delay:.3s"/>
+   <g class="rot"><circle cx="1100" cy="450" r="260"/><circle cx="1100" cy="450" r="180" stroke-dasharray="4 8"/><polygon points="1100,190 1325,580 875,580"/></g>
+   <g class="rot2"><polygon points="1100,320 1230,450 1100,580 970,450"/></g>
+   <circle cx="1100" cy="450" r="5" style="fill:#2f6bff;stroke:none"/>
+  </svg>
+  <div class="in">
+   <p class="m">// QORIVEN AI — PRECISION INTELLIGENCE（架空のスタートアップ）</p>
+   <h1 id="h1">Make every<br>decision <span>measurable.</span></h1>
+   <p>QORIVENは、企業の判断を「説明できるAI」で支えるスタートアップです。答えだけでなく、その根拠と確からしさまで示します。</p>
+   <a class="btn cut" href="#contact">REQUEST A DEMO →</a>
+  </div>
+  <span class="coord m">x: 1100 / y: 450 / θ: rotating</span>
+ </section>
+
+ <section class="sec mis" id="mission" aria-labelledby="h-mi">
+  <div>
+   <span class="m">01 / MISSION</span>
+   <h2 class="h2" id="h-mi" data-reveal>速さより、<br>確かさを。</h2>
+   <p class="big" data-reveal>AIが出した答えを、人が理解して使える社会へ。</p>
+   <p data-reveal>私たちは、ブラックボックスのまま判断を委ねるAIではなく、根拠をたどれるAIをつくります。精度、説明性、検証可能性。この3つを同時に満たすことが、企業がAIを信頼するための条件だと考えています。</p>
+  </div>
+  <figure data-reveal><img src="assets/structure.webp" alt="金属の板とガラスのキューブが正確に組み合わさった構造物" loading="lazy"></figure>
+ </section>
+
+ <section class="sec" id="services" aria-labelledby="h-sv">
+  <span class="m">02 / SERVICES</span>
+  <h2 class="h2" id="h-sv">3つのプロダクト</h2>
+  <div class="sv">
+   <article data-reveal><span class="m">Q-01</span><h3>Forecast</h3><p>需要や売上の予測を、幅（信頼区間）とともに提示します。</p></article>
+   <article data-reveal><span class="m">Q-02</span><h3>Explain</h3><p>予測に効いた要因を分解し、意思決定の会議で説明できる形にします。</p></article>
+   <article data-reveal><span class="m">Q-03</span><h3>Monitor</h3><p>運用中のモデルの精度低下を検知し、再学習のタイミングを知らせます。</p></article>
+  </div>
+ </section>
+
+ <section class="sec how" id="how" aria-labelledby="h-hw">
+  <span class="m">03 / HOW IT WORKS</span>
+  <h2 class="h2" id="h-hw">仕組み</h2>
+  <div class="steps" role="tablist" aria-label="仕組みのステップ">
+   <button role="tab" aria-selected="true" aria-controls="p1">01 INPUT</button><button role="tab" aria-selected="false" aria-controls="p2">02 MODEL</button><button role="tab" aria-selected="false" aria-controls="p3">03 EXPLAIN</button><button role="tab" aria-selected="false" aria-controls="p4">04 DECIDE</button>
+  </div>
+  <div class="panel" id="p1" role="tabpanel"><svg viewBox="0 0 400 240" aria-hidden="true"><g stroke="#7fb2ff" fill="none"><rect x="20" y="40" width="80" height="40"/><rect x="20" y="100" width="80" height="40"/><rect x="20" y="160" width="80" height="40"/><path d="M100 60 H200 M100 120 H200 M100 180 H200 M200 60 V180"/><circle cx="260" cy="120" r="40"/></g></svg><div><h3>データを整える</h3><p>社内の売上、在庫、外部の気象や暦など、ばらばらのデータを一つの形式にそろえます。</p></div></div>
+  <div class="panel" id="p2" role="tabpanel" hidden><svg viewBox="0 0 400 240" aria-hidden="true"><g stroke="#7fb2ff" fill="none"><circle cx="80" cy="60" r="8"/><circle cx="80" cy="120" r="8"/><circle cx="80" cy="180" r="8"/><circle cx="200" cy="90" r="8"/><circle cx="200" cy="150" r="8"/><circle cx="320" cy="120" r="8"/><path d="M88 60 L192 90 M88 60 L192 150 M88 120 L192 90 M88 120 L192 150 M88 180 L192 90 M88 180 L192 150 M208 90 L312 120 M208 150 L312 120"/></g></svg><div><h3>予測モデルを学習する</h3><p>複数のモデルを比較し、精度と安定性のバランスが最もよいものを選びます。</p></div></div>
+  <div class="panel" id="p3" role="tabpanel" hidden><svg viewBox="0 0 400 240" aria-hidden="true"><g fill="#2f6bff"><rect x="40" y="40" width="240" height="22"/><rect x="40" y="80" width="170" height="22" opacity=".8"/><rect x="40" y="120" width="110" height="22" opacity=".6"/><rect x="40" y="160" width="60" height="22" opacity=".4"/></g><line x1="40" y1="20" x2="40" y2="200" stroke="#7fb2ff"/></svg><div><h3>根拠を分解する</h3><p>どの要因が、どれだけ結果に効いたのか。予測の理由を、図で説明できる形にします。</p></div></div>
+  <div class="panel" id="p4" role="tabpanel" hidden><svg viewBox="0 0 400 240" aria-hidden="true"><g stroke="#7fb2ff" fill="none"><path d="M20 200 C120 190 160 80 380 40"/><path d="M20 200 C120 200 180 120 380 90" stroke-dasharray="4 6"/><path d="M20 200 C120 210 200 160 380 140" stroke-dasharray="4 6"/></g><circle cx="380" cy="90" r="6" fill="#2f6bff"/></svg><div><h3>人が判断する</h3><p>予測の幅と根拠を見たうえで、最終的な判断は人が行います。AIは判断の材料を整える役割です。</p></div></div>
+ </section>
+
+ <section class="sec" id="cases" aria-labelledby="h-cs">
+  <span class="m">04 / USE CASES（想定される活用例）</span>
+  <h2 class="h2" id="h-cs">活用のイメージ</h2>
+  <div class="cases">
+   <div class="case" data-reveal><span class="m">RETAIL</span><b>需要予測と発注</b><p>店舗ごとの需要を予測し、発注量の判断材料にする。</p></div>
+   <div class="case" data-reveal><span class="m">MANUFACTURING</span><b>設備の異常検知</b><p>センサーの値から、普段と違う動きを早めに知らせる。</p></div>
+   <div class="case" data-reveal><span class="m">FINANCE</span><b>審査の説明</b><p>判断に効いた要因を示し、説明責任を果たしやすくする。</p></div>
+  </div>
+  <p class="m" style="margin-top:28px">※ 架空の企業のため、導入実績・顧客名・成果の数値はありません。</p>
+ </section>
+
+ <section class="sec ct" id="contact" aria-labelledby="h-ct">
+  <span class="m">05 / CONTACT</span>
+  <h2 class="h2" id="h-ct">法人のお問い合わせ</h2>
+  <p style="max-width:34em">導入のご相談、デモのご依頼はこちらから。</p>
+  <a class="btn cut" href="#" data-demo>CONTACT SALES →</a>
+  <span class="cw m">CONCEPT WORK — FICTIONAL BRAND ／ 自主制作・架空ブランド　※ お問い合わせは受け付けていません。</span>
+ </section>
+ <footer class="f m"><span>© QORIVEN AI (FICTIONAL)</span><span>v0.1 — concept</span></footer>
+</main>
+
+<script src="../shared/common.js" defer></script>
+<script>
+(()=>{const g=document.getElementById('grid');let h='';for(let x=0;x<=1600;x+=80)h+=`<line x1="${x}" y1="0" x2="${x}" y2="900"/>`;for(let y=0;y<=900;y+=80)h+=`<line x1="0" y1="${y}" x2="1600" y2="${y}"/>`;g.innerHTML=h;
+ const c=document.getElementById('clk');const t=()=>{c.textContent='TYO '+new Date().toLocaleTimeString('ja-JP',{hour12:false,timeZone:'Asia/Tokyo'})};t();setInterval(t,1000)})();
+</script>
+<script type="application/json" id="au-note">{"q": "AIスタートアップ。目に見えない技術を、企業の担当者に「信頼できる」と感じてもらうには。", "r": [["色", "黒に、青い光をひとすじ", "計算と精密さの色です。青は「根拠」と「行動」を示す場所だけに使います。"], ["文字", "幾何学体と等幅、/パスの表記", "エンジニアの言葉で話すことで、技術への誠実さを伝えます。"], ["配置", "回る幾何学と、座標の表示", "「すべての判断を測れるものに」という考えを、見た目そのものにしました。"], ["画像", "実物ではなく、構造の図", "見えないAIを、層や格子の構造で表しています。"], ["機能", "仕組みを4段階で説明", "最後の段階を「人が判断する」で終え、AIの役割を正直に伝えます。"]]}</script>
+</body>
+</html>

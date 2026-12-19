@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE AUREVAN — Concept Work by ACTION U（架空ブランド）</title>
+<meta name="description" content="ACTION Uによる自主制作のコンセプト作品。架空の高級ホテルのWebサイト制作例です。実在のホテルではなく、予約は受け付けていません。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-back="../../index.html#works">
+
+<header class="hd">
+ <nav aria-label="メニュー（左）"><a href="#concept" data-en="Concept">コンセプト</a><a href="#rooms" data-en="Rooms">客室</a><a href="#dining" data-en="Dining">ダイニング</a></nav>
+ <a class="logo" href="#top">THE AUREVAN<small>HOTEL &amp; RETREAT</small></a>
+ <div style="display:flex;justify-content:flex-end;gap:28px;align-items:center"><nav class="r" aria-label="メニュー（右）"><a href="#stay" data-en="Stay">滞在</a><a href="#access" data-en="Access">アクセス</a></nav><div class="lang" role="group" aria-label="言語"><button type="button" data-lang-toggle="ja">JP</button><button type="button" data-lang-toggle="en">EN</button></div></div>
+</header>
+
+<main id="top">
+ <section class="hero" aria-labelledby="h1">
+  <img src="assets/hero.webp" alt="夕暮れの水盤に映る、石と木の低層ホテル" fetchpriority="high">
+  <div class="shade"></div>
+  <div class="name"><h1 id="h1">THE AUREVAN</h1><p class="sc" data-en="A quiet stay, beyond the everyday.">日常の外側で、静かに過ごす。</p></div>
+ </section>
+
+ <section class="sec" id="concept" aria-labelledby="h-c">
+  <div class="dia" aria-hidden="true"><i></i></div>
+  <h2 class="h2" id="h-c" data-reveal data-en="Time, gently undone.">時間を、ほどく場所。</h2>
+  <p class="sub sc">Concept</p>
+  <p class="lead" data-reveal data-en="Thirty-two rooms by the water, surrounded by forest. No crowds, no noise — only the sound of water, the light of the hour, and the time you choose to spend.">森に囲まれた水辺に、客室はわずか三十二室。人の多さも、騒がしさもない。聞こえるのは水の音と、移ろう光。過ごし方は、すべてあなたが決めてください。</p>
+ </section>
+
+ <section class="sec rooms" id="rooms" aria-labelledby="h-r">
+  <div class="dia" aria-hidden="true"><i></i></div>
+  <h2 class="h2" id="h-r" data-en="Rooms">客室</h2>
+  <p class="sub sc">Rooms &amp; Suites</p>
+  <div class="rtabs" role="tablist" aria-label="客室タイプ"><button role="tab" aria-selected="true" aria-controls="r1">Garden Twin</button><button role="tab" aria-selected="false" aria-controls="r2">Water Suite</button><button role="tab" aria-selected="false" aria-controls="r3">Forest Villa</button></div>
+  <div class="room" id="r1" role="tabpanel"><figure><img src="assets/room.webp" alt="庭に面した生成りのリネンの客室" loading="lazy"></figure><div><h3>Garden Twin</h3><p data-en="Wake to the garden. Linen, oak and a single wide window.">目覚めると、窓いっぱいの庭。リネンとオーク材だけで仕上げた客室。</p><dl><dt>Size</dt><dd>48 m²</dd><dt>Bed</dt><dd>Twin</dd><dt>From</dt><dd>¥58,000〜（架空）</dd></dl><a class="more" href="#" data-demo>View room</a></div></div>
+  <div class="room" id="r2" role="tabpanel" hidden><figure><img src="assets/bath.webp" alt="庭に面した石の浴槽と湯気" loading="lazy"></figure><div><h3>Water Suite</h3><p data-en="A stone bath opening onto the green, for long, unhurried soaks.">庭に開いた石の浴槽。時間を気にせず、湯に身をあずける。</p><dl><dt>Size</dt><dd>72 m²</dd><dt>Bed</dt><dd>King</dd><dt>From</dt><dd>¥96,000〜（架空）</dd></dl><a class="more" href="#" data-demo>View room</a></div></div>
+  <div class="room" id="r3" role="tabpanel" hidden><figure><img src="assets/hero.webp" alt="水辺に建つ石と木の建物の外観" loading="lazy"></figure><div><h3>Forest Villa</h3><p data-en="A private villa with its own fireplace, deep in the trees.">森の奥に一棟だけ。暖炉のある、独立したヴィラ。</p><dl><dt>Size</dt><dd>120 m²</dd><dt>Bed</dt><dd>King + Twin</dd><dt>From</dt><dd>¥168,000〜（架空）</dd></dl><a class="more" href="#" data-demo>View room</a></div></div>
+ </section>
+
+ <section class="sec dark" id="dining" aria-labelledby="h-d">
+  <div class="duo">
+   <figure data-reveal><img src="assets/dining.webp" alt="キャンドルの光の中に置かれた一皿とワイングラス" loading="lazy"></figure>
+   <div class="t">
+    <div class="dia" aria-hidden="true"><i></i></div>
+    <h2 class="h2" id="h-d" data-en="Dining">ダイニング</h2>
+    <p data-reveal data-en="Ingredients from the surrounding hills and coast, served by candlelight. One sitting each evening.">周辺の山と海で採れた食材を、キャンドルの灯りの下で。ディナーは一晩に一度だけの開催です。</p>
+    <a class="more" href="#" data-demo style="color:#e8dcc5">See the menu</a>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec stay" id="stay" aria-labelledby="h-s">
+  <img src="assets/lounge.webp" alt="真鍮の照明が灯る石の暖炉のラウンジ" loading="lazy">
+  <div class="over"><div class="dia" aria-hidden="true" style="justify-content:flex-start"><i></i></div><h2 class="h2" id="h-s" data-en="The evening hours">夜の過ごし方</h2><p style="max-width:30em" data-en="After dinner, the lounge fire is lit. Books, a glass of something old, and no reason to hurry.">夕食のあとは、ラウンジの暖炉に火が入ります。本と、古いお酒と、急ぐ理由のない夜。</p></div>
+ </section>
+
+ <section class="sec" id="access" aria-labelledby="h-a">
+  <div class="dia" aria-hidden="true"><i></i></div>
+  <h2 class="h2" id="h-a" data-en="Access &amp; Reservations">アクセス・ご予約</h2>
+  <p class="sub sc">Access</p>
+  <div class="acc">
+   <dl>
+    <dt>Address</dt><dd data-en="A fictional hotel — no real address">架空のホテルのため、所在地はありません</dd>
+    <dt>Check-in</dt><dd>15:00</dd>
+    <dt>Check-out</dt><dd>12:00</dd>
+    <dt>Rooms</dt><dd data-en="32 rooms (fictional)">全32室（設定上）</dd>
+   </dl>
+   <div>
+    <p data-en="Reservations are taken by the room and the night. Please contact the concierge for longer stays.">ご予約は一室・一泊から承ります。長期滞在はコンシェルジュまでご相談ください。</p>
+    <a class="book" href="#" data-demo data-en="Check availability">空室を確認する</a>
+    <span class="cw">CONCEPT WORK — FICTIONAL BRAND ／ 自主制作・架空ブランド<br>空室検索・予約・決済は行っていません。</span>
+   </div>
+  </div>
+ </section>
+ <footer class="f"><p>THE AUREVAN</p></footer>
+</main>
+
+<script src="../shared/common.js" defer></script>
+<script type="application/json" id="au-note">{"q": "三十二室だけのホテル。価格ではなく「過ごす時間」で選んでもらうには。", "r": [["色", "深い茶と生成り、金", "木と石と灯りの色です。夜の時間がいちばん美しく見える配色にしました。"], ["文字", "高級セリフと明朝、広い字間", "ゆっくり読ませるための文字です。急がせない設計がホテルの体験と重なります。"], ["配置", "映画のような上下の黒帯と、左右対称", "入口で日常から切り離し、左右対称の落ち着きで格式を伝えます。"], ["写真", "夕暮れと、灯りの入った室内", "「時間を、ほどく」夜の過ごし方が想像できる写真を選びました。"], ["機能", "客室をタブで比べる", "三つの部屋を、同じ場所で切り替えて比べられます。"]]}</script>
+</body>
+</html>

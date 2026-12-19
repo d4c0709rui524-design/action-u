@@ -1,0 +1,85 @@
+/* WORK 07 — 高級ホテル（CONCEPT WORK / FICTIONAL BRAND） */
+:root{--br:#2a1f18;--br2:#3a2a20;--iv:#efe6d6;--iv2:#f7f1e6;--au:#b8955a;--tx:#5a4a3c;--s:"Cormorant Garamond","Noto Serif JP","Hiragino Mincho ProN",serif;--j:"Noto Serif JP","Hiragino Mincho ProN",serif;--ease:cubic-bezier(.4,0,.1,1)}
+body{background:var(--iv2);color:var(--tx);font:300 15px/2.2 var(--j);letter-spacing:.06em}
+a{text-decoration:none}
+.sc{font:500 12px/1 var(--s);letter-spacing:.32em;text-transform:uppercase}
+
+/* symmetrical header */
+.hd{position:absolute;left:0;right:0;top:32px;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:26px clamp(20px,5vw,72px);color:#f4ead7}
+.hd nav{display:flex;gap:28px}.hd nav.r{justify-content:flex-end}
+.hd nav a{font:500 12px var(--s);letter-spacing:.3em;text-transform:uppercase}
+.hd nav a:hover{color:var(--au)}
+.hd .logo{text-align:center;font:400 22px/1 var(--s);letter-spacing:.42em;padding-left:.42em}
+.hd .logo small{display:block;font-size:9px;letter-spacing:.6em;margin-top:8px;opacity:.7}
+.lang{display:flex;gap:10px}.lang button{all:unset;cursor:pointer;font:500 11px var(--s);letter-spacing:.2em;opacity:.6}.lang button[aria-pressed=true]{opacity:1;box-shadow:inset 0 -1px 0 var(--au)}
+
+/* cinematic hero with letterbox bars */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#000}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 24s var(--ease) both}
+@keyframes kb{from{transform:scale(1.12) translate(1%,1%)}to{transform:scale(1) translate(0,0)}}
+.hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#000;z-index:2}
+.hero::before{top:0}.hero::after{bottom:0}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#00000066,transparent 30%,transparent 60%,#000000aa);z-index:1}
+.hero .name{position:absolute;left:0;right:0;bottom:15vh;z-index:3;text-align:center;color:#f4ead7}
+.hero h1{margin:0;font:300 clamp(34px,5vw,72px)/1 var(--s);letter-spacing:.32em;padding-left:.32em;opacity:0;animation:up 2.4s 1s var(--ease) forwards}
+.hero .name p{margin:16px 0 0;opacity:0;animation:up 2.4s 1.6s var(--ease) forwards}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.sec{padding:clamp(110px,15vw,210px) clamp(24px,8vw,140px)}
+.dia{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--au);margin-bottom:28px}
+.dia::before,.dia::after{content:"";width:60px;height:1px;background:var(--au)}
+.dia i{width:7px;height:7px;background:var(--au);transform:rotate(45deg)}
+.h2{text-align:center;margin:0 0 12px;font:300 clamp(30px,3.4vw,52px)/1.3 var(--s);letter-spacing:.14em;color:var(--br)}
+.sub{text-align:center;margin:0 0 56px}
+.lead{max-width:36em;margin:0 auto;text-align:center}
+
+/* rooms switcher */
+.rooms{background:var(--iv)}
+.rtabs{display:flex;justify-content:center;gap:36px;margin-bottom:40px;flex-wrap:wrap}
+.rtabs button{all:unset;cursor:pointer;font:500 13px var(--s);letter-spacing:.3em;text-transform:uppercase;padding-bottom:8px;color:#9a8a76}
+.rtabs button[aria-selected=true]{color:var(--br);box-shadow:inset 0 -1px 0 var(--au)}
+.room{display:grid;grid-template-columns:3fr 2fr;gap:clamp(28px,5vw,72px);align-items:center}
+.room figure{margin:0;aspect-ratio:3/2;overflow:hidden}
+.room img{width:100%;height:100%;object-fit:cover;animation:fadein 1.2s var(--ease)}
+@keyframes fadein{from{opacity:0}}
+.room h3{margin:0 0 6px;font:300 32px/1.2 var(--s);letter-spacing:.1em;color:var(--br)}
+.room dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:20px 0;font-size:13px}
+.room dt{color:var(--au);font:500 11px var(--s);letter-spacing:.24em;text-transform:uppercase;padding-top:4px}
+.room dd{margin:0}
+.more{display:inline-block;font:500 12px var(--s);letter-spacing:.32em;text-transform:uppercase;color:var(--br);padding-bottom:6px;border-bottom:1px solid var(--au);transition:color .4s}
+.more:hover{color:var(--au)}
+
+/* dining & stay: dark film strips */
+.dark{background:var(--br);color:#e8dcc5}
+.dark .h2{color:#f4ead7}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.duo figure{margin:0;aspect-ratio:4/5;overflow:hidden}
+.duo img{width:100%;height:100%;object-fit:cover}
+.duo .t{max-width:26em}
+.duo .t .h2,.duo .t .dia{text-align:left;justify-content:flex-start}
+.duo.rev figure{order:2}
+.stay{position:relative;padding:0;height:min(92svh,880px);overflow:hidden}
+.stay img{width:100%;height:100%;object-fit:cover}
+.stay .over{position:absolute;inset:auto 0 0 0;padding:72px clamp(24px,8vw,140px);background:linear-gradient(0deg,#1a120ccc,transparent);color:#f4ead7}
+.stay .over .h2{text-align:left;color:#f4ead7}
+
+/* access */
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);max-width:960px;margin:0 auto}
+.acc dl{display:grid;grid-template-columns:7em 1fr;gap:12px 20px;margin:0;font-size:14px}
+.acc dt{font:500 11px var(--s);letter-spacing:.24em;text-transform:uppercase;color:var(--au);padding-top:4px}
+.acc dd{margin:0}
+.book{display:inline-block;margin-top:28px;padding:18px 44px;border:1px solid var(--br);color:var(--br);font:500 12px var(--s);letter-spacing:.36em;text-transform:uppercase;transition:background .5s,color .5s}
+.book:hover{background:var(--br);color:#f4ead7}
+.cw{display:block;margin-top:18px;font-size:11px;color:#9a8a76;letter-spacing:.04em}
+footer.f{background:var(--br);color:#e8dcc5;text-align:center;padding:72px 24px}
+footer.f p{margin:0;font:300 20px/1 var(--s);letter-spacing:.42em}
+
+[data-reveal]{transform:none;transition:opacity 2.2s var(--ease)}
+
+@media(max-width:900px){
+ .hd{grid-template-columns:1fr auto;padding:18px 20px}.hd nav{display:none}.hd .logo{text-align:left;font-size:17px}
+ .lang{justify-content:flex-end}
+ .hd .lang-wrap{display:block}
+ .room,.duo,.acc{grid-template-columns:1fr}.duo.rev figure{order:0}
+ .hero::before,.hero::after{height:6vh}
+}

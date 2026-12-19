@@ -47,6 +47,6 @@
 
  // 07 — mini calculator
  const mc=$('#mc');let yrs=3;
- const calc=()=>{const c=Math.max(0,+mc.value||0);$('#o0').innerHTML=yen(c);$('#o1').innerHTML=yen(c/yrs);$('#o2').innerHTML=yen(c/yrs/12);$('#o3').innerHTML=yen(c/yrs/365)};
+ const calc=()=>{const c=Math.max(0,+mc.value||0)*1e4;$('#o0').innerHTML=yen(c);$('#o1').innerHTML=yen(c/yrs);$('#o2').innerHTML=yen(c/yrs/12);$('#o3').innerHTML=yen(c/yrs/365)};
  if(mc){mc.oninput=calc;document.querySelectorAll('.yrs button').forEach(b=>b.onclick=()=>{yrs=+b.dataset.y;document.querySelectorAll('.yrs button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});calc()}
 })();

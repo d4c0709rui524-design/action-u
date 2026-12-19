@@ -18,7 +18,7 @@
  };
  // fields: key,label,unit,min,max,step,default,mode,help
  const F=[
-  ['cost','Webサイト制作費用','円',0,5000000,10000,700000,'s','お見積もり、または検討中の金額'],
+  ['cost','Webサイト制作費用','万円',0,500,1,70,'s','お見積もり、または検討中の金額（万円単位）'],
   ['years','想定使用年数','年',1,10,1,3,'s','Webサイトを使う期間の想定'],
   ['visits','月間訪問数','回',0,100000,100,1000,'s','アクセス解析の「セッション数」など。訪問者数とは異なります'],
   ['profit','__profit','円',0,2000000,1000,50000,'s','__ph'],
@@ -65,31 +65,31 @@
   $$('#cr [data-c]').forEach(el=>el.addEventListener('input',()=>{const r=cmpRows[el.dataset.c];r[el.dataset.f]=el.dataset.f==='a'?Math.max(0,+el.value||0):el.value;update()}));
   $$('#cr [data-del]').forEach(b=>b.onclick=()=>{cmpRows.splice(+b.dataset.del,1);drawCmp();update()})};
  const PF=[['i','初期制作費用'],['m','月額保守費用'],['s','月額サーバー費用'],['d','年間ドメイン費用'],['u','年間更新・その他']];
- const drawPlans=()=>{$('#pl').innerHTML=`<div class="plan"><h4>プランA <span class="m" style="font-size:10px;color:var(--mute)">共通入力より</span></h4><div class="pf2"><span>初期制作費用</span><input type="number" value="${S.cost}" disabled><span>月額保守費用</span><input type="number" value="${S.maint}" disabled><span>年間更新費用</span><input type="number" value="${S.update}" disabled></div><p class="note" style="margin:6px 0 0">変更は上の共通入力から（詳細モード）</p><div class="tot" id="tA"></div></div>`+
+ const drawPlans=()=>{$('#pl').innerHTML=`<div class="plan"><h4>プランA <span class="m" style="font-size:10px;color:var(--mute)">共通入力より</span></h4><div class="pf2"><span>初期制作費用</span><input type="number" value="${(S.cost*1e4)}" disabled><span>月額保守費用</span><input type="number" value="${S.maint}" disabled><span>年間更新費用</span><input type="number" value="${S.update}" disabled></div><p class="note" style="margin:6px 0 0">変更は上の共通入力から（詳細モード）</p><div class="tot" id="tA"></div></div>`+
   plans.map((p,i)=>`<div class="plan"><h4><input value="${esc(p.n)}" aria-label="プラン名" data-p="${i}" data-f="n"></h4><div class="pf2">${PF.map(([k,l])=>`<label for="p${i}${k}">${l}</label><input id="p${i}${k}" type="number" min="0" step="1000" value="${p[k]}" data-p="${i}" data-f="${k}">`).join('')}</div><div class="tot" id="t${i}"></div></div>`).join('');
   $$('#pl [data-p]').forEach(el=>el.addEventListener('input',()=>{const p=plans[el.dataset.p];p[el.dataset.f]=el.dataset.f==='n'?el.value:Math.max(0,+el.value||0);update()}))};
  const bars=(el,rows)=>{const mx=Math.max(1,...rows.map(r=>Math.abs(r.v||0)));el.innerHTML=rows.map(r=>`<div class="bar${r.web?' web':''}"><span>${esc(r.l)}</span><i style="--w:${(Math.abs(r.v||0)/mx*100).toFixed(1)}%"></i><em>${r.t}</em></div>`).join('')};
 
  const update=()=>{const I=IND[ind],run=S.maint*12+S.update;
-  const t=VC.timeValue(S.cost,S.years);
+  const t=VC.timeValue((S.cost*1e4),S.years);
   $('#r1').innerHTML=`<div class="key"><span>制作費用（総額）</span><b>${yen(t.total)}</b></div><div><span>1年あたり</span><b>${yen(t.perYear)}</b></div><div><span>1か月あたり</span><b>${yen(t.perMonth)}</b></div><div><span>1日あたり</span><b>${yen(t.perDay)}</b></div><div><span>1時間あたり</span><b>${yen(t.perHour,1)}</b></div>`;
-  const be=VC.breakEven(S.cost,S.profit,S.years,mode==='detail'?run:0);
+  const be=VC.breakEven((S.cost*1e4),S.profit,S.years,mode==='detail'?run:0);
   $('#r2').innerHTML=`<div><span>投資総額</span><b>${yen(be.invest)}</b></div><div class="key"><span>回収に必要な追加の${I.cust}</span><b>${be.need==null?'—':fmt(be.need)}<small>${I.u}</small></b></div><div><span>年間平均</span><b>${be.perYear==null?'—':fmt(be.perYear,1)}<small>${I.u}</small></b></div><div><span>月間平均</span><b>${be.perMonth==null?'—':fmt(be.perMonth,2)}<small>${I.u}</small></b></div><div><span>想定回収期間</span><b>${fmt(S.years)}<small>年</small></b></div>`+(be.need==null?`<div style="grid-column:1/-1"><span>${I.profit}を入力すると計算できます</span></div>`:'');
-  const cv=VC.costPerVisit(S.cost,S.visits,S.years);
+  const cv=VC.costPerVisit((S.cost*1e4),S.visits,S.years);
   $('#r3').innerHTML=`<div><span>想定年間訪問数</span><b>${fmt(cv.perYear)}<small>回</small></b></div><div><span>想定累計訪問数（${S.years}年）</span><b>${fmt(cv.total)}<small>回</small></b></div><div class="key"><span>1訪問あたりの制作費用</span><b>${yen(cv.perVisit,1)}</b></div>`;
-  const im=VC.improvement({monthlyVisits:S.visits,rateNow:S.rateNow,rateAfter:S.rateAfter,closeRate:S.close,profitPerDeal:S.profit,cost:S.cost,annualRunning:run});
+  const im=VC.improvement({monthlyVisits:S.visits,rateNow:S.rateNow,rateAfter:S.rateAfter,closeRate:S.close,profitPerDeal:S.profit,cost:(S.cost*1e4),annualRunning:run});
   $('#r4').innerHTML=`<div><span>現在の年間件数</span><b>${fmt(im.now,1)}<small>件</small></b></div><div><span>改善後の年間件数</span><b>${fmt(im.after,1)}<small>件</small></b></div><div><span>追加の件数</span><b>${fmt(im.addInq,1)}<small>件</small></b></div><div><span>追加の成約数</span><b>${fmt(im.addDeals,1)}<small>${I.u}</small></b></div><div><span>年間限界利益の変化</span><b>${yen(im.addProfit)}</b></div><div class="key"><span>投資回収期間の試算</span><b>${im.payback==null?'<span style="font-size:.5em;letter-spacing:0;color:#111;display:inline">この条件では回収できません</span>':fmt(im.payback,1)+'<small>年</small>'}</b></div>`;
   bars($('#b4'),[{l:'現在',v:im.now,t:fmt(im.now,1)+' 件/年'},{l:'改善後（仮定）',v:im.after,t:fmt(im.after,1)+' 件/年',web:1}]);
-  const crows=[{l:'Web制作費用',v:S.cost,t:fmt(S.cost)+' 円',web:1}].concat(cmpRows.map(r=>{const x=VC.compare(S.cost,r.a);return{l:(r.l||'（名前なし）')+(r.t==='m'?'（月額）':''),v:r.a,t:x==null?'—':(r.t==='m'?`${fmt(x,1)} か月分`:`${fmt(x,1)} 回分`)}}));
+  const crows=[{l:'Web制作費用',v:(S.cost*1e4),t:fmt((S.cost*1e4))+' 円',web:1}].concat(cmpRows.map(r=>{const x=VC.compare((S.cost*1e4),r.a);return{l:(r.l||'（名前なし）')+(r.t==='m'?'（月額）':''),v:r.a,t:x==null?'—':(r.t==='m'?`${fmt(x,1)} か月分`:`${fmt(x,1)} 回分`)}}));
   bars($('#b5'),crows);
-  const A=VC.tco({initial:S.cost,maintMonthly:S.maint,serverMonthly:0,domainYearly:0,updateYearly:S.update,otherYearly:0,years:S.years});
+  const A=VC.tco({initial:(S.cost*1e4),maintMonthly:S.maint,serverMonthly:0,domainYearly:0,updateYearly:S.update,otherYearly:0,years:S.years});
   const tt=[{l:'プランA',v:A.total,t:fmt(A.total)+' 円',web:1}];$('#tA').innerHTML=`<small>総保有コスト（${S.years}年）</small>${fmt(A.total)}円<small>年間運用 ${fmt(A.annual)}円／1日あたり ${fmt(A.perDay)}円</small>`;
   plans.forEach((p,i)=>{const r=VC.tco({initial:p.i,maintMonthly:p.m,serverMonthly:p.s,domainYearly:p.d,updateYearly:p.u,otherYearly:0,years:S.years});const el=$('#t'+i);if(el)el.innerHTML=`<small>総保有コスト（${S.years}年）</small>${fmt(r.total)}円<small>年間運用 ${fmt(r.annual)}円／1日あたり ${fmt(r.perDay)}円</small>`;tt.push({l:p.n||'プラン',v:r.total,t:fmt(r.total)+' 円'})});
   bars($('#b6'),tt);
-  const sp=VC.split(S.cost);
-  $('#r7').innerHTML=`<div class="one"><span class="m" style="font-size:11px">一括払い</span><b>${fmt(S.cost)}円</b>納品時など</div><div class="tl"><div><span class="m" style="font-size:11px">制作開始時 30%</span><b>${fmt(sp[0])}円</b></div><div><span class="m" style="font-size:11px">デザイン確定時 30%</span><b>${fmt(sp[1])}円</b></div><div><span class="m" style="font-size:11px">納品時 40%</span><b>${fmt(sp[2])}円</b></div></div>`;
+  const sp=VC.split((S.cost*1e4));
+  $('#r7').innerHTML=`<div class="one"><span class="m" style="font-size:11px">一括払い</span><b>${fmt((S.cost*1e4))}円</b>納品時など</div><div class="tl"><div><span class="m" style="font-size:11px">制作開始時 30%</span><b>${fmt(sp[0])}円</b></div><div><span class="m" style="font-size:11px">デザイン確定時 30%</span><b>${fmt(sp[1])}円</b></div><div><span class="m" style="font-size:11px">納品時 40%</span><b>${fmt(sp[2])}円</b></div></div>`;
   // report
-  const R=[['企業名',esc($('#co').value||'—')],['業種',I.n],['想定制作費用',fmt(S.cost)+'円'],['想定使用期間',S.years+'年'],['1日あたりの制作費用',t.perDay==null?'—':fmt(t.perDay)+'円'],['想定累計訪問数',fmt(cv.total)+'回'],['1訪問あたりの制作費用',cv.perVisit==null?'—':fmt(cv.perVisit,1)+'円'],[`制作費回収に必要な追加の${I.cust}`,be.need==null?'—（利益未入力）':fmt(be.need)+I.u],['年間追加利益の仮説計算',mode==='detail'?fmt(im.addProfit)+'円（'+I.inq+' '+S.rateNow+'% → '+S.rateAfter+'%）':'—（詳細モードで計算）'],['総保有コスト（プランA）',fmt(A.total)+'円'],['使用した計算条件',`月間訪問数 ${fmt(S.visits)}回／${I.profit} ${fmt(S.profit)}円／成約率 ${S.close}%／月額保守 ${fmt(S.maint)}円／年間更新 ${fmt(S.update)}円`],['制作費用に含まれる価値','企業理解・ヒアリング・ブランド分析・コンセプト設計・配色/文字/情報設計・オリジナルデザイン・実装・スマートフォン対応・表示速度・アクセシビリティ・動作検証・対話と修正・公開作業']];
+  const R=[['企業名',esc($('#co').value||'—')],['業種',I.n],['想定制作費用',fmt((S.cost*1e4))+'円'],['想定使用期間',S.years+'年'],['1日あたりの制作費用',t.perDay==null?'—':fmt(t.perDay)+'円'],['想定累計訪問数',fmt(cv.total)+'回'],['1訪問あたりの制作費用',cv.perVisit==null?'—':fmt(cv.perVisit,1)+'円'],[`制作費回収に必要な追加の${I.cust}`,be.need==null?'—（利益未入力）':fmt(be.need)+I.u],['年間追加利益の仮説計算',mode==='detail'?fmt(im.addProfit)+'円（'+I.inq+' '+S.rateNow+'% → '+S.rateAfter+'%）':'—（詳細モードで計算）'],['総保有コスト（プランA）',fmt(A.total)+'円'],['使用した計算条件',`月間訪問数 ${fmt(S.visits)}回／${I.profit} ${fmt(S.profit)}円／成約率 ${S.close}%／月額保守 ${fmt(S.maint)}円／年間更新 ${fmt(S.update)}円`],['制作費用に含まれる価値','企業理解・ヒアリング・ブランド分析・コンセプト設計・配色/文字/情報設計・オリジナルデザイン・実装・スマートフォン対応・表示速度・アクセシビリティ・動作検証・対話と修正・公開作業']];
   $('#rep').innerHTML=R.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('');
   $('#rep-note').innerHTML='計算上の注意：本レポートは入力値と仮定にもとづく参考値であり、成果や費用回収を保証するものではありません。初期値はシミュレーション用の仮定値で、業界平均ではありません。総額・保守・更新費用を含めた正式な金額は、お見積もりでご確認ください。作成日：'+new Date().toLocaleDateString('ja-JP');
  };

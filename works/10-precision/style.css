@@ -1,0 +1,112 @@
+/* WORK 10 — 製造業・精密加工（CONCEPT WORK / FICTIONAL BRAND） */
+:root{--nv:#14213a;--nv2:#1c2d4f;--fe:#5f6670;--w:#fff;--g:#f3f5f8;--ln:#14213a26;--c:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--m:"IBM Plex Mono",ui-monospace,monospace}
+body{background:var(--w);color:var(--nv);font:400 15px/1.85 "Hiragino Sans","Noto Sans JP",sans-serif}
+a{text-decoration:none}
+.m{font:400 11px var(--m);letter-spacing:.08em;color:var(--fe)}
+
+/* left vertical index */
+.idx{position:fixed;left:0;top:0;bottom:0;width:76px;z-index:30;background:var(--nv);color:#fff;display:flex;flex-direction:column;align-items:center;padding:56px 0 20px;gap:4px}
+.idx .logo{writing-mode:vertical-rl;font:700 15px var(--c);letter-spacing:.3em;margin-bottom:24px}
+.idx a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;width:100%;font:400 10px var(--m);color:#9fb0cc;border-left:3px solid transparent}
+.idx a b{font:600 18px var(--c);color:#fff}
+.idx a:hover{border-left-color:#7ea6ff;background:var(--nv2)}
+.topband{position:sticky;top:0;z-index:20;margin-left:76px;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--ln);background:#fffffff0}
+main{margin-left:76px}
+
+/* hero with drafting lines */
+.hero{position:relative;height:calc(100svh - 72px);min-height:560px;overflow:hidden;background:var(--nv)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14213af2 0,#14213acc 34%,transparent 64%);z-index:1}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.hero svg *{vector-effect:non-scaling-stroke;fill:none;stroke:#cfe0ff;stroke-width:1}
+.hero svg text{fill:#cfe0ff;stroke:none;font:400 12px var(--m)}
+.dl{stroke-dasharray:1400;stroke-dashoffset:1400;animation:dl 2.4s .4s ease-out forwards}
+@keyframes dl{to{stroke-dashoffset:0}}
+.hero .tx{position:absolute;z-index:3;left:clamp(24px,5vw,80px);top:50%;transform:translateY(-50%);color:#fff;max-width:640px}
+.hero .tol{font:600 clamp(72px,10vw,150px)/.9 var(--c);letter-spacing:-.01em}
+.hero .tol small{font-size:.32em;margin-left:8px;letter-spacing:.06em}
+.hero h1{margin:16px 0;font:700 clamp(24px,2.6vw,38px)/1.5 "Hiragino Sans",sans-serif}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:14px 22px;border:1.5px solid currentColor;font:600 15px var(--c);letter-spacing:.14em;text-transform:uppercase}
+.btn::after{content:"";width:40px;height:9px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat;border-right:1.5px solid currentColor;border-left:1.5px solid currentColor}
+.btn:hover{background:#ffffff1a}
+.dark-btn{color:var(--nv)}.dark-btn:hover{background:var(--g)}
+
+/* dimension divider */
+.dim{position:relative;height:28px;margin:0 clamp(24px,5vw,80px)}
+.dim::before{content:"";position:absolute;left:0;right:0;top:14px;border-top:1px solid var(--nv)}
+.dim::after{content:"";position:absolute;left:0;right:0;top:8px;height:12px;border-inline:1px solid var(--nv)}
+.dim span{position:absolute;left:50%;top:4px;transform:translateX(-50%);background:#fff;padding:0 10px;font:400 11px var(--m)}
+
+.sec{padding:clamp(80px,10vw,140px) clamp(24px,5vw,80px)}
+.no{font:600 14px var(--c);letter-spacing:.2em;color:#3a6df0}
+.h2{margin:10px 0 28px;font:700 clamp(28px,3.2vw,46px)/1.35 "Hiragino Sans",sans-serif}
+.grid{background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:24px 24px}
+
+/* philosophy */
+.phi{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.phi figure{margin:0;aspect-ratio:21/9;overflow:hidden;grid-column:1/-1}
+.phi img{width:100%;height:100%;object-fit:cover}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--nv)}
+.nums div{padding:18px 12px 0 0}
+.nums b{display:block;font:600 52px/1 var(--c)}
+.nums b small{font-size:18px;margin-left:4px}
+
+/* tech */
+.tech{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--nv)}
+.tech article{padding:28px 24px;border-right:1px solid var(--nv);background:#fff}
+.tech article:last-child{border-right:0}
+.tech h3{margin:10px 0 8px;font:600 24px var(--c);letter-spacing:.04em}
+.tech p{margin:0;font-size:14px}
+.tech .spec{margin-top:16px;border-top:1px dashed var(--ln);padding-top:10px}
+
+/* products */
+.flt{display:flex;flex-wrap:wrap;gap:0;margin-bottom:24px}
+.flt button{all:unset;cursor:pointer;padding:10px 16px;border:1.5px solid var(--nv);margin:0 -1.5px -1.5px 0;font:600 14px var(--c);letter-spacing:.12em}
+.flt button[aria-pressed=true]{background:var(--nv);color:#fff}
+.flt .lab{padding:10px 14px 10px 0;font:400 11px var(--m);align-self:center}
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pd{border:1px solid var(--ln);background:#fff}
+.pd figure{margin:0;aspect-ratio:1;overflow:hidden;background:var(--g)}
+.pd img{width:100%;height:100%;object-fit:cover}
+.pd .in{padding:12px 14px}
+.pd h3{margin:0 0 4px;font:600 18px var(--c);letter-spacing:.04em}
+.pd dl{display:grid;grid-template-columns:auto 1fr;gap:0 10px;margin:0;font:400 11px var(--m)}
+.pd dt{color:var(--fe)}.pd dd{margin:0}
+
+/* quality */
+.q{background:var(--nv);color:#dfe7f5}
+.q .h2{color:#fff}
+.q .row{display:grid;grid-template-columns:2fr 3fr;gap:clamp(32px,5vw,80px);align-items:center}
+.q figure{margin:0;aspect-ratio:4/5;overflow:hidden}
+.q img{width:100%;height:100%;object-fit:cover}
+.q ol{list-style:none;margin:0;padding:0;counter-reset:q}
+.q li{counter-increment:q;display:grid;grid-template-columns:56px 1fr;padding:16px 0;border-bottom:1px solid #ffffff24}
+.q li::before{content:"Q" counter(q);font:600 22px var(--c);color:#7ea6ff}
+.q li b{display:block;color:#fff}
+
+/* recruit / corporate tabs */
+.tabs{display:flex;gap:0;margin-bottom:24px}
+.tabs button{all:unset;cursor:pointer;padding:12px 22px;font:600 16px var(--c);letter-spacing:.14em;border-bottom:3px solid var(--ln)}
+.tabs button[aria-selected=true]{border-bottom-color:var(--nv)}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}
+.panel dl{display:grid;grid-template-columns:8em 1fr;margin:0;border-top:1px solid var(--nv)}
+.panel dt,.panel dd{margin:0;padding:10px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.panel dt{font:400 11px var(--m);color:var(--fe);padding-top:13px}
+.cw{display:block;margin-top:24px}
+footer.f{display:flex;justify-content:space-between;padding:18px clamp(24px,5vw,80px);background:var(--nv);color:#9fb0cc}
+
+[data-reveal]{transform:translateY(14px)}
+
+@media(max-width:900px){
+ .idx{top:auto;width:auto;right:0;height:56px;flex-direction:row;padding:0 8px;justify-content:space-around}
+ .idx .logo{display:none}.idx a{width:auto;padding:6px 8px;border-left:0}
+ .topband,main{margin-left:0}
+ body{padding-bottom:56px}
+ .hero::before{background:linear-gradient(0deg,#14213af2 10%,#14213a99 60%,transparent)}
+ .hero .tx{top:auto;bottom:28px;transform:none}
+ .phi,.q .row,.panel{grid-template-columns:1fr}
+ .nums{grid-template-columns:1fr 1fr 1fr}.nums b{font-size:36px}
+ .tech{grid-template-columns:1fr}.tech article{border-right:0;border-bottom:1px solid var(--nv)}
+ .prods{grid-template-columns:1fr 1fr}
+}
+.q{background:var(--nv) url(assets/texture.webp) center/cover;background-blend-mode:multiply}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蒼稜精密工業 — Concept Work by ACTION U（架空ブランド）</title>
+<meta name="description" content="ACTION Uによる自主制作のコンセプト作品。架空の精密加工メーカーのWebサイト制作例です。実在の企業ではありません。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-back="../../index.html#works">
+
+<nav class="idx" aria-label="目次">
+ <span class="logo">SORYO</span>
+ <a href="#philosophy"><b>01</b>理念</a><a href="#tech"><b>02</b>技術</a><a href="#products"><b>03</b>製品</a><a href="#quality"><b>04</b>品質</a><a href="#contact"><b>05</b>採用</a>
+</nav>
+<div class="topband"><b style="font:700 15px var(--c);letter-spacing:.2em">蒼稜精密工業　SORYO PRECISION</b><span class="m">MEASURED QUALITY / FICTIONAL COMPANY</span></div>
+
+<main id="top">
+ <section class="hero" aria-labelledby="h1">
+  <img src="assets/hero.webp" alt="マシニングセンタで金属部品を切削している瞬間" fetchpriority="high">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <line class="dl" x1="980" y1="120" x2="980" y2="780"/><line class="dl" x1="900" y1="450" x2="1560" y2="450" style="animation-delay:.6s"/>
+   <circle class="dl" cx="1210" cy="450" r="170" style="animation-delay:.9s"/>
+   <path class="dl" d="M1040 690 H1380 M1040 680 V700 M1380 680 V700" style="animation-delay:1.2s"/>
+   <text x="1176" y="716">Ø 34.000</text><text x="1390" y="440">+0.001 / −0.000</text>
+  </svg>
+  <div class="tx">
+   <p class="m" style="color:#9fb0cc">MACHINING TOLERANCE</p>
+   <p class="tol"><span id="tol">±0.000</span><small>mm</small></p>
+   <h1>千分の一ミリに、<br>責任をもつ。</h1>
+   <a class="btn" href="#contact">法人のお問い合わせ</a>
+  </div>
+ </section>
+
+ <section class="sec phi" id="philosophy" aria-labelledby="h-p">
+  <div><span class="no">01 / PHILOSOPHY</span><h2 class="h2" id="h-p" data-reveal>図面に書かれていない<br>品質まで、つくる。</h2></div>
+  <div><p data-reveal>部品は、完成品の中で見えなくなる。それでも、その一つが製品全体の信頼を支えています。私たちは、図面の寸法を守るだけでなく、使われる場面を想像して加工します。（架空の企業の設定です）</p>
+   <div class="nums"><div><b><span data-count="62">0</span><small>年</small></b><span class="m">創業から（設定）</span></div><div><b><span data-count="48">0</span><small>台</small></b><span class="m">工作機械（設定）</span></div><div><b><span data-count="120">0</span><small>名</small></b><span class="m">従業員（設定）</span></div></div></div>
+  <figure data-reveal><img src="assets/factory.webp" alt="整然と工作機械が並ぶ明るい工場の通路" loading="lazy"></figure>
+ </section>
+ <div class="dim" aria-hidden="true"><span>1,200</span></div>
+
+ <section class="sec grid" id="tech" aria-labelledby="h-t">
+  <span class="no">02 / TECHNOLOGY</span>
+  <h2 class="h2" id="h-t">三つの加工技術</h2>
+  <div class="tech">
+   <article data-reveal><span class="m">T-01</span><h3>5-AXIS MILLING</h3><p>5軸加工で、複雑な曲面を一度の段取りで削り出します。</p><p class="spec m">最大ワーク　Ø500 × 400 mm</p></article>
+   <article data-reveal><span class="m">T-02</span><h3>PRECISION TURNING</h3><p>複合旋盤による、細く長いシャフトの高精度加工。</p><p class="spec m">真円度　0.001 mm</p></article>
+   <article data-reveal><span class="m">T-03</span><h3>GRINDING</h3><p>研削仕上げで、鏡面に近い面粗さを実現します。</p><p class="spec m">面粗さ　Ra 0.05 μm</p></article>
+  </div>
+  <p class="m" style="margin-top:14px">※ 数値はすべて設定上のものです。</p>
+ </section>
+
+ <section class="sec" id="products" aria-labelledby="h-pr">
+  <span class="no">03 / PRODUCTS</span>
+  <h2 class="h2" id="h-pr">製品例</h2>
+  <div class="flt" data-filter-group="#plist" role="group" aria-label="加工方法で絞り込む"><span class="lab">PROCESS:</span><button type="button" data-filter="all" aria-pressed="true">ALL</button><button type="button" data-filter="mill" aria-pressed="false">MILLING</button><button type="button" data-filter="turn" aria-pressed="false">TURNING</button><button type="button" data-filter="grind" aria-pressed="false">GRINDING</button></div>
+  <div class="prods" id="plist">
+   <article class="pd" data-cat="mill" data-reveal><figure><img src="assets/part-1.webp" alt="アルミの精密加工ブロック" loading="lazy"></figure><div class="in"><h3>AL BLOCK</h3><dl><dt>MAT</dt><dd>A7075</dd><dt>TOL</dt><dd>±0.005</dd><dt>USE</dt><dd>半導体装置</dd></dl></div></article>
+   <article class="pd" data-cat="turn grind" data-reveal><figure><img src="assets/part-2.webp" alt="ステンレスのシャフト" loading="lazy"></figure><div class="in"><h3>SUS SHAFT</h3><dl><dt>MAT</dt><dd>SUS303</dd><dt>TOL</dt><dd>±0.002</dd><dt>USE</dt><dd>医療機器</dd></dl></div></article>
+   <article class="pd" data-cat="turn" data-reveal><figure><img src="assets/part-3.webp" alt="チタンのリング" loading="lazy"></figure><div class="in"><h3>TI RING</h3><dl><dt>MAT</dt><dd>Ti-6Al-4V</dd><dt>TOL</dt><dd>±0.003</dd><dt>USE</dt><dd>航空部品</dd></dl></div></article>
+   <article class="pd" data-cat="mill grind" data-reveal><figure><img src="assets/part-4.webp" alt="真鍮の小型歯車" loading="lazy"></figure><div class="in"><h3>BRASS GEAR</h3><dl><dt>MAT</dt><dd>C3604</dd><dt>TOL</dt><dd>±0.003</dd><dt>USE</dt><dd>計測機器</dd></dl></div></article>
+  </div>
+ </section>
+
+ <section class="sec q" id="quality" aria-labelledby="h-q">
+  <div class="row">
+   <figure data-reveal><img src="assets/inspection.webp" alt="三次元測定機のプローブが金属部品に触れる瞬間" loading="lazy"></figure>
+   <div><span class="no" style="color:#7ea6ff">04 / QUALITY</span><h2 class="h2" id="h-q">測れないものは、<br>出荷しない。</h2>
+    <ol><li><div><b>全数の寸法検査</b>重要寸法は三次元測定機で全数を測定します。</div></li><li><div><b>温度管理された検査室</b>20℃±0.5℃の部屋で、熱による誤差を抑えます。</div></li><li><div><b>記録のトレーサビリティ</b>どの機械で、いつ、誰が加工したかを記録します。</div></li></ol>
+    <p class="m" style="color:#9fb0cc;margin-top:14px">※ 架空の企業の取り組みとして設定したものです。</p></div>
+  </div>
+ </section>
+
+ <section class="sec" id="contact" aria-labelledby="h-c">
+  <span class="no">05 / CONTACT &amp; RECRUIT</span>
+  <h2 class="h2" id="h-c">お問い合わせ・採用</h2>
+  <div class="tabs" role="tablist" aria-label="情報の切替"><button role="tab" aria-selected="true" aria-controls="corp">CORPORATE</button><button role="tab" aria-selected="false" aria-controls="rec">RECRUIT</button></div>
+  <div class="panel" id="corp" role="tabpanel"><div><p>試作1個から、量産まで。図面またはご要望をもとに、加工方法とお見積もりをご提案します。</p><a class="btn dark-btn" href="#" data-demo>図面を送って相談する</a></div><dl><dt>LEAD TIME</dt><dd>試作 最短5営業日（設定）</dd><dt>LOT</dt><dd>1個〜10,000個（設定）</dd><dt>MATERIAL</dt><dd>アルミ、ステンレス、チタン、真鍮ほか</dd></dl></div>
+  <div class="panel" id="rec" role="tabpanel" hidden><div><p>未経験からでも、千分の一ミリの技術を身につけられます。先輩がマンツーマンで教えます。</p><a class="btn dark-btn" href="#" data-demo>募集要項を見る</a></div><dl><dt>POSITION</dt><dd>マシニングオペレーター／品質保証</dd><dt>TRAINING</dt><dd>入社後3か月のOJT（設定）</dd><dt>NOTE</dt><dd>架空の企業のため、実際の募集はありません</dd></dl></div>
+  <span class="cw m">CONCEPT WORK — FICTIONAL BRAND ／ 自主制作・架空ブランド　※ お問い合わせ・応募は受け付けていません。</span>
+ </section>
+ <footer class="f m"><span>© SORYO PRECISION (FICTIONAL)</span><span>DWG No. AU-10</span></footer>
+</main>
+
+<script src="../shared/common.js" defer></script>
+<script>
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const t=document.getElementById('tol');if(RM)t.textContent='±0.001';else{let k=0;const seq=['±0.100','±0.050','±0.010','±0.005','±0.002','±0.001'];const it=setInterval(()=>{t.textContent=seq[k++];if(k>=seq.length)clearInterval(it)},260)}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.count;io.unobserve(el);if(RM){el.textContent=n;return}const s=performance.now();const f=now=>{const p=Math.min(1,(now-s)/1200);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}));
+ document.querySelectorAll('[data-count]').forEach(el=>io.observe(el))})();
+</script>
+<script type="application/json" id="au-note">{"q": "精密加工の町工場。名前の知られていない会社が、発注担当者と求職者の両方に信頼されるには。", "r": [["色", "ネイビーと鉄色、青い製図線", "作業着と金属と図面の色です。飾らない色が、誠実さを伝えます。"], ["文字", "細長い工業的な書体と、等幅の数値", "寸法や公差は等幅で揃え、数字そのもので信頼してもらいます。"], ["配置", "左の縦目次と、図面番号", "図面を読むように、上から順に会社を理解できる構成です。"], ["写真", "金属の反射と、整った工場", "整理された現場は、品質の証拠です。部品は白い背景で一つずつ見せます。"], ["動き", "公差がゼロへ数えていく", "「千分の一ミリ」という見えない精度を、数字の動きで体感してもらいます。"]]}</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+/* ACTION U CONCEPT WORKS — shared base. No brand styling here: colours, fonts, layout belong to each work. */
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg,video{display:block;max-width:100%;height:auto}
+img[loading=lazy]{background:color-mix(in srgb,currentColor 6%,transparent)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* image placeholder until ChatGPT images are placed: <div class="ph" data-ph="hero.webp"><img ...></div> */
+.ph{position:relative;overflow:hidden;background:repeating-linear-gradient(45deg,#00000008 0 10px,#0000000f 10px 20px)}
+.ph>img{width:100%;height:100%;object-fit:cover}
+.ph>img:not([src]),.ph>img[data-missing]{opacity:0}
+.ph::after{content:attr(data-ph);position:absolute;left:8px;bottom:8px;font:11px/1 ui-monospace,monospace;opacity:.45;pointer-events:none}
+.ph:has(img:not([data-missing])[src])::after{content:none}
+
+/* reveal (motion style is overridden per work) */
+[data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+[data-reveal].is-in{opacity:1;transform:none}
+
+/* concept banner + footer note — the only shared visual element, kept quiet */
+.au-banner{position:relative;z-index:1000;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:6px 12px;background:#111;color:#f2f2f0;font:500 11px/1.6 system-ui,"Hiragino Sans",sans-serif;letter-spacing:.04em}
+.au-banner a{color:#f2f2f0;text-underline-offset:3px}
+.au-foot{padding:20px 16px 28px;background:#111;color:#bdbdb9;font:400 11px/1.8 system-ui,"Hiragino Sans",sans-serif;text-align:center}
+.au-foot p{margin:0}
+.au-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:1001;max-width:min(92vw,520px);padding:12px 16px;background:#111;color:#fff;font:500 13px/1.6 system-ui,"Hiragino Sans",sans-serif;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.au-toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}[data-reveal]{opacity:1;transform:none}}
+
+/* design note (ACTION U layer, same look on every work) */
+.au-bl{display:flex;gap:16px;align-items:center}
+.au-why{all:unset;cursor:pointer;color:inherit;font:inherit;border-bottom:1px solid currentColor;line-height:1.2}
+.au-why:focus-visible{outline:2px solid #ffd400;outline-offset:2px}
+.au-why-d{border:0;padding:0;margin:auto 0 auto auto;height:100%;max-height:100%;width:min(460px,100%);background:#f4f4f1;color:#111;font:14px/1.8 "Hiragino Sans","Noto Sans JP",sans-serif}
+.au-why-d::backdrop{background:#0009}
+.au-why-in{padding:36px 28px 40px;position:relative}
+.au-why-k{margin:0;font:500 11px ui-monospace,"IBM Plex Mono",monospace;letter-spacing:.14em;color:#555}
+.au-why-d h2{margin:8px 0 16px;font:700 24px/1.4 "Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:0}
+.au-why-q{margin:0 0 20px;padding:12px 14px;background:#fff;border-left:3px solid #111}
+.au-why-q b{display:block;font-size:11px;letter-spacing:.1em;color:#555}
+.au-why-d ol{list-style:none;margin:0;padding:0;border-top:1px solid #111}
+.au-why-d li{padding:14px 0;border-bottom:1px solid #1112}
+.au-why-d li span{font:500 11px ui-monospace,monospace;color:#555;letter-spacing:.1em}
+.au-why-d li b{display:block;font-size:15px;margin:2px 0 4px}
+.au-why-d li p{margin:0;color:#333}
+.au-why-f{font-size:12px;color:#666;margin:16px 0 0}
+.au-why-x{all:unset;cursor:pointer;position:absolute;top:28px;right:24px;font-size:13px;border-bottom:1px solid}

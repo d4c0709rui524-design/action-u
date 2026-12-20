@@ -5,7 +5,7 @@
 <link rel="icon" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/pages.css">
+<link rel="stylesheet" href="../css/pages.css?v=20261220b">
 <style>
 .list{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,40px)}
 .cw{background:#fff;border:1px solid #11111126;display:flex;flex-direction:column}
@@ -26,7 +26,8 @@ dl{display:grid;grid-template-columns:4em 1fr;gap:6px 14px;font-size:13px;line-h
 .go:hover{text-decoration:underline}
 @media(max-width:900px){.list{grid-template-columns:1fr}dl{grid-template-columns:1fr}}
 </style></head><body>
-<header class="ph-h"><div class="wrap"><a class="logo" href="../">ACTION U</a><nav aria-label="メインメニュー"><a class="sub" href="../philosophy.html">Philosophy</a><a class="sub" href="../#services">Services</a><a class="sub" href="../#price">Price</a><a class="cta" href="../#contact">Contact</a></nav></div></header>
+<header class="ph-h"><div class="wrap"><a class="logo" href="../">ACTION U</a><button class="hb" type="button" id="hb" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button><nav aria-label="メインメニュー"><a class="sub" href="../philosophy.html">Philosophy</a><a class="sub" href="../#business">Products</a><a class="sub" href="../#services">Services</a><a class="sub" href="../#works">Works</a><a class="sub" href="../#price">Price</a><a class="sub" href="../#about">About</a><a class="cta" href="../#contact">Contact</a></nav></div></header>
+<div id="mnav" role="dialog" aria-modal="true" aria-label="メニュー"><div class="top"><b>ACTION U</b><button class="x2" type="button" id="mx" aria-label="メニューを閉じる">×</button></div><ol><li><a href="../" data-mclose><b>01</b><span>Top</span><small>トップ</small></a></li><li><a href="../philosophy.html" data-mclose><b>02</b><span>Philosophy</span><small>理念とこだわり</small></a></li><li><a href="../#business" data-mclose><b>03</b><span>Products</span><small>自社プロダクト</small></a></li><li><a href="../#services" data-mclose><b>04</b><span>Services</span><small>サービス</small></a></li><li><a href="../#works" data-mclose><b>05</b><span>Works</span><small>実績</small></a></li><li><a href="../#flow" data-mclose><b>06</b><span>Process</span><small>制作過程</small></a></li><li><a href="../#price" data-mclose><b>07</b><span>Price</span><small>料金</small></a></li><li><a href="../#news" data-mclose><b>08</b><span>News</span><small>お知らせ</small></a></li><li><a href="../#about" data-mclose><b>09</b><span>About</span><small>チーム</small></a></li><li><a href="../#contact" data-mclose><b>10</b><span>Contact</span><small>お問い合わせ</small></a></li></ol><p class="mthk"><a href="../philosophy.html">Our Philosophy</a><a href="../value.html">Value of Design</a><a href="../calculator.html">Value Calculator</a><a href="../founder.html">Why We Seek Beauty</a></p><a class="btn mcta" href="../#contact" data-mclose>制作について相談する <span aria-hidden="true">→</span></a></div>
 <main>
 <section class="sec tight"><div class="wrap">
  <p class="k"><i class="y"></i><b>CONCEPT WORKS</b></p>
@@ -179,9 +180,5 @@ dl{display:grid;grid-template-columns:4em 1fr;gap:6px 14px;font-size:13px;line-h
 </div></section>
 </main>
 <footer class="pf"><div class="wrap"><small>© 2026 ACTION U　伝わるデザインを、論理でつくる。</small></div></footer>
-<script>/* ACTION U 仕事スペース：閲覧数とお問い合わせ（個人を特定する情報は閲覧数に含めません） */
-(()=>{const U='https://script.google.com/macros/s/AKfycbzUsyL8uuY3N9mdf8Lu1Lci7eH_6qMKy-xjRzuB12aiiugXFnrdE97I8VHAxF4-_3eh/exec',S='actionu',go=(o,x)=>fetch(U,{method:'POST',body:JSON.stringify({s:S,...o}),...x});
-let n=1;try{n=sessionStorage.auv?0:1;sessionStorage.auv=1}catch(e){}
-if(location.protocol==='https:'&&!navigator.webdriver&&!/bot|crawl|spider|headless/i.test(navigator.userAgent))go({t:'v',n},{mode:'no-cors',keepalive:true}).catch(()=>{});
-window.auInquiry=d=>go({t:'q',...d}).then(r=>r.text()).then(t=>{if(t.trim()!=='ok')throw Error('ng')})})()</script>
+<script src="../js/pages.js?v=20261220b" defer></script>
 </body></html>

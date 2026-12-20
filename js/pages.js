@@ -17,3 +17,10 @@
  const here=location.pathname.split('/').pop()||'index.html';
  document.querySelectorAll('.subnav a,.ph-h nav a').forEach(a=>{if(a.getAttribute('href')===here)a.setAttribute('aria-current','page')});
 })();
+
+// mobile menu (same behavior as top page)
+(()=>{const mnav=document.getElementById('mnav'),hb=document.getElementById('hb');if(!mnav||!hb)return;
+const mopen=o=>{mnav.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)document.getElementById('mx').focus();else hb.focus()};
+hb.addEventListener('click',()=>mopen(true));document.getElementById('mx').addEventListener('click',()=>mopen(false));
+mnav.addEventListener('click',e=>{if(e.target.closest('[data-mclose]'))mopen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mnav.classList.contains('open'))mopen(false)})})();

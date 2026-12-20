@@ -1,0 +1,31 @@
+# 別の作業で上書きされても、計測・お問い合わせ送信・新しいURLを自動で戻す
+name: keep-connection
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: keep-connection
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 足りないものを戻す
+        env:
+          SITE: action-u
+          DOMAIN: action-u.com
+        run: python3 .github/keep.py
+      - name: 変わったときだけ保存して公開し直す
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "直すものはありません"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "自動修復：計測・お問い合わせ送信・URLを戻す"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

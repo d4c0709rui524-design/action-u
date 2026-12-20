@@ -1049,5 +1049,10 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
  if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){intro.classList.add('done');skip.style.display='none';ended=true}else play();
 }
 </script>
+<script>/* ACTION U 仕事スペース：閲覧数とお問い合わせ（個人を特定する情報は閲覧数に含めません） */
+(()=>{const U='https://script.google.com/macros/s/AKfycbzUsyL8uuY3N9mdf8Lu1Lci7eH_6qMKy-xjRzuB12aiiugXFnrdE97I8VHAxF4-_3eh/exec',S='actionu',go=(o,x)=>fetch(U,{method:'POST',body:JSON.stringify({s:S,...o}),...x});
+let n=1;try{n=sessionStorage.auv?0:1;sessionStorage.auv=1}catch(e){}
+if(location.protocol==='https:'&&!navigator.webdriver&&!/bot|crawl|spider|headless/i.test(navigator.userAgent))go({t:'v',n},{mode:'no-cors',keepalive:true}).catch(()=>{});
+window.auInquiry=d=>go({t:'q',...d}).then(r=>r.text()).then(t=>{if(t.trim()!=='ok')throw Error('ng')})})()</script>
 </body>
 </html>

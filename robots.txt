@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://d4c0709rui524-design.github.io/action-u/sitemap.xml
+Sitemap: https://action-u.com/sitemap.xml

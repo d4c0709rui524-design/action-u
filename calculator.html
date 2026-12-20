@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VALUE CALCULATOR｜Webデザイン投資価値シミュレーター — ACTION U</title>
 <meta name="description" content="価格ではなく、価値を計算する。Web制作費用を使用期間・訪問数・回収条件・総保有コストから多角的に試算できるシミュレーター。計算はブラウザ内で完結します。">
-<link rel="canonical" href="https://d4c0709rui524-design.github.io/action-u/calculator.html">
+<link rel="canonical" href="https://action-u.com/calculator.html">
 <meta property="og:type" content="article"><meta property="og:site_name" content="ACTION U"><meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="VALUE CALCULATOR｜Webデザイン投資価値シミュレーター — ACTION U"><meta property="og:description" content="価格ではなく、価値を計算する。Web制作費用を使用期間・訪問数・回収条件・総保有コストから多角的に試算できるシミュレーター。計算はブラウザ内で完結します。">
-<meta property="og:url" content="https://d4c0709rui524-design.github.io/action-u/calculator.html"><meta property="og:image" content="https://d4c0709rui524-design.github.io/action-u/img/og.jpg">
+<meta property="og:url" content="https://action-u.com/calculator.html"><meta property="og:image" content="https://action-u.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f4f4f2">
 <link rel="icon" href="img/favicon.png">
@@ -222,5 +222,10 @@ details.fx pre{margin:0;padding:0 16px 16px;font:400 13px/1.9 "IBM Plex Mono",mo
 <script src="js/pages.js?v=20261220b" defer></script>
 <script src="js/calc-core.js?v=20261220b" defer></script>
 <script src="js/calculator.js?v=20261220b" defer></script>
+<script>/* ACTION U 仕事スペース：閲覧数とお問い合わせ（個人を特定する情報は閲覧数に含めません） */
+(()=>{const U='https://script.google.com/macros/s/AKfycbzUsyL8uuY3N9mdf8Lu1Lci7eH_6qMKy-xjRzuB12aiiugXFnrdE97I8VHAxF4-_3eh/exec',S='actionu',go=(o,x)=>fetch(U,{method:'POST',body:JSON.stringify({s:S,...o}),...x});
+let n=1;try{n=sessionStorage.auv?0:1;sessionStorage.auv=1}catch(e){}
+if(location.protocol==='https:'&&!navigator.webdriver&&!/bot|crawl|spider|headless/i.test(navigator.userAgent))go({t:'v',n},{mode:'no-cors',keepalive:true}).catch(()=>{});
+window.auInquiry=d=>go({t:'q',...d}).then(r=>r.text()).then(t=>{if(t.trim()!=='ok')throw Error('ng')})})()</script>
 </body>
 </html>

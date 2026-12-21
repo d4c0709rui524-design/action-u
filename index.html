@@ -107,12 +107,12 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 @media(max-width:900px){#bcta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 20px calc(env(safe-area-inset-bottom,0px) + 10px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--ink);transform:translateY(110%);transition:transform .28s var(--ease)}#bcta.show{transform:none}#bcta .btn{flex:1;min-height:52px}body{padding-bottom:0}}
 </style>
 <div id="mnav" role="dialog" aria-modal="true" aria-label="メニュー"><div class="top"><b>ACTION U</b><button class="x2" type="button" id="mx" aria-label="メニューを閉じる">×</button></div>
-<ol><li><a href="#top" data-mclose><b>01</b><span>Top</span><small>トップ</small></a></li><li><a href="#philosophy" data-mclose><b>02</b><span>Philosophy</span><small>理念とこだわり</small></a></li><li><a href="#business" data-mclose><b>03</b><span>Products</span><small>自社プロダクト</small></a></li><li><a href="#services" data-mclose><b>04</b><span>Services</span><small>サービス</small></a></li><li><a href="#works" data-mclose><b>05</b><span>Works</span><small>実績</small></a></li><li><a href="#flow" data-mclose><b>06</b><span>Process</span><small>制作過程</small></a></li><li><a href="#price" data-mclose><b>07</b><span>Price</span><small>料金</small></a></li><li><a href="#news" data-mclose><b>08</b><span>News</span><small>お知らせ</small></a></li><li><a href="#about" data-mclose><b>09</b><span>About</span><small>チーム</small></a></li><li><a href="#contact" data-mclose><b>10</b><span>Contact</span><small>お問い合わせ</small></a></li></ol>
+<ol><li><a href="#top" data-mclose><b>01</b><span>Top</span><small>トップ</small></a></li><li><a href="#trial" data-mclose><b>02</b><span>Free Trial</span><small>無料の仮サイト</small></a></li><li><a href="#philosophy" data-mclose><b>03</b><span>Philosophy</span><small>理念とこだわり</small></a></li><li><a href="#business" data-mclose><b>04</b><span>Products</span><small>自社プロダクト</small></a></li><li><a href="#services" data-mclose><b>05</b><span>Services</span><small>サービス</small></a></li><li><a href="#works" data-mclose><b>06</b><span>Works</span><small>実績</small></a></li><li><a href="#flow" data-mclose><b>07</b><span>Process</span><small>制作過程</small></a></li><li><a href="#price" data-mclose><b>08</b><span>Price</span><small>料金</small></a></li><li><a href="#news" data-mclose><b>09</b><span>News</span><small>お知らせ</small></a></li><li><a href="#about" data-mclose><b>10</b><span>About</span><small>チーム</small></a></li><li><a href="#contact" data-mclose><b>11</b><span>Contact</span><small>お問い合わせ</small></a></li></ol>
 <p class="mthk"><a href="philosophy.html">Our Philosophy</a><a href="value.html">Value of Design</a><a href="calculator.html">Value Calculator</a><a href="founder.html">Why We Seek Beauty</a></p><style>.mthk{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.mthk a{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;color:#f4f4f2;border:1px solid #ffffff55;padding:8px 10px;text-decoration:none}</style><a class="btn mcta" href="#contact" data-mclose>制作について相談する <span class="ar">→</span></a></div>
 <div id="bcta"><button class="btn" type="button" data-trial>無料で仮サイトをつくる <span class="ar">→</span></button></div>
 <header><div class="wrap"><a class="logo en" href="#top">ACTION U</a>
 <button class="hb" type="button" id="hb" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
-<nav class="en"><a class="sub" href="philosophy.html">Philosophy</a><a class="sub" href="#business">Products</a><a class="sub" href="#services">Services</a><a class="sub" href="#works">Works</a><a class="sub" href="#price">Price</a><a class="sub" href="#about">About</a><a class="cta" href="#contact">Contact</a></nav></div></header>
+<nav class="en"><a class="sub" href="philosophy.html">Philosophy</a><a class="sub" href="#business">Products</a><a class="sub" href="#services">Services</a><a class="sub" href="#works">Works</a><a class="sub fr" href="#trial">Free Trial</a><a class="sub" href="#price">Price</a><a class="sub" href="#about">About</a><a class="cta" href="#contact">Contact</a></nav></div></header>
 
 <style>
 .hero{position:relative;overflow:hidden;height:calc(100svh - var(--hh));min-height:520px;display:flex;flex-direction:column;border-bottom:1px solid var(--ink)}
@@ -189,9 +189,50 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 .fade{animation:fd .25s var(--ease)}@keyframes fd{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:900px){.phl{grid-template-columns:minmax(0,1fr)}.tabs-v{flex-direction:row;overflow-x:auto;border-top:0;gap:6px}.tv{flex:none;border:1px solid var(--ink);padding:8px 12px;font-size:14px}.tv small{display:none}.pp-panel{grid-template-columns:minmax(0,1fr)}.pp-fig{border-right:0;border-bottom:1px solid var(--ink);height:20vh;min-height:0}.pp-txt p{font-size:15px}}
 </style>
+<style>
+.trial{background:linear-gradient(90deg,rgba(14,14,14,.97) 0 46%,rgba(14,14,14,.86)),url(img/promo-kgz.jpg) right center/cover;color:#f4f4f2}
+.trial .ix{color:#f4f4f2}.trial .hd{border-color:#f4f4f2}.trial .hd p{color:#e6e6e2}.trial .hd h2{color:#fff}
+.tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3.4vw,56px);align-items:start}
+.tl-l{display:flex;flex-direction:column;gap:clamp(10px,1.8vh,18px)}
+.tl-b{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:800;font-size:15px;color:#fff}
+.tl-c{margin:0;font-weight:900;font-size:clamp(40px,min(5vw,9vh),76px);line-height:1.08;letter-spacing:.01em;color:#fff}
+.tl-p{margin:0;font-size:16px;line-height:1.85;color:#ececE8;max-width:34em}
+.tl-k{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #f4f4f2}
+.tl-k li{padding:10px 10px;border-right:1px solid #f4f4f266;display:flex;flex-direction:column;gap:3px}.tl-k li:last-child{border-right:0}
+.tl-k b{font:900 clamp(17px,1.6vw,24px)/1.1 Archivo,"Noto Sans JP",sans-serif;color:var(--yel)}.tl-k li:last-child b{color:#ff8096;font-size:clamp(15px,1.25vw,19px)}.tl-k span{font-size:12.5px;color:#e6e6e2;font-weight:700}
+.tl-more{display:none!important}.tl-a .tl-more{background:transparent!important;color:#fff!important;border:1px solid #f4f4f2!important;min-height:46px!important}.tl-a .btn:not(.tl-more){background:var(--yel)!important;color:#111!important;border-color:var(--yel)!important;font-size:16px;min-height:52px;padding-left:24px;padding-right:24px}
+.tl-s{list-style:none;margin:0;padding:0;border-top:1px solid #f4f4f2}
+.tl-s li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:clamp(8px,1.35vh,14px) 0;border-bottom:1px solid #f4f4f244}
+.tl-s .n{font:900 18px/1.3 Archivo,sans-serif;color:var(--cyan)}.tl-s li:nth-child(5) .n{color:var(--yel)}.tl-s li:nth-child(6) .n{color:#ff8096}
+.tl-s .t{margin:0;font-weight:900;font-size:17px;color:#fff;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.tl-s .t span{font-size:12.5px;font-weight:800;color:#111;background:#f4f4f2;padding:2px 7px}
+.tl-s .d{margin:4px 0 0;font-size:14.5px;line-height:1.7;color:#e2e2de}
+.tl-n{margin:clamp(10px,1.6vh,18px) 0 0;font-size:13px;color:#cfcfca;line-height:1.7}
+header nav a.fr{color:#e4002b!important;font-weight:900}header nav a.fr:hover{color:var(--bg)!important}
+@media(max-width:900px){.trial{background:linear-gradient(rgba(14,14,14,.9),rgba(14,14,14,.95)),url(img/promo-kgz.jpg) center/cover}
+ .tl{grid-template-columns:minmax(0,1fr);gap:14px}.tl-c{font-size:40px}.tl-p{font-size:15px;line-height:1.75}.tl-k{grid-template-columns:repeat(2,minmax(0,1fr))}.tl-k li:nth-child(2){border-right:0}.tl-k li:nth-child(-n+2){border-bottom:1px solid #f4f4f266}
+ .tl-s{display:none}.tl-n{display:none}.tl-more{display:inline-flex!important}.tl-a .btn{width:100%;justify-content:center}.tl-a{display:grid;gap:8px}}
+@media(max-height:760px) and (min-width:901px){.tl-s .d{display:none}.tl-p{font-size:15px}}
+</style>
+<section class="sec trial" id="trial">
+ <div class="wrap">
+  <div class="ix"><i></i>02 / 11</div><div class="hd"><h2 class="en">Free Trial</h2><p>ACTION Uの目玉サービス。見てから決められる、無料の仮サイト制作です。</p></div>
+  <div class="tl">
+   <div class="tl-l">
+    <p class="tl-b"><span class="lim big">無料</span>相談なし・打ち合わせなしで、すぐ制作</p>
+    <p class="tl-c">見てから、<br>決める。</p>
+    <p class="tl-p">あなたのお店・会社のための仮サイトを、先に無料でつくります。実際に動くデザインを見て、気に入ったら購入。気に入らなければ、すぐにキャンセルできます。</p>
+    <ul class="tl-k"><li><b>0円</b><span>仮サイトの制作</span></li><li><b>約1週間</b><span>でお届け</span></li><li><b>3案</b><span>デザインを比較</span></li><li><b>即キャンセル</b><span>気に入らなければ</span></li></ul>
+    <div class="tl-a"><button class="btn" type="button" data-trial>無料で仮サイトを依頼する <span class="ar">→</span></button><button class="btn o tl-more" type="button" data-trial>流れを見る（6ステップ） <span class="ar">↗</span></button></div>
+   </div>
+   <ol class="tl-s"><li><b class="n">01</b><div><p class="t">申し込む<span>約1分</span></p><p class="d">フォームに、お店・会社の名前と、今のWebサイトかSNSを入れるだけ。相談や打ち合わせは要りません。</p></div></li><li><b class="n">02</b><div><p class="t">受付のご連絡<span>2営業日以内</span></p><p class="d">受付完了のメールと、制作を始める前の内容確認をお送りします。</p></div></li><li><b class="n">03</b><div><p class="t">仮サイトを制作<span>約1週間</span></p><p class="d">今のサイトやSNSの情報をもとに、雰囲気の違う3つのデザイン案（トップページ）をつくります。</p></div></li><li><b class="n">04</b><div><p class="t">見比べて選ぶ<span>スマホ・パソコンで</span></p><p class="d">実際に動く仮サイトのURLをお送りします。スマホでもパソコンでも、触って見比べてください。</p></div></li><li><b class="n">05</b><div><p class="t">気に入ったら購入<span>期間限定の半額</span></p><p class="d">料金表の価格でお見積もりし、ご契約のあとに残りのページづくりと修正を進めて公開します。</p></div></li><li><b class="n">06</b><div><p class="t">気に入らなければ即キャンセル<span>0円</span></p><p class="d">メール1通で、すぐにキャンセルできます。費用は一切かかりません。</p></div></li></ol>
+  </div>
+  <p class="tl-n">無料でつくるのはトップページの仮サイトで、1つのお店・会社につき1回です。採用されなかった案のデータはお渡しせず、公開もしません。依頼が多いときはお待ちいただく場合があります。</p>
+ </div>
+</section>
+
 <section class="sec" id="philosophy">
  <div class="wrap">
-  <div class="ix"><i></i>02 / 10</div><div class="hd"><h2 class="en">Philosophy</h2><p>理念とこだわり</p></div>
+  <div class="ix"><i></i>03 / 11</div><div class="hd"><h2 class="en">Philosophy</h2><p>理念とこだわり</p></div>
   <div class="phl">
    <div>
     <p class="lead"><span>伝わるデザインを、</span><br><span>論理でつくる。</span></p>
@@ -228,7 +269,7 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 </style>
 <section class="sec" id="business">
  <div class="wrap">
-  <div class="ix"><i></i>03 / 10</div><div class="hd"><h2 class="en">Products</h2><p>自社プロダクト。私たちがつくり、届けているアプリです。</p></div>
+  <div class="ix"><i></i>04 / 11</div><div class="hd"><h2 class="en">Products</h2><p>自社プロダクト。私たちがつくり、届けているアプリです。</p></div>
   <div class="prods">
    <article class="pd" style="--c:var(--cyan)">
     <div>
@@ -284,7 +325,7 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 </style>
 <section class="sec" id="services">
  <div class="wrap">
-  <div class="ix"><i></i>04 / 10</div><div class="hd"><h2 class="en">Services</h2><p>受託。つくりたいものを選んでください。</p></div>
+  <div class="ix"><i></i>05 / 11</div><div class="hd"><h2 class="en">Services</h2><p>受託。つくりたいものを選んでください。</p></div>
   <div class="tabs-h" role="tablist" aria-label="サービス" id="stabs"></div>
   <div class="sv-panel" id="spanel" role="tabpanel"></div>
  </div>
@@ -317,7 +358,7 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 </style>
 <section class="sec" id="works">
  <div class="wrap">
-  <div class="ix"><i></i>05 / 10</div><div class="hd"><h2 class="en">Works</h2><p>実績。選ぶと切り替わり、写真を押すと実際の画面が見られます。</p></div>
+  <div class="ix"><i></i>06 / 11</div><div class="hd"><h2 class="en">Works</h2><p>実績。選ぶと切り替わり、写真を押すと実際の画面が見られます。</p></div>
   <div class="wg"><div class="wmain" id="wmain"></div><div class="wlist" role="tablist" aria-label="実績" id="wlist"></div></div>
   <a class="cwk" href="works/index.html"><span>CONCEPT WORKS</span><b>架空ブランドで見せる、10の世界観。</b><em>鮨店・アパレル・建築・美容室・AI・学習塾・ホテル・商店街・化粧品・精密加工 ／ 自主制作</em><i aria-hidden="true">→</i></a>
  </div>
@@ -351,7 +392,7 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 </style>
 <section class="sec" id="flow">
  <div class="wrap">
-  <div class="ix"><i></i>06 / 10</div><div class="hd"><h2 class="en">Process</h2><p>制作過程。理念は、つくり方に出ます。</p></div>
+  <div class="ix"><i></i>07 / 11</div><div class="hd"><h2 class="en">Process</h2><p>制作過程。理念は、つくり方に出ます。</p></div>
   <div class="steps" role="tablist" aria-label="制作の工程" id="steps"></div>
   <div class="stp" id="stp" role="tabpanel"></div>
   <div class="nav2"><button class="btn o s" type="button" id="sprev">← 前の工程</button><button class="btn s" type="button" id="snext">次の工程 →</button></div>
@@ -375,7 +416,7 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 @media(max-width:900px){.pseg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);margin-bottom:12px}.pseg button{all:unset;cursor:pointer;min-height:48px;display:grid;place-items:center;font-weight:700}.pseg button[aria-selected=true]{background:var(--ink);color:var(--bg)}.pz .pc{display:none}.pz .pc.on{display:flex}.pc .yen{font-size:64px}.nom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.nom button{text-align:center;padding:8px 2px;font-size:13px}.pc li{padding:7px 0}.pc .btn{width:100%}}
 .pzn{font-size:14px;color:var(--mute);margin:14px 0 0}
 @media(max-width:900px){.pz{grid-template-columns:minmax(0,1fr)}.pc .yen{font-size:60px}.pc{padding:18px}}
-.lim{display:inline-block;background:#e4002b;color:#fff;font:800 11px/1 "Noto Sans JP",sans-serif;padding:3px 6px;margin-right:6px;letter-spacing:.04em;vertical-align:middle;transform:rotate(-2deg)}
+.lim{white-space:nowrap;flex:none;display:inline-block;background:#e4002b;color:#fff;font:800 11px/1 "Noto Sans JP",sans-serif;padding:3px 6px;margin-right:6px;letter-spacing:.04em;vertical-align:middle;transform:rotate(-2deg)}
 .lim.big{font-size:15px;padding:6px 10px}
 .hs span small{display:block;margin-top:3px;white-space:nowrap}
 @media(max-width:900px){.hero .hsv .hs b{font-size:16px!important;letter-spacing:-.01em}.hero .hsv .hs span small{white-space:normal;font-size:12px;line-height:1.5;color:#222;font-weight:700}.hero .hsv .hs small s{color:#666}.hero .hsv .hs .lim{font-size:10px;padding:2px 4px;margin-right:4px}.hero .hsv .hs small s{margin-right:2px}}
@@ -400,11 +441,11 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 #price .camp{flex-wrap:wrap}
 .pm-f{border:1px solid var(--ink);padding:10px 14px;display:flex;flex-direction:column;gap:3px}.pm-f b{font-size:16px}.pm-f span{font-size:14px;color:#333;line-height:1.6}
 .pm-free{position:absolute;right:16px;top:22px;font:900 15px/1.05 Archivo,sans-serif;letter-spacing:.08em;color:#111;background:var(--yel);padding:10px 10px;transform:rotate(4deg)}
-.art.trial .tr-k{display:flex;align-items:center;gap:8px;font-weight:800;color:#e4002b;margin:0 0 6px}
-.art.trial h2{margin:0 0 14px}
+.art.trialdlg .tr-k{display:flex;align-items:center;gap:8px;font-weight:800;color:#e4002b;margin:0 0 6px}
+.art.trialdlg h2{margin:0 0 14px}
 .tr-s{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:0;border-top:1px solid var(--ink)}
 .tr-s li{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line,#ddd);font-size:15px;line-height:1.6}
-.tr-s b{font:900 15px/1 Archivo,sans-serif;color:#e4002b;flex:none}.tr-s em{font-style:normal;font-weight:900;color:#e4002b}
+.tr-s b{font:900 15px/1.5 Archivo,sans-serif;color:#e4002b;flex:none}.tr-s strong{display:block;font-size:16px}.tr-s small{display:table;font-size:12px;font-weight:800;background:#111;color:#fff;padding:1px 6px;margin:3px 0 4px}.tr-s li>span{display:block;color:#333}.tr-s em{font-style:normal;font-weight:900;color:#e4002b}
 #trf{display:grid;gap:12px}#trf .f{display:grid;gap:6px;font-weight:800;font-size:14px}#trf .lt{display:block}#trf .f i{display:inline-block;font-style:normal;font-size:11px;background:#e4002b;color:#fff;padding:2px 6px;margin-left:6px;vertical-align:1px}#trf .f i.o{background:#777}
 #trf input,#trf select,#trf textarea{font:inherit;font-weight:500;font-size:16px;padding:11px 12px;border:1px solid var(--ink);background:#fff;color:#111;border-radius:0;width:100%;box-sizing:border-box}
 #trf input:focus,#trf select:focus,#trf textarea:focus{outline:3px solid var(--cyan);outline-offset:0}
@@ -419,7 +460,7 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 </style>
 <section class="sec" id="price" style="background:linear-gradient(color-mix(in srgb,var(--bg) 86%,transparent),color-mix(in srgb,var(--bg) 86%,transparent)),url(img/kit/concrete-price.jpg) center/cover">
  <div class="wrap">
-  <div class="ix"><i></i>07 / 10</div><div class="hd"><h2 class="en">Price</h2><p>見た目だけではなく、設計から完成まで。Webサイト制作の、プロジェクト全体に対する料金です。</p></div>
+  <div class="ix"><i></i>08 / 11</div><div class="hd"><h2 class="en">Price</h2><p>見た目だけではなく、設計から完成まで。Webサイト制作の、プロジェクト全体に対する料金です。</p></div>
   <div class="camp"><span class="lim big">期間限定 半額！</span><span class="cend">2027年1月31日お申し込み分まで</span><button class="trb" type="button" data-trial>まずは無料で仮サイトをつくる <span class="ar">→</span></button></div>
   <div class="pseg" role="tablist" aria-label="サイトの種類"><button type="button" role="tab" data-ps="lp" aria-selected="false">LP</button><button type="button" role="tab" data-ps="shop" aria-selected="true">店舗・団体</button><button type="button" role="tab" data-ps="corp" aria-selected="false">企業</button></div>
   <div class="pz three">
@@ -461,7 +502,7 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 </style>
 <section class="sec" id="news">
  <div class="wrap">
-  <div class="ix"><i></i>08 / 10</div><div class="hd"><h2 class="en">News</h2><p>お知らせと、社内のプロジェクトの記事。</p></div>
+  <div class="ix"><i></i>09 / 11</div><div class="hd"><h2 class="en">News</h2><p>お知らせと、社内のプロジェクトの記事。</p></div>
   <div class="nwg"><div class="nl" id="nw"></div><figure class="deco" aria-hidden="true"><img decoding="async" src="img/kit/ty-u.jpg" alt=""></figure></div>
  </div>
 </section>
@@ -488,7 +529,7 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 </style>
 <section class="sec" id="about">
  <div class="wrap">
-  <div class="ix"><i></i>09 / 10</div><div class="hd"><h2 class="en">About</h2><p>東京理科大学の広告研究会から生まれた、5人の責任者のチームです。</p></div>
+  <div class="ix"><i></i>10 / 11</div><div class="hd"><h2 class="en">About</h2><p>東京理科大学の広告研究会から生まれた、5人の責任者のチームです。</p></div>
   <p class="ab">数学を学ぶ学生が、<b>デザインの理由</b>を考える。</p>
   <p class="ab2">余白も、色も、文字の大きさも。私たちは一つひとつの選択に理由を持ち、感覚と論理の両方からクリエイティブを設計します。</p>
   <div class="team" id="team"></div>
@@ -530,7 +571,7 @@ textarea{min-height:110px;resize:vertical}
 </style>
 <section class="sec" id="contact" style="border-bottom:0">
  <div class="wrap">
-  <div class="ix"><i></i>10 / 10</div><div class="hd"><h2 class="en">Contact</h2><p>決まっていなくても大丈夫です。3ステップで相談内容をまとめます。</p></div>
+  <div class="ix"><i></i>11 / 11</div><div class="hd"><h2 class="en">Contact</h2><p>決まっていなくても大丈夫です。3ステップで相談内容をまとめます。</p></div>
   <div class="ctw">
    <div><p class="q"><span>まだ、</span><br><span>アイデアの</span><br><span>段階でも。</span></p><p class="ql">つくりたいものが決まっていなくても、私たちと一緒に整理するところから始められます。</p><p class="rp"><i></i>2営業日以内にご返信します</p></div>
    <form class="wz" id="wz" novalidate></form>
@@ -538,7 +579,7 @@ textarea{min-height:110px;resize:vertical}
  </div>
 </section>
 
-<nav id="dots" aria-label="ブロック"><a href="#top" aria-label="Top"><span>Top</span></a><a href="#philosophy" aria-label="Philosophy"><span>Philosophy</span></a><a href="#business" aria-label="Products"><span>Products</span></a><a href="#services" aria-label="Services"><span>Services</span></a><a href="#works" aria-label="Works"><span>Works</span></a><a href="#flow" aria-label="Process"><span>Process</span></a><a href="#price" aria-label="Price"><span>Price</span></a><a href="#news" aria-label="News"><span>News</span></a><a href="#about" aria-label="About"><span>About</span></a><a href="#contact" aria-label="Contact"><span>Contact</span></a></nav>
+<nav id="dots" aria-label="ブロック"><a href="#top" aria-label="Top"><span>Top</span></a><a href="#trial" aria-label="Free Trial"><span>Free Trial</span></a><a href="#philosophy" aria-label="Philosophy"><span>Philosophy</span></a><a href="#business" aria-label="Products"><span>Products</span></a><a href="#services" aria-label="Services"><span>Services</span></a><a href="#works" aria-label="Works"><span>Works</span></a><a href="#flow" aria-label="Process"><span>Process</span></a><a href="#price" aria-label="Price"><span>Price</span></a><a href="#news" aria-label="News"><span>News</span></a><a href="#about" aria-label="About"><span>About</span></a><a href="#contact" aria-label="Contact"><span>Contact</span></a></nav>
 <style>
 @media(max-height:780px) and (min-width:901px){
  .sec{padding-block:16px}.ix{margin-bottom:4px}.hd{margin-bottom:12px}.hd h2{font-size:clamp(40px,8vh,64px)}
@@ -852,7 +893,7 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
    <nav class="ft-nav" aria-label="フッターメニュー">
     <div><h3>STUDIO</h3><a href="philosophy.html">Our Philosophy</a><a href="value.html">Value of Design</a><a href="calculator.html">Value Calculator</a><a href="founder.html">Why We Seek Beauty</a><a href="#philosophy">Philosophy</a><a href="#about">About</a><a href="#news">News</a></div>
     <div><h3>PROJECTS</h3><a href="#business">Products</a><a href="#works">Works</a><a href="works/index.html">Concept Works</a><a href="#flow">Process</a></div>
-    <div><h3>SERVICES</h3><a href="#services" data-svc="0">Corporate</a><a href="#services" data-svc="1">Shop</a><a href="#services" data-svc="2">LP</a><a href="#price">Price</a></div>
+    <div><h3>SERVICES</h3><a href="#trial">Free Trial（無料の仮サイト）</a><a href="#services" data-svc="0">Corporate</a><a href="#services" data-svc="1">Shop</a><a href="#services" data-svc="2">LP</a><a href="#price">Price</a></div>
    </nav>
   </div>
   <div class="ft-logo"><p class="huge">ACTI<span class="o">O</span>N U</p><i class="cap" aria-hidden="true"></i><i class="base" aria-hidden="true"></i><em class="ft-note" aria-hidden="true">x² + y² = r²</em></div>
@@ -972,7 +1013,7 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
  const WK=[
   {k:'vavel',lg:'img/app/vavel.png',t:'VAVEL',h:'言語の壁を越える、会話体験の設計。',roles:['UI/UX','App Design','Development'],kind:'自社アプリ',sub:'多言語メッセージ学習アプリ',img:'img/vavel.jpg',th:'img/sc/vavel-3.jpg',n:6,p:'メッセージのやりとりを、そのまま語学学習に。12言語の切り替え、文章の分解、話した人ごとの単語帳まで、画面設計とUIを担当。'},
   {k:'kiite',lg:'img/app/kiite.png',t:'Kiite',h:'新人が迷わず働ける、情報導線の設計。',roles:['UI/UX','App Design','Service Design'],kind:'自社アプリ',sub:'バイトの先輩アプリ',img:'img/kiite.jpg',th:'img/sc/kiite-2.jpg',n:4,p:'タッチで出勤、AI先輩への質問、接客のひと言や商品名の練習まで。アルバイトと店長、両方の画面を設計。'},
-  {k:'kgz',t:'Kagurazaka',h:'街の魅力を、訪れたくなる体験へ。',roles:['Web Design','Web Development','Multilingual'],kind:'Web開発',sub:'神楽坂ガイド（神楽広研 運営）',url:'https://kagurazaka-guide.com/',img:'img/kagurazaka.jpg',th:'img/sc/kgz-1.jpg',n:3,p:'神楽坂の見どころ、散歩ルート、お店、イベント、横丁のマナーを紹介する英語・日本語のタウンガイド。黒・赤・金の和モダン。'},
+  {k:'kgz',t:'Kagurazaka',h:'街の魅力を、訪れたくなる体験へ。',roles:['Web Design','Web Development','Multilingual'],kind:'Web開発',sub:'神楽坂ガイド（神楽広研 運営）',url:'https://d4c0709rui524-design.github.io/kagurazaka-guide/',img:'img/kagurazaka.jpg',th:'img/sc/kgz-1.jpg',n:3,p:'神楽坂の見どころ、散歩ルート、お店、イベント、横丁のマナーを紹介する英語・日本語のタウンガイド。黒・赤・金の和モダン。'},
   {k:'trace',lg:'img/app/trace.png',t:'TRACE',h:'撮りたい構図を、直感的に再現する。',roles:['Concept','UI/UX','iOS App'],kind:'自社アプリ',sub:'構図再現カメラアプリ',img:'img/trace.jpg',th:'img/sc/trace-2.jpg',n:4,p:'「好きな写真を、撮影の設計図に。」お手本の写真をカメラ映像に半透明で重ね、位置・大きさ・濃さを指で合わせて撮影。撮った後は、お手本と左右スライダーで見比べられます。iOSアプリとして開発中。'}
  ];
  const wl=$('wlist'),wm=$('wmain');
@@ -1007,8 +1048,8 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
 
  // free trial
  document.addEventListener('click',e=>{if(!e.target.closest('[data-trial]'))return;e.preventDefault();
-  db.innerHTML=`<article class="art trial"><p class="tr-k"><span class="lim big">無料</span>相談なしで、すぐ制作スタート</p><h2>まずは無料で、<br>仮のWebサイトをつくります。</h2>
-  <ol class="tr-s"><li><b>01</b><span>お店・会社の名前と、今のサイトかSNSを送る</span></li><li><b>02</b><span>約1週間で、仮サイト（トップページ・3つのデザイン案）をお届け</span></li><li><b>03</b><span>気に入ったら、料金表の価格で購入。いらなければ<em>0円</em></span></li></ol>
+  db.innerHTML=`<article class="art trialdlg"><p class="tr-k"><span class="lim big">無料</span>相談なし・気に入らなければ即キャンセル</p><h2>まずは無料で、<br>仮のWebサイトをつくります。</h2>
+  <ol class="tr-s"><li><b>01</b><span><strong>申し込む</strong><small>約1分</small>フォームに、お店・会社の名前と、今のWebサイトかSNSを入れるだけ。相談や打ち合わせは要りません。</span></li><li><b>02</b><span><strong>受付のご連絡</strong><small>2営業日以内</small>受付完了のメールと、制作を始める前の内容確認をお送りします。</span></li><li><b>03</b><span><strong>仮サイトを制作</strong><small>約1週間</small>今のサイトやSNSの情報をもとに、雰囲気の違う3つのデザイン案（トップページ）をつくります。</span></li><li><b>04</b><span><strong>見比べて選ぶ</strong><small>スマホ・パソコンで</small>実際に動く仮サイトのURLをお送りします。スマホでもパソコンでも、触って見比べてください。</span></li><li><b>05</b><span><strong>気に入ったら購入</strong><small>期間限定の半額</small>料金表の価格でお見積もりし、ご契約のあとに残りのページづくりと修正を進めて公開します。</span></li><li><b>06</b><span><strong>気に入らなければ即キャンセル</strong><small>0円</small>メール1通で、すぐにキャンセルできます。費用は一切かかりません。</span></li></ol>
   <form id="trf" novalidate>
    <label class="f"><span class="lt">お店・会社の名前<i>必須</i></span><input id="t-org" autocomplete="organization" required></label>
    <label class="f"><span class="lt">今のWebサイトかSNSのURL<i class="o">あれば</i></span><input id="t-url" inputmode="url" placeholder="https://"></label>
@@ -1142,7 +1183,7 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
 .pm-z::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#e4002b}
 .pm-zl{font-size:13px;font-weight:800;color:#ff8096;width:100%}.pm-z b{font-size:16px}.pm-zy{font-size:14px}.pm-zy em{font:900 24px/1 Archivo,"Noto Sans JP",sans-serif;font-style:normal;margin:0 2px}
 .pm-a{display:grid;grid-template-columns:1fr;gap:8px}.pm-a .btn{width:100%;justify-content:center;box-sizing:border-box;text-align:center}
-.pm-n{margin:0;font-size:13px;color:#555}
+.pm-n{margin:0;font-size:13px;color:#555}.pm-d{margin:0;font-size:15px;line-height:1.8;color:#222}.pm-d b{color:#c00020}.pm-h{margin:4px 0 -4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#333}
 .pm-x{position:absolute;right:10px;top:14px;z-index:3;width:44px;height:44px;border:1px solid var(--ink);background:var(--paper,#fafaf8);font-size:22px;line-height:1;cursor:pointer}
 @media(max-width:760px){.pm-free{left:16px;right:auto;top:20px;font-size:12px;padding:7px 8px}.pm-card{grid-template-columns:1fr}.pm-v{height:150px;min-height:0}.pm-b{padding:18px}#pm-t{font-size:24px}.pm-l li{font-size:14px;padding:7px 0}.pm-l b{font-size:19px}.pm-x{top:12px;background:rgba(250,250,248,.9)}}
 @media(max-height:640px){.pm-v{display:none}.pm-card{grid-template-columns:1fr;max-width:560px}}
@@ -1151,18 +1192,19 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
 <div id="promo" role="dialog" aria-modal="true" aria-labelledby="pm-t" hidden>
  <div class="pm-card">
   <button class="pm-x" type="button" aria-label="閉じる">×</button>
-  <div class="pm-v"><img decoding="async" src="img/promo-kgz.jpg" alt="" width="1200" height="800" loading="lazy"><span class="pm-tag">CAMPAIGN</span><span class="pm-free">FREE<br>TRIAL</span></div>
+  <div class="pm-v"><img decoding="async" src="img/promo-kgz.jpg" alt="" width="1200" height="800" loading="lazy"><span class="pm-tag">FREE TRIAL</span><span class="pm-free">0円</span></div>
   <div class="pm-b">
-   <p class="pm-k"><span class="lim big">期間限定 半額！</span><span>2027年1月31日お申し込み分まで</span></p>
-   <h2 id="pm-t">伝わるサイトを、<br>いまなら半額で。</h2>
+   <p class="pm-k"><span class="lim big">無料</span><span>ACTION Uの目玉サービス</span></p>
+   <h2 id="pm-t">まずは無料で、<br>仮サイトをつくります。</h2>
+   <p class="pm-d">相談・打ち合わせなし。約1週間で、雰囲気の違う3つのデザイン案をお届けします。<b>気に入ったら購入、気に入らなければ即キャンセル（0円）。</b></p>
+   <div class="pm-a"><button class="btn" type="button" data-pm-go data-trial>無料で仮サイトを依頼する <span class="ar">→</span></button><a class="btn o" href="#trial" data-pm-go>流れを見る <span class="ar">→</span></a></div>
+   <p class="pm-h"><span class="lim">期間限定 半額！</span>購入するときの料金（2027年1月31日お申し込み分まで）</p>
    <ul class="pm-l">
     <li style="--c:var(--red)"><span>LP</span><s>10万円</s><b>5万円〜</b></li>
     <li style="--c:var(--cyan)"><span>店舗・団体のサイト</span><s>30万円</s><b>15万円〜</b></li>
     <li style="--c:var(--yel)"><span>コーポレートサイト</span><s>70万円</s><b>35万円〜</b></li>
    </ul>
    <div class="pm-z"><span class="pm-zl">神楽坂の店舗限定</span><b>神楽坂盛り上げキャンペーン</b><span class="pm-zy">月額<em>3万円</em>で作成し放題</span></div>
-   <div class="pm-f"><b>まずは無料で、仮のサイトをつくります。</b><span>相談なしでOK。約1週間でお届けし、気に入ったら購入。いらなければ0円です。</span></div>
-   <div class="pm-a"><button class="btn" type="button" data-pm-go data-trial>無料で仮サイトを依頼する <span class="ar">→</span></button><a class="btn o" href="#price" data-pm-go>料金を見る <span class="ar">→</span></a></div>
    <p class="pm-n">価格はすべて税別です。</p>
   </div>
  </div>

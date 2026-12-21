@@ -66,8 +66,24 @@ const SFX={
  /* 製図定規のカチ */
  tick(c,dest,t){t=t||c.currentTime;out(c,buf(c,.04,(d,sr,n)=>{wood(d,sr,n,R(2600,2900),[1,1.93,3.1],[.006,.004,.002],[.4,.2,.1])}),.2,dest,t)}
 };
-window.AUFX={SFX};
-const play=k=>{if(!on)return;try{const c=ctx();if(c)SFX[k](c)}catch(e){}};
+
+
+/* ---- 本物の楽器の録音（VCSL・CC0）：木魚系ウッドブロック、クラベス、マリンバ、フレームドラム、シェイカー ---- */
+const SND_BASE=(function(){try{const s=document.currentScript&&document.currentScript.src;return s?s.replace(/js\/fx\.js.*$/,'snd/'):'snd/'}catch(e){return 'snd/'}})();
+const SAMPLES=['wood1','wood2','wood3','claves','marimba-g4','marimba-c4','drum','shaker','shaker-flick'];
+const SB={};let sbLoading=null;
+function loadSamples(c){if(sbLoading)return sbLoading;sbLoading=Promise.all(SAMPLES.map(n=>fetch(SND_BASE+n+'.mp3').then(r=>r.arrayBuffer()).then(a=>new Promise((ok,ng)=>c.decodeAudioData(a,ok,ng))).then(b=>{SB[n]=b}).catch(()=>{})));return sbLoading}
+function hit(c,name,vol,rate,when,dest){const b=SB[name];if(!b)return false;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=rate||1;g.gain.value=vol;s.connect(g).connect(dest||c.destination);s.start((when!=null?when:c.currentTime));return true}
+const INST={
+ tap(c,d,t){t=t==null?c.currentTime:t;return hit(c,Math.random()<.5?'wood1':'wood2',.55,R(.96,1.06),t,d)},
+ tick(c,d,t){t=t==null?c.currentTime:t;return hit(c,'claves',.32,R(1.12,1.2),t,d)},
+ open(c,d,t){t=t==null?c.currentTime:t;const a=hit(c,'marimba-c4',.42,1,t,d);hit(c,'marimba-g4',.38,1,t+.085,d);return a},
+ stamp(c,d,t){t=t==null?c.currentTime:t;const a=hit(c,'drum',.75,R(.95,1.03),t,d);hit(c,'wood3',.2,.9,t+.005,d);return a},
+ page(c,d,t){t=t==null?c.currentTime:t;const a=hit(c,'shaker',.5,R(.97,1.05),t,d);hit(c,'marimba-g4',.18,.75,t+.12,d);return a}
+};
+window.AUFX={SFX,INST,SB,loadSamples};
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(!on)return;const c=ctx();if(c)loadSamples(c)},{once:true,passive:true,capture:true}));
+const play=k=>{if(!on)return;try{const c=ctx();if(!c)return;loadSamples(c);if(!INST[k](c))SFX[k](c)}catch(e){}};
 
 /* ---- 音のオン・オフ ---- */
 function addToggle(){if(document.getElementById('fx-snd'))return;const b=document.createElement('button');b.id='fx-snd';b.type='button';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label','効果音のオン・オフ');b.title='効果音のオン・オフ';

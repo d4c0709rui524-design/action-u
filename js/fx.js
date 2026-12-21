@@ -41,24 +41,38 @@ dialog[open]::backdrop{animation:fxBd .3s ease}@keyframes fxBd{from{opacity:0}}
 const st=document.createElement('style');st.id='fx-css';st.textContent=css;(document.head||D).appendChild(st);
 function base(){const s=document.currentScript&&document.currentScript.getAttribute('src')||'js/fx.js';return s.replace(/js\/fx\.js.*$/,'')}
 
-/* ---- 効果音（Web Audio） ---- */
+/* ---- 効果音（Web Audio）：設計室の音 ----
+   すべて実物の音の成り立ちから合成：鉛筆と机（木の共鳴）、紙（ざらつきとしわ）、はんこ（ゴムと紙の重み）、製図定規（硬い木のカチ） */
 let ac=null,on=true;try{on=localStorage.getItem('fx-sound')!=='off'}catch(e){}
 const ctx=()=>{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A()}if(ac.state==='suspended')ac.resume();return ac};
-function noise(c,dur){const b=c.createBuffer(1,Math.max(1,c.sampleRate*dur|0),c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=c.createBufferSource();s.buffer=b;return s}
-function tone(c,f,t0,dur,vol,type='sine'){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.005);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+dur+.02)}
+const R=(a,b)=>a+Math.random()*(b-a);
+function buf(c,dur,fn){const n=Math.max(1,c.sampleRate*dur|0),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0),sr=c.sampleRate;fn(d,sr,n);return b}
+function out(c,b,vol,dest,t0){const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=vol;s.connect(g).connect(dest||c.destination);s.start(t0||c.currentTime);return s}
+/* 木の共鳴（モーダル合成）：非整数倍音を短く減衰 */
+function wood(d,sr,n,f0,ratios,decs,amps){for(let k=0;k<ratios.length;k++){const f=f0*ratios[k],w=2*Math.PI*f/sr,dc=Math.exp(-1/(decs[k]*sr)),ph=Math.random()*6.28;let a=amps[k];for(let i=0;i<n;i++){d[i]+=a*Math.sin(w*i+ph);a*=dc}}}
+/* 紙のざらつき：ノイズを粒（しわ）で揺らす */
+function paper(d,sr,n,env,grain){let lp=0,hp=0,prev=0;for(let i=0;i<n;i++){const t=i/n;let x=Math.random()*2-1;if(Math.random()<grain)x*=R(3,7);lp+=(x-lp)*.55;hp=lp-prev;prev=lp;d[i]+=hp*env(t)}}
 const SFX={
- tap(){const c=ctx();if(!c)return;const t=c.currentTime;const n=noise(c,.05),f=c.createBiquadFilter(),g=c.createGain();f.type='bandpass';f.frequency.value=2400;f.Q.value=1.2;g.gain.value=.12;n.connect(f).connect(g).connect(c.destination);n.start(t);tone(c,660,t,.09,.05,'triangle')},
- stamp(){const c=ctx();if(!c)return;const t=c.currentTime;const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(70,t+.12);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.18);const n=noise(c,.04),f=c.createBiquadFilter(),g2=c.createGain();f.type='lowpass';f.frequency.value=1200;g2.gain.value=.08;n.connect(f).connect(g2).connect(c.destination);n.start(t)},
- open(){const c=ctx();if(!c)return;const t=c.currentTime;tone(c,784,t,.22,.045);tone(c,1175,t+.07,.3,.04)},
- page(){const c=ctx();if(!c)return;const t=c.currentTime;const n=noise(c,.42),f=c.createBiquadFilter(),g=c.createGain();f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(3200,t+.38);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.09,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+.42);n.connect(f).connect(g).connect(c.destination);n.start(t)},
- tick(){const c=ctx();if(!c)return;tone(c,1320,c.currentTime,.05,.03,'square')}
+ /* 鉛筆で机をコツ */
+ tap(c,dest,t){t=t||c.currentTime;const f0=R(1080,1260);out(c,buf(c,.09,(d,sr,n)=>{wood(d,sr,n,f0,[1,2.31,3.87,5.9],[.022,.012,.007,.004],[.5,.28,.16,.08]);for(let i=0;i<sr*.002;i++)d[i]+=(Math.random()*2-1)*.5*(1-i/(sr*.002))}),.22,dest,t)},
+ /* 紙をさっと広げる＋木の小さな合図 */
+ open(c,dest,t){t=t||c.currentTime;out(c,buf(c,.26,(d,sr,n)=>paper(d,sr,n,x=>Math.sin(Math.PI*Math.min(1,x*1.4))*Math.pow(1-x,1.5),.02)),.26,dest,t);
+  const f0=R(620,700);out(c,buf(c,.16,(d,sr,n)=>wood(d,sr,n,f0,[1,2.57,4.21],[.05,.025,.012],[.45,.22,.1])),.2,dest,t+.06)},
+ /* はんこ：ゴムが紙に沈む低い音＋離すときの小さな音 */
+ stamp(c,dest,t){t=t||c.currentTime;out(c,buf(c,.2,(d,sr,n)=>{let ph=0;for(let i=0;i<n;i++){const x=i/sr,f=150*Math.exp(-x*18)+58;ph+=2*Math.PI*f/sr;d[i]=Math.sin(ph)*Math.exp(-x*26)*.9}paper(d,sr,Math.min(n,sr*.03|0),x=>1-x,.0)}),.38,dest,t);
+  out(c,buf(c,.05,(d,sr,n)=>{paper(d,sr,n,x=>Math.pow(1-x,3),.05);wood(d,sr,n,R(1700,1900),[1,2.4],[.006,.003],[.15,.06])}),.18,dest,t+.12)},
+ /* 紙を1枚めくる */
+ page(c,dest,t){t=t||c.currentTime;out(c,buf(c,.46,(d,sr,n)=>{paper(d,sr,n,x=>Math.pow(Math.sin(Math.PI*x),1.6)*(.6+.4*Math.sin(x*18)),.035);let s=0;for(let i=0;i<n;i++){s+=(d[i]-s)*(.08+.5*i/n);d[i]=s*1.6}}),.3,dest,t)},
+ /* 製図定規のカチ */
+ tick(c,dest,t){t=t||c.currentTime;out(c,buf(c,.04,(d,sr,n)=>{wood(d,sr,n,R(2600,2900),[1,1.93,3.1],[.006,.004,.002],[.4,.2,.1])}),.2,dest,t)}
 };
-const play=k=>{if(on)try{SFX[k]()}catch(e){}};
+window.AUFX={SFX};
+const play=k=>{if(!on)return;try{const c=ctx();if(c)SFX[k](c)}catch(e){}};
 
 /* ---- 音のオン・オフ ---- */
 function addToggle(){if(document.getElementById('fx-snd'))return;const b=document.createElement('button');b.id='fx-snd';b.type='button';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label','効果音のオン・オフ');b.title='効果音のオン・オフ';
  b.innerHTML='<svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
- b.addEventListener('click',e=>{e.stopPropagation();on=!on;b.setAttribute('aria-pressed',on);try{localStorage.setItem('fx-sound',on?'on':'off')}catch(_){}if(on)SFX.tick()});document.body.appendChild(b)}
+ b.addEventListener('click',e=>{e.stopPropagation();on=!on;b.setAttribute('aria-pressed',on);try{localStorage.setItem('fx-sound',on?'on':'off')}catch(_){}if(on)play('tick')});document.body.appendChild(b)}
 
 /* ---- クリック演出 ---- */
 document.addEventListener('pointerdown',e=>{const el=e.target.closest('.btn,.lp-b');if(!el||RM)return;const r=el.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');sp.className='fx-rip';sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left}px;top:${e.clientY-r.top}px`;el.appendChild(sp);setTimeout(()=>sp.remove(),600)},{passive:true});

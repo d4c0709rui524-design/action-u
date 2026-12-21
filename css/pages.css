@@ -17,6 +17,7 @@ img{max-width:100%;display:block}a{color:inherit}button,input,select{font:inheri
 .ph-h nav{margin-left:auto;display:flex;align-items:center;gap:2px}
 .ph-h nav a{text-decoration:none;font:500 15px Archivo,"Helvetica Neue",Arial,sans-serif;padding:10px 12px;letter-spacing:normal;color:#0b0b0b}
 .ph-h nav a:hover{background:#0b0b0b;color:#f4f4f2}
+.ph-h nav a.fr{color:#e4002b;font-weight:900}.ph-h nav a.fr:hover{color:#f4f4f2}
 .ph-h nav a.cta{background:#0b0b0b;color:#f4f4f2;font-weight:700;margin-left:8px;box-shadow:inset 0 1px 0 #ffffff17,0 1px 0 #0000001f}
 .ph-h .hb{display:none}
 .subnav{border-bottom:1px solid var(--line);background:var(--bg)}

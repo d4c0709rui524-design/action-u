@@ -21,7 +21,7 @@
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="ph-h"><div class="wrap"><a class="logo" href="./">ACTION U</a><button class="hb" type="button" id="hb" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button><nav aria-label="メインメニュー"><a class="sub" href="philosophy.html">Philosophy</a><a class="sub" href="./#business">Products</a><a class="sub" href="./#services">Services</a><a class="sub" href="./#works">Works</a><a class="sub fr" href="./#trial">Free Trial</a><a class="sub" href="./#price">Price</a><a class="sub" href="./#about">About</a><a class="cta" href="./#contact">Contact</a></nav></div></header>
-<div id="mnav" role="dialog" aria-modal="true" aria-label="メニュー"><div class="top"><b>ACTION U</b><button class="x2" type="button" id="mx" aria-label="メニューを閉じる">×</button></div><ol><li><a href="./" data-mclose><b>01</b><span>Top</span><small>トップ</small></a></li><li><a href="./#trial" data-mclose><b>02</b><span>Free Trial</span><small>無料の仮サイト</small></a></li><li><a href="philosophy.html" data-mclose><b>03</b><span>Philosophy</span><small>理念とこだわり</small></a></li><li><a href="./#business" data-mclose><b>04</b><span>Products</span><small>自社プロダクト</small></a></li><li><a href="./#services" data-mclose><b>05</b><span>Services</span><small>サービス</small></a></li><li><a href="./#works" data-mclose><b>06</b><span>Works</span><small>実績</small></a></li><li><a href="./#flow" data-mclose><b>07</b><span>Process</span><small>制作過程</small></a></li><li><a href="./#price" data-mclose><b>08</b><span>Price</span><small>料金</small></a></li><li><a href="./#news" data-mclose><b>09</b><span>News</span><small>お知らせ</small></a></li><li><a href="./#about" data-mclose><b>10</b><span>About</span><small>チーム</small></a></li><li><a href="./#contact" data-mclose><b>11</b><span>Contact</span><small>お問い合わせ</small></a></li></ol><p class="mthk"><a href="philosophy.html">Our Philosophy</a><a href="value.html">Value of Design</a><a href="calculator.html">Value Calculator</a><a href="founder.html">Why We Seek Beauty</a></p><a class="btn mcta" href="./#contact" data-mclose>制作について相談する <span aria-hidden="true">→</span></a></div>
+<div id="mnav" role="dialog" aria-modal="true" aria-label="メニュー"><div class="top"><b>ACTION U</b><button class="x2" type="button" id="mx" aria-label="メニューを閉じる">×</button></div><ol><li><a href="./" data-mclose><b>01</b><span>Top</span><small>トップ</small></a></li><li><a href="./#worry" data-mclose><b>02</b><span>Problem</span><small>よくあるお悩み</small></a></li><li><a href="./#trial" data-mclose><b>03</b><span>Free Trial</span><small>無料の仮サイト</small></a></li><li><a href="philosophy.html" data-mclose><b>04</b><span>Philosophy</span><small>理念とこだわり</small></a></li><li><a href="./#business" data-mclose><b>05</b><span>Products</span><small>自社プロダクト</small></a></li><li><a href="./#services" data-mclose><b>06</b><span>Services</span><small>サービス</small></a></li><li><a href="./#works" data-mclose><b>07</b><span>Works</span><small>実績</small></a></li><li><a href="./#flow" data-mclose><b>08</b><span>Process</span><small>制作過程</small></a></li><li><a href="./#price" data-mclose><b>09</b><span>Price</span><small>料金</small></a></li><li><a href="./#news" data-mclose><b>10</b><span>News</span><small>お知らせ</small></a></li><li><a href="./#about" data-mclose><b>11</b><span>About</span><small>チーム</small></a></li><li><a href="./#contact" data-mclose><b>12</b><span>Contact</span><small>お問い合わせ</small></a></li></ol><p class="mthk"><a href="philosophy.html">Our Philosophy</a><a href="value.html">Value of Design</a><a href="calculator.html">Value Calculator</a><a href="founder.html">Why We Seek Beauty</a></p><a class="btn mcta" href="./#contact" data-mclose>制作について相談する <span aria-hidden="true">→</span></a></div>
 
 <main id="main">
 <style>
@@ -76,8 +76,17 @@
 @media(max-width:800px){.lp-hero{background:linear-gradient(rgba(14,14,14,.86),rgba(14,14,14,.94)),var(--hbg) center/cover,#121212}}
 </style>
 
+<style>
+.cph{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}.cph figure,.cpw figure{margin:0;border:1px solid #0b0b0b;background:#fff}
+.cph img,.cpw img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.cph figcaption{padding:10px 14px;font-weight:900;font-size:16px}
+.cpw{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.cpw figcaption{padding:14px 16px;font-size:15px;line-height:1.8;color:#222}.cpw figcaption b{display:block;font-size:18px;margin-bottom:4px;color:#0b0b0b}
+.cpw figcaption b::before{content:"×";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#c4001d;color:#fff;font-size:14px;margin-right:8px;vertical-align:2px}
+@media(max-width:800px){.cph,.cpw{grid-template-columns:1fr}}
+</style>
 <div class="lp">
-<section class="lp-hero" style="--hbg:url(img/proc-3.jpg)">
+<section class="lp-hero" style="--hbg:url(img/ph/cir-room.webp)">
  <div class="wrap">
   <p class="crumb"><a href="./">ACTION U</a> / サークル・学生団体プラン</p>
   <p class="lp-k"><em>NEW サブスク</em>サークル・学生団体向け</p>
@@ -94,6 +103,33 @@
   <div><h2>こんなときに</h2>
    <ul class="lp-list"><li>新歓で、サークルの雰囲気をちゃんと伝えたい</li><li>InstagramやXだけだと、活動内容や実績がまとまらない</li><li>代替わりのたびに、サイトの更新が止まってしまう</li><li>学園祭やイベントの告知ページを、毎回すばやくつくりたい</li><li>協賛してくれる企業に、しっかりした団体だと見せたい</li></ul>
    <p class="sub" style="margin-top:18px">ACTION Uは、東京理科大学発の学生チームです。学生団体を自分たちで立ち上げ、運営してきたメンバーが、運営の大変さをわかったうえでつくります。</p></div>
+ </div>
+</section>
+<section class="lp-sec alt">
+ <div class="wrap">
+  <h2><span class="mk">学生同士</span>だから、安心。</h2>
+  <p class="sub">ACTION Uは、東京理科大学発の学生チーム。サークル・学生団体のことを、同じ学生の目線でわかっています。</p>
+  <div class="lp-3">
+   <div class="lp-card" style="--c:#ffd400"><h3>話が早い</h3><p>新歓の時期、代替わり、学園祭。サークルの1年の流れを知っているから、「いつ・何が必要か」を説明しなくても伝わります。</p></div>
+   <div class="lp-card" style="--c:#1fc8e8"><h3>学生の予算で</h3><p>部員数で決まる月額制。〜20人なら月額5,000円（税別）から。部費の範囲で続けられる料金にしています。</p></div>
+   <div class="lp-card" style="--c:#e4002b"><h3>代替わりしても続く</h3><p>更新はこちらで行うので、引き継ぎのたびにサイトが止まることがありません。新しい代表とも、同じ学生同士で話せます。</p></div>
+  </div>
+  <div class="cph">
+   <figure><img src="img/ph/cir-dance.webp" alt="ダンスサークルの練習風景のイメージ" width="1280" height="720" loading="lazy"><figcaption>練習の熱量も</figcaption></figure>
+   <figure><img src="img/ph/cir-fes.webp" alt="学園祭のサークル出店のイメージ" width="1280" height="720" loading="lazy"><figcaption>学園祭の楽しさも</figcaption></figure>
+  </div>
+  <p class="lp-note" style="text-align:right">写真はイメージ（AI生成）</p>
+ </div>
+</section>
+<section class="lp-sec">
+ <div class="wrap">
+  <h2>そのままで、<span class="mk">大丈夫</span>ですか？</h2>
+  <div class="cpw">
+   <figure><img src="img/ph/prb-event.webp" alt="空席の多いイベント会場のイメージ" width="1280" height="720" loading="lazy"><figcaption><b>イベントを開いても、全然人が集まらない</b>告知がSNSの投稿だけだと、流れて見逃されてしまいます。</figcaption></figure>
+   <figure><img src="img/ph/prb-shinkan.webp" alt="新歓で人が立ち寄らないブースのイメージ" width="1280" height="720" loading="lazy"><figcaption><b>新歓で、思うように新入生が増えない</b>ビラを受け取った新入生は、あとでスマホで調べます。そこに雰囲気の伝わるページがなければ、ほかのサークルに流れてしまいます。</figcaption></figure>
+  </div>
+  <p class="lp-note">写真はイメージ（AI生成）</p>
+  <div class="lp-btns" style="margin-top:14px"><a class="lp-b k" href="./#apply">まずは無料で仮サイトを依頼する →</a></div>
  </div>
 </section>
 <section class="lp-sec alt">

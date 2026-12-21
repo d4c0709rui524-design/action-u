@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://action-u.com/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://action-u.com/philosophy.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://action-u.com/value.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://action-u.com/calculator.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://action-u.com/founder.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://action-u.com/works/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://d4c0709rui524-design.github.io/action-u/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://d4c0709rui524-design.github.io/action-u/img/og.jpg</image:loc></image:image></url>
+  <url><loc>https://d4c0709rui524-design.github.io/action-u/philosophy.html</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://d4c0709rui524-design.github.io/action-u/img/og/philosophy.jpg</image:loc></image:image><image:image><image:loc>https://d4c0709rui524-design.github.io/action-u/img/p2/pr-1.jpg</image:loc></image:image><image:image><image:loc>https://d4c0709rui524-design.github.io/action-u/img/p2/pr-2.jpg</image:loc></image:image></url>
+  <url><loc>https://d4c0709rui524-design.github.io/action-u/value.html</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://d4c0709rui524-design.github.io/action-u/img/og/value.jpg</image:loc></image:image></url>
+  <url><loc>https://d4c0709rui524-design.github.io/action-u/calculator.html</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://d4c0709rui524-design.github.io/action-u/img/og/calculator.jpg</image:loc></image:image></url>
+  <url><loc>https://d4c0709rui524-design.github.io/action-u/founder.html</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://d4c0709rui524-design.github.io/action-u/img/og/founder.jpg</image:loc></image:image></url>
+  <url><loc>https://d4c0709rui524-design.github.io/action-u/works/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://d4c0709rui524-design.github.io/action-u/img/og/works.jpg</image:loc></image:image></url>
 </urlset>

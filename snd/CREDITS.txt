@@ -1,0 +1,6 @@
+ACTION U サイトの効果音（snd/）
+出典：Versilian Community Sample Library (VCSL) by Versilian Studios / Sam Gossner
+https://github.com/sgossner/VCSL
+ライセンス：CC0 1.0（パブリックドメイン。商用利用可・クレジット表記不要）
+使用した楽器：ウッドブロック、クラベス、マリンバ、フレームドラム、シェイカー
+加工：ACTION U（長さの切り詰め、フェード、音量の統一、MP3化）

@@ -191,8 +191,27 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 @media(max-width:900px){.phl{grid-template-columns:minmax(0,1fr)}.tabs-v{flex-direction:row;overflow-x:auto;border-top:0;gap:6px}.tv{flex:none;border:1px solid var(--ink);padding:8px 12px;font-size:14px}.tv small{display:none}.pp-panel{grid-template-columns:minmax(0,1fr)}.pp-fig{border-right:0;border-bottom:1px solid var(--ink);height:20vh;min-height:0}.pp-txt p{font-size:15px}}
 </style>
 <style>
+.pfdlg h2{margin:0 0 16px}
+.pf-k{margin:0 0 4px;font:800 13px "IBM Plex Mono",monospace;color:#c4001d;letter-spacing:.08em}
+.pf-q{margin:0 0 14px;font-size:22px;font-weight:900}
+.pf-o{display:grid;gap:10px}
+.pf-o button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;border:1px solid #111;background:#fff;font-weight:800;font-size:16px;line-height:1.5}
+.pf-o button span{font-weight:900;color:#c4001d}
+.pf-o button:hover{background:#111;color:#fff}.pf-o button:hover span{color:#ffd400}.pf-o button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.pf-r{position:relative;border:2px solid #111;background:#fff url(img/mat/paper.webp) 0 0/600px;padding:20px 22px;margin:0 0 14px}
+.pf-r h3{margin:0 0 6px;font-size:22px;font-weight:900;padding-right:70px}
+.pf-p{margin:0 0 8px;font:900 22px/1.3 Archivo,"Noto Sans JP",sans-serif}.pf-p s{font-size:15px;color:#666;text-decoration-color:#c4001d;text-decoration-thickness:2px}
+.pf-sub{margin:0 0 10px;font-size:15px;line-height:1.8;color:#333}.pf-why{margin:0;font-size:15px;line-height:1.85}.pf-why .mk{font-weight:900}
+.pf-r .hst{font-size:13px}
+.pf-a{display:flex;flex-wrap:wrap;gap:8px}
+.pf-n{margin:14px 0 0;display:flex;gap:16px;flex-wrap:wrap}.pf-back{all:unset;cursor:pointer;font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.pfb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:14px;border:1px solid var(--ink);padding:7px 12px;background:#ffd400;color:#111}
+.pfb:hover{background:#111;color:#ffd400}
+@media(max-width:900px){.pf-q{font-size:19px}.pf-o button{padding:13px 14px;font-size:15px}.pf-a{flex-direction:column}.pf-a .btn{width:100%;justify-content:center;box-sizing:border-box}}
+</style>
+<style>
 .worry{background:url(img/mat/paper.webp) 0 0/600px}
-.wy-tabs{display:flex;gap:0;border:1px solid var(--ink);width:max-content;max-width:100%;margin:0 0 clamp(12px,2vh,20px)}
+.wy-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 clamp(12px,2vh,20px)}.wy-tabs{display:flex;gap:0;border:1px solid var(--ink);width:max-content;max-width:100%}
 .wy-tabs button{all:unset;cursor:pointer;padding:10px 22px;font-weight:800;font-size:15px;border-right:1px solid var(--ink)}.wy-tabs button:last-child{border-right:0}
 .wy-tabs .mb1{display:none}.wy-tabs button[aria-selected=true]{background:var(--ink);color:#fff}.wy-tabs button:focus-visible{outline:3px solid var(--cyan)}
 .wy-p{display:none;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center}.wy-p.on{display:grid}
@@ -211,7 +230,7 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 <section class="sec worry" id="worry">
  <div class="wrap">
   <div class="ix"><i></i>02 / 12</div><div class="hd"><h2 class="en">Problem<span class="vh">（よくあるお悩み）</span></h2><p>そのままで、大丈夫ですか？ ホームページで損をしている、よくあるお悩み。</p></div>
-  <div class="wy-tabs" role="tablist" aria-label="お悩みの種類"><button type="button" role="tab" data-wt="cir" aria-selected="true"><span class="dk">サークル・学生団体</span><span class="mb1">サークル</span></button><button type="button" role="tab" data-wt="shop" aria-selected="false">お店</button><button type="button" role="tab" data-wt="co" aria-selected="false">会社</button></div>
+  <div class="wy-top"><div class="wy-tabs" role="tablist" aria-label="お悩みの種類"><button type="button" role="tab" data-wt="cir" aria-selected="true"><span class="dk">サークル・学生団体</span><span class="mb1">サークル</span></button><button type="button" role="tab" data-wt="shop" aria-selected="false">お店</button><button type="button" role="tab" data-wt="co" aria-selected="false">会社</button></div><button class="pfb" type="button" data-pf>1分でプラン診断 →</button></div>
   <div class="wy-p on" data-wp="cir" role="tabpanel">
    <figure class="wy-f"><img decoding="async" src="img/ph/prb-event.webp" alt="イベントを開いても、人が集まらないイメージ" width="1280" height="720" loading="lazy"><figcaption>写真はイメージ（AI生成）</figcaption></figure>
    <div class="wy-t"><p class="wy-h">イベントを開いても、人が集まらない</p><ul class="wy-l"><li>イベントを開いても、全然人が集まらない</li><li>新歓で、思うように新入生が増えない</li><li>SNSだけでは、活動の魅力が伝わりきらない</li></ul><p class="wy-w">ビラやSNSを見た人が、最後に確かめる場所。そこに「行ってみたい」と思えるページがなければ、人は来てくれません。</p>
@@ -513,7 +532,7 @@ header nav a.fr{color:#e4002b!important;font-weight:900}header nav a.fr:hover{co
 <section class="sec" id="price" style="background:url(img/mat/grid.webp) center/cover">
  <div class="wrap">
   <div class="ix"><i></i>09 / 12</div><div class="hd"><h2 class="en">Price<span class="vh">（Webサイト制作の料金）</span></h2><p>見た目だけではなく、設計から完成まで。Webサイト制作の、プロジェクト全体に対する料金です。</p></div>
-  <div class="camp"><span class="lim big">期間限定 半額！</span><span class="cend">2027年1月31日お申し込み分まで</span><button class="trb" type="button" data-trial>まずは無料で仮サイトをつくる <span class="ar">→</span></button></div>
+  <div class="camp"><span class="lim big">期間限定 半額！</span><span class="cend">2027年1月31日お申し込み分まで</span><button class="trb pfb" type="button" data-pf style="margin-left:auto">1分でプラン診断 →</button><button class="trb" type="button" data-trial style="margin-left:0">まずは無料で仮サイトをつくる <span class="ar">→</span></button></div>
   <div class="pseg" role="tablist" aria-label="サイトの種類"><button type="button" role="tab" data-ps="lp" aria-selected="false">LP</button><button type="button" role="tab" data-ps="shop" aria-selected="true">店舗・団体</button><button type="button" role="tab" data-ps="corp" aria-selected="false">企業</button></div>
   <div class="pz three">
    <article class="pc" data-pk="lp" style="--c:var(--red)"><div class="lb">LP（ランディングページ）<span class="tl2">1ページで、決めてもらう。</span></div>
@@ -1072,7 +1091,7 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
  const WK=[
   {k:'vavel',lg:'img/app/vavel.png',t:'VAVEL',h:'言語の壁を越える、会話体験の設計。',roles:['UI/UX','App Design','Development'],kind:'自社アプリ',sub:'多言語メッセージ学習アプリ',img:'img/vavel.jpg',th:'img/sc/vavel-3.jpg',n:6,p:'メッセージのやりとりを、そのまま語学学習に。12言語の切り替え、文章の分解、話した人ごとの単語帳まで、画面設計とUIを担当。'},
   {k:'kiite',lg:'img/app/kiite.png',t:'Kiite',h:'新人が迷わず働ける、情報導線の設計。',roles:['UI/UX','App Design','Service Design'],kind:'自社アプリ',sub:'バイトの先輩アプリ',img:'img/kiite.jpg',th:'img/sc/kiite-2.jpg',n:4,p:'タッチで出勤、AI先輩への質問、接客のひと言や商品名の練習まで。アルバイトと店長、両方の画面を設計。'},
-  {k:'kgz',t:'Kagurazaka',h:'街の魅力を、訪れたくなる体験へ。',roles:['Web Design','Web Development','Multilingual'],kind:'Web開発',sub:'神楽坂ガイド（神楽広研 運営）',url:'https://kagurazaka-guide.com/',img:'img/kagurazaka.jpg',th:'img/sc/kgz-1.jpg',n:3,p:'神楽坂の見どころ、散歩ルート、お店、イベント、横丁のマナーを紹介する英語・日本語のタウンガイド。黒・赤・金の和モダン。'},
+  {k:'kgz',t:'Kagurazaka',h:'街の魅力を、訪れたくなる体験へ。',roles:['Web Design','Web Development','Multilingual'],kind:'Web開発',sub:'神楽坂ガイド（神楽広研 運営）',url:'https://d4c0709rui524-design.github.io/kagurazaka-guide/',img:'img/kagurazaka.jpg',th:'img/sc/kgz-1.jpg',n:3,p:'神楽坂の見どころ、散歩ルート、お店、イベント、横丁のマナーを紹介する英語・日本語のタウンガイド。黒・赤・金の和モダン。'},
   {k:'trace',lg:'img/app/trace.png',t:'TRACE',h:'撮りたい構図を、直感的に再現する。',roles:['Concept','UI/UX','iOS App'],kind:'自社アプリ',sub:'構図再現カメラアプリ',img:'img/trace.jpg',th:'img/sc/trace-2.jpg',n:4,p:'「好きな写真を、撮影の設計図に。」お手本の写真をカメラ映像に半透明で重ね、位置・大きさ・濃さを指で合わせて撮影。撮った後は、お手本と左右スライダーで見比べられます。iOSアプリとして開発中。'}
  ];
  const wl=$('wlist'),wm=$('wmain');
@@ -1107,6 +1126,41 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
 
  // worry tabs
  document.addEventListener('click',e=>{const b=e.target.closest('[data-wt]');if(!b)return;document.querySelectorAll('[data-wt]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-wp]').forEach(p=>p.classList.toggle('on',p.dataset.wp===b.dataset.wt))});
+ // plan finder
+ const PF={start:{q:'あなたは？',o:[['サークル・学生団体','c1'],['お店','s1'],['会社・事業','b1'],['個人・まだ決まっていない','p1']]},
+  c1:{q:'部員は何人くらい？',o:[['〜20人','c2:S'],['21〜50人','c2:M'],['51〜100人','c2:L'],['101人〜','c2:X']]},
+  c2:{q:'いちばん困っていることは？',o:[['新歓で人が増えない','r:cir:新歓'],['イベントに人が集まらない','r:cir:イベント'],['活動の魅力が伝わらない','r:cir:魅力']]},
+  s1:{q:'お店はどこにありますか？',o:[['神楽坂','s2k'],['神楽坂以外','s2']]},
+  s2k:{q:'ページの更新はどれくらいしたい？',o:[['メニューやお知らせを月に何度も','r:kgz'],['たまに変えられれば十分','r:shop:kg']]},
+  s2:{q:'どこまで伝えたい？',o:[['1ページで十分（メニュー・地図・予約）','r:lp:shop'],['お店のこだわりまで、しっかり','r:shop']]},
+  b1:{q:'いちばんの目的は？',o:[['採用を強くしたい','b2:採用'],['営業・取引先からの信頼','b2:信頼'],['新しいサービス・商品の告知','r:lp:new']]},
+  b2:{q:'どれくらいの規模で？',o:[['1ページでまず伝えたい','r:lp:co'],['会社全体をしっかり（〜10ページ）','r:corp']]},
+  p1:{q:'やりたいことに近いのは？',o:[['1つのことを告知・募集したい','r:lp:p'],['お店・団体・活動を紹介したい','r:shop:p'],['まだわからない','r:free']]}};
+ const CIR={S:['〜20人','5,000円','1ページのサークル紹介サイト・更新は月2回まで'],M:['21〜50人','8,000円','最大3ページ＋新歓ページ・更新は月4回まで'],L:['51〜100人','12,000円','最大5ページ＋新歓・イベント告知ページ・更新し放題'],X:['101人〜','20,000円','最大10ページ＋イベントごとのLP・更新し放題']};
+ let pfS={tier:'S',hist:[]};
+ function pfRes(code){const [_,k,x]=code.split(':');let r;
+  if(k==='cir'){const c=CIR[pfS.tier];const why={新歓:'新入生がビラやSNSのあとに見る「最後の一押し」になる、新歓ページから始めましょう。',イベント:'イベントごとの告知ページで、日時・場所・雰囲気がひと目で伝わります。',魅力:'練習や活動の写真と言葉で、サークルの「らしさ」をまとめて伝えます。'}[x];
+   r={kind:'サークル・学生団体プラン',name:'サークル・学生団体プラン（'+c[0]+'）',price:'月額 '+c[1]+'（税別）',sub:c[2],why,link:['circle.html','サークル・学生団体プランを見る']}}
+  else if(k==='kgz')r={kind:'神楽坂盛り上げキャンペーン',name:'神楽坂盛り上げキャンペーン',price:'月額 3万円（税別）・作成し放題',sub:'Webサイト・LP・季節のページの制作と、メニューやお知らせの更新が何度でも。',why:'更新が多いお店ほど、毎回お願いするより月額の作成し放題がお得です。',link:['kagurazaka.html','神楽坂のお店向けプランを見る']};
+  else if(k==='shop')r={kind:'店舗・団体のサイト',name:'店舗・団体のサイト',price:'<s>30万円</s> 15万円〜（期間限定・税別）',sub:'最大5ページ。世界観・コピー・画像制作・スクロール演出まで。',why:x==='kg'?'更新が少ないなら、買い切りのサイトがおすすめ。神楽坂のお店は、あとから月額プランに切り替える相談もできます。':'お店の雰囲気やこだわりを、写真と言葉でしっかり伝えられるプランです。',link:['free-trial.html','無料の仮サイト制作を見る']};
+  else if(k==='lp')r={kind:'ランディングページ',name:'LP（ランディングページ）',price:'<s>10万円</s> 5万円〜（期間限定・税別）',sub:'1ページ・5セクション。告知・募集・予約まで、1ページで決めてもらう。',why:{shop:'メニュー・地図・予約の3つが伝われば十分なら、1ページで早く・安く始められます。',new:'新しいサービスや商品は、伝えることを1つに絞ったLPがいちばん効きます。',co:'まずは1ページで会社の強みを伝え、あとからページを増やすこともできます。',p:'1つのことを伝えるなら、1ページのLPがいちばんシンプルです。'}[x],link:['free-trial.html','無料の仮サイト制作を見る']};
+  else if(k==='corp')r={kind:'コーポレートサイト',name:'コーポレートサイト',price:'<s>70万円</s> 35万円〜（期間限定・税別）',sub:'最大10ページ。高度な視覚表現・7秒映像1本（条件付き）まで。',why:(pfS.goal==='採用'?'働く人・仕事・会社の考え方を伝えるページで、応募する人の不安を減らします。':'取引先が最初に見るホームページで、会う前から信頼される会社に見せます。'),link:['free-trial.html','無料の仮サイト制作を見る']};
+  else r={kind:'おまかせ',name:'まずは無料の仮サイトから',price:'0円（気に入らなければ即キャンセル）',sub:'お店・団体の名前と、今のサイトかSNSを送るだけ。約1週間で3つのデザイン案をお届けします。',why:'迷っているなら、実物を見てから決めるのがいちばん確実です。',link:['free-trial.html','無料の仮サイト制作を見る']};
+  return r}
+ function pfDraw(step){const box=$('pf');if(!box)return;
+  if(step.startsWith('r:')){const r=pfRes(step);box.innerHTML=`<p class="pf-k">あなたにおすすめのプラン</p><div class="pf-r"><span class="hst" aria-hidden="true">おすすめ</span><h3>${r.name}</h3><p class="pf-p">${r.price}</p><p class="pf-sub">${esc(r.sub)}</p><p class="pf-why"><span class="mk">おすすめの理由</span>　${esc(r.why)}</p></div>
+   <div class="pf-a"><button class="btn" type="button" data-trial data-trialkind="${r.kind==='サークル・学生団体プラン'||r.kind==='神楽坂盛り上げキャンペーン'?r.kind:''}">このプランで無料の仮サイトを依頼 →</button><a class="btn o" href="${r.link[0]}">${r.link[1]} →</a></div>
+   <p class="pf-n"><button type="button" class="pf-back" data-pfback>← ひとつ戻る</button><button type="button" class="pf-back" data-pfgo="start" data-pfreset>もう一度診断する</button></p>`;return}
+  const q=PF[step];const n=pfS.hist.length+1;
+  box.innerHTML=`<p class="pf-k">Q${n}</p><h3 class="pf-q">${q.q}</h3><div class="pf-o">${q.o.map(([t,g])=>`<button type="button" data-pfgo="${g}">${t}<span>→</span></button>`).join('')}</div>${pfS.hist.length?'<p class="pf-n"><button type="button" class="pf-back" data-pfback>← ひとつ戻る</button></p>':''}`;
+  box.dataset.step=step}
+ document.addEventListener('click',e=>{
+  if(e.target.closest('[data-pf]')){e.preventDefault();pfS={tier:'S',hist:[]};db.innerHTML='<article class="art pfdlg"><p class="tr-k"><span class="lim big">1分</span>質問に答えるだけ</p><h2>あなたに合うプラン診断</h2><div id="pf" aria-live="polite"></div></article>';open('プラン診断','');pfDraw('start');return}
+  const g=e.target.closest('[data-pfgo]');if(g){const box=$('pf');if(g.hasAttribute('data-pfreset')){pfS={tier:'S',hist:[]};pfDraw('start');return}
+   let v=g.dataset.pfgo;pfS.hist.push(box.dataset.step);
+   if(v.startsWith('c2:')){pfS.tier=v.split(':')[1];v='c2'}else if(v.startsWith('b2:')){pfS.goal=v.split(':')[1];v='b2'}
+   pfDraw(v);return}
+  if(e.target.closest('[data-pfback]')){const prev=pfS.hist.pop();if(prev)pfDraw(prev)}});
  // free trial
  document.addEventListener('click',e=>{if(!e.target.closest('[data-trial]'))return;e.preventDefault();
   db.innerHTML=`<article class="art trialdlg"><p class="tr-k"><span class="lim big">無料</span>相談なし・気に入らなければ即キャンセル</p><h2>まずは無料で、<br>仮のWebサイトをつくります。</h2>
@@ -1313,7 +1367,7 @@ body{background-color:#f7f6f2;background-image:linear-gradient(var(--line) 1px,t
    <p class="pm-k"><span class="lim big">無料</span><span>ACTION Uの目玉サービス</span></p>
    <h2 id="pm-t">Webサイト界の、<br><span class="mk">うまい・安い・早い。</span></h2>
    <p class="pm-d">約1週間で、プロのWebサイトを無料で先につくります。実際にデザインを見てから購入。余計な相談時間も、押し売りもありません。<b>気に入らなければ即キャンセル（0円）。</b></p>
-   <div class="pm-a"><button class="btn" type="button" data-pm-go data-trial>無料で仮サイトを依頼する <span class="ar">→</span></button><a class="btn o" href="#trial" data-pm-go>流れを見る <span class="ar">→</span></a></div>
+   <div class="pm-a"><button class="btn" type="button" data-pm-go data-pf style="background:#ffd400;color:#111;border-color:#111">1分でプラン診断 →</button><button class="btn" type="button" data-pm-go data-trial>無料で仮サイトを依頼する <span class="ar">→</span></button><a class="btn o" href="#trial" data-pm-go>流れを見る <span class="ar">→</span></a></div>
    <p class="pm-h"><span class="lim">期間限定 半額！</span>購入するときの料金（2027年1月31日お申し込み分まで）</p>
    <ul class="pm-l">
     <li style="--c:var(--red)"><span>LP</span><s>10万円</s><b>5万円〜</b></li>

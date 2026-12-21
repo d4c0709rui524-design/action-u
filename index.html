@@ -381,7 +381,15 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
 .hs small s,.sv-txt .pr s,.pd s{color:var(--mute);margin-right:4px;text-decoration-thickness:2px;text-decoration-color:#e4002b}
 .camp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.cend{font-size:13px;font-weight:700;color:#e4002b}
 .pc .yen .reg{display:block;font-size:.34em;letter-spacing:0;color:var(--mute);text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#e4002b;margin-bottom:2px}
-.pz.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}.pz.three .pc{padding:clamp(18px,2.6vh,30px);gap:10px}.pz.three .pc .yen{font-size:clamp(48px,min(4.6vw,9vh),84px)}.pz.three .pc li{font-size:15px;padding:7px 0}#price .camp{margin:0 0 14px}
+.pz.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}.pz.three .pc{padding:clamp(18px,2.6vh,30px);gap:10px}.pz.three .pc .yen{font-size:clamp(48px,min(4.6vw,9vh),84px)}.pz.three .pc li{font-size:15px;padding:7px 0}.kgz{margin-top:clamp(12px,1.8vh,20px);display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;background:var(--ink);color:var(--bg);padding:clamp(14px,2vh,22px) clamp(18px,2.4vw,32px);position:relative}
+.kgz::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#e4002b}
+.kgz-l{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.kgz-t{font-size:clamp(20px,1.8vw,26px);font-weight:900;letter-spacing:.02em}.kgz-d{font-size:14px;opacity:.8}
+.kgz-r{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}.kgz-y{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(40px,3.6vw,56px);letter-spacing:-.03em;line-height:1}.kgz-y small{font-size:.32em;letter-spacing:0;margin:0 4px}
+.kgz-s{font-weight:900;font-size:16px;border:1px solid var(--bg);padding:6px 10px}.kgz-b{display:flex;gap:8px}.kgz .btn{background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--bg)!important}.kgz .btn.o{background:transparent!important;color:var(--bg)!important}
+@media(max-width:900px){.kgz{padding:14px 16px 14px 20px;gap:10px}.kgz-d{display:none}.kgz-t{font-size:16px}.kgz-y{font-size:30px}.kgz-l{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px}#price .pc .tl2{display:none}#price .pc{gap:8px}.pz.three .pc .yen{font-size:52px!important}#price .pc li{padding:5px 0}.kgz-s{font-size:13px;padding:4px 8px}.kgz-b{width:100%}.kgz-b .btn{flex:1;justify-content:center}.kgz .lim.big{font-size:12px;padding:4px 8px}}
+#price .camp{margin:0 0 10px}#price .hd{margin-bottom:clamp(10px,2vh,24px)}
+@media(max-height:780px){#price .hd p{display:none}#price .pc .tl2{display:none}.pz.three .pc .yen{font-size:clamp(40px,7vh,56px)!important}#price .pc li{padding:4px 0;font-size:14px}.kgz{padding-top:10px;padding-bottom:10px}.kgz-d{display:none}.kgz-y{font-size:clamp(28px,5vh,40px)}#price .pzn{font-size:12px;margin-top:8px}}
+@media(max-width:900px) and (max-height:780px){#price .camp .lim.big{font-size:12px;padding:4px 8px}#price .cend{font-size:11px}#price .pseg button{padding:9px 0}.pz.three .pc .yen{font-size:42px!important}#price .pc .reg{font-size:.4em}#price .kgz-b .btn{min-height:38px;padding-top:6px;padding-bottom:6px}#price .pc ul li:nth-child(n+2){display:none}}
 @media(max-width:900px){.pz.three{grid-template-columns:minmax(0,1fr)}.pz.three .pc .yen{font-size:60px}#price .pseg{grid-template-columns:repeat(3,minmax(0,1fr))}#price .camp{margin:0 0 10px}}
 </style>
 <section class="sec" id="price" style="background:linear-gradient(color-mix(in srgb,var(--bg) 86%,transparent),color-mix(in srgb,var(--bg) 86%,transparent)),url(img/kit/concrete-price.jpg) center/cover">
@@ -403,6 +411,11 @@ nav a.cta{background:var(--ink);color:var(--bg);font-weight:700;margin-left:8px}
     <ul><li>最大10ページ・40セクション</li><li>高度な視覚表現・7秒映像1本（条件付き）</li><li>修正5回・納期3〜6週間</li></ul>
     <button class="btn o s" type="button" data-price="corp">制作範囲・納期を見る <span class="ar">↗</span></button></article>
    </div>
+  <div class="kgz">
+   <div class="kgz-l"><span class="lim big">神楽坂の店舗限定</span><b class="kgz-t">神楽坂盛り上げキャンペーン</b><span class="kgz-d">神楽坂のお店なら、Webサイトの制作・更新が何度でも。</span></div>
+   <div class="kgz-r"><div class="kgz-y"><small>月額</small>3万円<small>（税別）</small></div><span class="kgz-s">作成し放題</span>
+    <div class="kgz-b"><button class="btn s" type="button" data-kgz>詳しく見る <span class="ar">↗</span></button><a class="btn s o" href="#contact" data-pick="神楽坂盛り上げキャンペーン">相談する <span class="ar">→</span></a></div></div>
+  </div>
   <p class="pzn">すべて税別。期間限定価格は2027年1月31日までにお申し込みいただいた制作が対象です。ページ数や表現の量で、ご希望に合わせたカスタマイズ（個別見積もり）もできます。公開後の更新は1回3,000円、または月額5,000円（月3回まで）。</p>
  </div>
 </section>
@@ -934,7 +947,7 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
  const WK=[
   {k:'vavel',lg:'img/app/vavel.png',t:'VAVEL',h:'言語の壁を越える、会話体験の設計。',roles:['UI/UX','App Design','Development'],kind:'自社アプリ',sub:'多言語メッセージ学習アプリ',img:'img/vavel.jpg',th:'img/sc/vavel-3.jpg',n:6,p:'メッセージのやりとりを、そのまま語学学習に。12言語の切り替え、文章の分解、話した人ごとの単語帳まで、画面設計とUIを担当。'},
   {k:'kiite',lg:'img/app/kiite.png',t:'Kiite',h:'新人が迷わず働ける、情報導線の設計。',roles:['UI/UX','App Design','Service Design'],kind:'自社アプリ',sub:'バイトの先輩アプリ',img:'img/kiite.jpg',th:'img/sc/kiite-2.jpg',n:4,p:'タッチで出勤、AI先輩への質問、接客のひと言や商品名の練習まで。アルバイトと店長、両方の画面を設計。'},
-  {k:'kgz',t:'Kagurazaka',h:'街の魅力を、訪れたくなる体験へ。',roles:['Web Design','Web Development','Multilingual'],kind:'Web開発',sub:'神楽坂ガイド（神楽広研 運営）',url:'https://kagurazaka-guide.com/',img:'img/kagurazaka.jpg',th:'img/sc/kgz-1.jpg',n:3,p:'神楽坂の見どころ、散歩ルート、お店、イベント、横丁のマナーを紹介する英語・日本語のタウンガイド。黒・赤・金の和モダン。'},
+  {k:'kgz',t:'Kagurazaka',h:'街の魅力を、訪れたくなる体験へ。',roles:['Web Design','Web Development','Multilingual'],kind:'Web開発',sub:'神楽坂ガイド（神楽広研 運営）',url:'https://d4c0709rui524-design.github.io/kagurazaka-guide/',img:'img/kagurazaka.jpg',th:'img/sc/kgz-1.jpg',n:3,p:'神楽坂の見どころ、散歩ルート、お店、イベント、横丁のマナーを紹介する英語・日本語のタウンガイド。黒・赤・金の和モダン。'},
   {k:'trace',lg:'img/app/trace.png',t:'TRACE',h:'撮りたい構図を、直感的に再現する。',roles:['Concept','UI/UX','iOS App'],kind:'自社アプリ',sub:'構図再現カメラアプリ',img:'img/trace.jpg',th:'img/sc/trace-2.jpg',n:4,p:'「好きな写真を、撮影の設計図に。」お手本の写真をカメラ映像に半透明で重ね、位置・大きさ・濃さを指で合わせて撮影。撮った後は、お手本と左右スライダーで見比べられます。iOSアプリとして開発中。'}
  ];
  const wl=$('wlist'),wm=$('wmain');
@@ -967,6 +980,9 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
  document.addEventListener('click',e=>{const b=e.target.closest('[data-price]');if(!b)return;const x=PRD[b.dataset.price];
   db.innerHTML=`<article class="art"><h2>${esc(x.t)}</h2><p>聞く・定める・組み立てる・描く・確かめる・届けるの6つの工程を、すべて含みます。</p><ul style="padding-left:1.2em">${x.l.map(l=>`<li style="margin-bottom:6px">${esc(l)}</li>`).join('')}</ul><p style="font-size:14px;color:var(--mute)">すべての制作にスマホ対応・基本SEO・ブランドカラー設計を含みます。撮影・素材購入は含みません。期間限定価格は2027年1月31日お申し込み分まで（税別）。上限を超える分は、必要な分だけ追加でお見積もりします。</p><h3 style="font-size:17px;margin:16px 0 6px">期間・修正回数・納品形式</h3><p>ページ数・画面数によって変わるため、お見積もりの際にご案内します。金額の税込・税別もお見積もりに記載します。</p><p style="color:var(--mute);font-size:14px">金額は目安です。内容をうかがって、お見積もりをお出しします。</p><a class="btn" href="#contact" onclick="document.getElementById('dlg').close()">この内容で相談する →</a></article>`;open('料金の内訳','')});
 
+ // kagurazaka campaign
+ document.addEventListener('click',e=>{if(!e.target.closest('[data-kgz]'))return;
+  db.innerHTML=`<article class="art"><h2>神楽坂盛り上げキャンペーン<br>月額3万円（税別）で作成し放題</h2><p>神楽坂の店舗を、Webサイトから盛り上げたい。神楽坂のお店であれば、月額3万円でWebサイトの制作と更新を何度でもご依頼いただけます。</p><ul style="padding-left:1.2em"><li style="margin-bottom:6px">お店のWebサイト・LP・季節やイベントのページの制作</li><li style="margin-bottom:6px">メニュー・お知らせ・写真・営業時間の更新</li><li style="margin-bottom:6px">スマホ対応・基本SEO・ブランドカラー設計</li><li style="margin-bottom:6px">外国からのお客さま向けの多言語ページ（ご相談）</li></ul><p style="font-size:14px;color:var(--mute)">対象は神楽坂エリアの店舗です。1回あたりの作業の範囲や納期、契約期間などの条件は、ご相談の際にご案内します。撮影・素材購入、決済や予約の仕組みづくりは含みません。</p><a class="btn" href="#contact" data-pick="神楽坂盛り上げキャンペーン" onclick="document.getElementById('dlg').close()">このキャンペーンで相談する →</a></article>`;open('神楽坂盛り上げキャンペーン','')});
  // nomination
  document.querySelectorAll('[data-ps]').forEach(b=>b.addEventListener('click',()=>{const i=b.dataset.ps;document.querySelectorAll('[data-ps]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.pz .pc').forEach(c=>c.classList.toggle('on',c.dataset.pk===i))}));
  // news
@@ -981,10 +997,10 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
 
  // contact wizard
  const FORM='https://docs.google.com/forms/d/e/1FAIpQLSendqvqKUcRB1zrZBHTU6QPXP_VnwK5zs40tBhArLrpimMmag/formResponse',wz=$('wz');const S={kinds:[],msg:'',bud:'未定・相談したい',due:'未定',nm:'',org:'',em:''};let step=0;
- const KINDS=['コーポレートサイト','店舗・団体のサイト','ランディングページ','Kiiteの導入','まだ決まっていない'];
+ const KINDS=['神楽坂盛り上げキャンペーン','コーポレートサイト','店舗・団体のサイト','ランディングページ','Kiiteの導入','まだ決まっていない'];
  const bar=i=>`<div class="sn">${[0,1,2].map(k=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><div class="sl">STEP 0${i+1} / 03</div>`;
  const render=()=>{
-  if(step===0)wz.innerHTML=`${bar(0)}<h3>どんなことをお考えですか？</h3><p class="hint">まだ具体的に決まっていなくても大丈夫です。複数選べます。</p><div class="opts">${KINDS.map((k,ki)=>`<label class="opt"><input type="checkbox" name="k" value="${k}" ${S.kinds.includes(k)?'checked':''}><img decoding="async" class="oic" src="${['img/kit/icon-web.png','img/kit/icon-app.png','img/kit/icon-ux.png','img/app/kiite.png','img/kit/icon-talk.png'][ki]}" alt="">${k}</label>`).join('')}</div><p class="err" id="er"></p><div class="acts"><span></span><button class="btn" type="button" id="nx">次へ →</button></div>`;
+  if(step===0)wz.innerHTML=`${bar(0)}<h3>どんなことをお考えですか？</h3><p class="hint">まだ具体的に決まっていなくても大丈夫です。複数選べます。</p><div class="opts">${KINDS.map((k,ki)=>`<label class="opt"><input type="checkbox" name="k" value="${k}" ${S.kinds.includes(k)?'checked':''}><img decoding="async" class="oic" src="${['img/kit/icon-talk.png','img/kit/icon-web.png','img/kit/icon-app.png','img/kit/icon-ux.png','img/app/kiite.png','img/kit/icon-talk.png'][ki]}" alt="">${k}</label>`).join('')}</div><p class="err" id="er"></p><div class="acts"><span></span><button class="btn" type="button" id="nx">次へ →</button></div>`;
   if(step===1)wz.innerHTML=`${bar(1)}<h3>どんな内容ですか？</h3><p class="hint">わかる範囲で大丈夫です。</p><div class="fl"><label class="f">作りたいもの・ご相談内容<textarea id="msg" placeholder="例：カフェの新メニューのInstagram投稿画像を毎月4枚お願いしたい">${esc(S.msg)}</textarea></label><div class="row"><label class="f">ご予算の目安<select id="bud">${['未定・相談したい','5万円前後（LP）','15万円前後（店舗・団体）','35万円前後（企業）','それ以上・カスタマイズ'].map(o=>`<option ${o===S.bud?'selected':''}>${o}</option>`).join('')}</select></label><label class="f">希望の時期<select id="due">${['未定','1か月以内','1〜3か月','3か月以上先'].map(o=>`<option ${o===S.due?'selected':''}>${o}</option>`).join('')}</select></label></div></div><p class="err" id="er"></p><div class="acts"><button class="btn o" type="button" id="bk">← 戻る</button><button class="btn" type="button" id="nx">次へ →</button></div>`;
   if(step===2)wz.innerHTML=`${bar(2)}<h3>ご連絡先を教えてください</h3><p class="hint">いただいた情報は、ご相談への返信にのみ使います。</p><div class="fl"><div class="row"><label class="f">お名前<input class="t" id="nm" autocomplete="name" value="${esc(S.nm)}"></label><label class="f">会社・団体・店舗名<input class="t" id="org" autocomplete="organization" value="${esc(S.org)}"></label></div><label class="f">返信先メールアドレス<input class="t" id="em" type="email" inputmode="email" autocomplete="email" placeholder="example@mail.com" value="${esc(S.em)}"></label></div><p class="err" id="er"></p><div class="acts"><button class="btn o" type="button" id="bk">← 戻る</button><button class="btn" type="button" id="nx">この内容で送信する →</button></div>`;
   if(step===3){wz.innerHTML=`<div class="done">${bar(2)}<h3>送信しています…</h3></div>`;

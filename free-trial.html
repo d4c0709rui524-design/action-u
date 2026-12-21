@@ -27,7 +27,7 @@
 <style>
 .lp{--pad:clamp(20px,5vw,72px);color:#0b0b0b}
 .lp .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
-.lp-hero{background:linear-gradient(90deg,rgba(12,12,12,.96) 0 52%,rgba(12,12,12,.72)),var(--hbg) right center/cover;color:#f4f4f2;padding:clamp(48px,9vh,110px) 0 clamp(40px,7vh,80px)}
+.lp-hero{color:#f4f4f2;padding:clamp(48px,9vh,110px) 0 clamp(40px,7vh,80px)}
 .lp-hero .crumb{font:500 13px "IBM Plex Mono",monospace;letter-spacing:.06em;margin:0 0 18px;color:#d6d6d2}.lp-hero .crumb a{color:#d6d6d2}
 .lp-k{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;margin:0 0 14px}.lp-k em{white-space:nowrap;flex:none;font-style:normal;background:#e4002b;color:#fff;padding:4px 10px;font-size:14px;transform:rotate(-2deg)}
 .lp-hero h1{margin:0 0 18px;font-size:clamp(32px,4.6vw,60px);line-height:1.2;font-weight:900;letter-spacing:.01em;max-width:15em}
@@ -60,12 +60,20 @@
 .lp-faq summary::-webkit-details-marker{display:none}.lp-faq summary::after{content:"+";position:absolute;right:6px;top:13px;font-size:22px}.lp-faq details[open] summary::after{content:"−"}
 .lp-faq summary b{color:#e4002b;margin-right:10px;font-family:Archivo,sans-serif}
 .lp-faq p{margin:0 0 18px;font-size:16px;line-height:1.9;color:#222}
-.lp-cta{background:#0b0b0b;color:#f4f4f2;text-align:center;padding:clamp(56px,10vh,110px) 0}
+.lp-cta{color:#f4f4f2;text-align:center;padding:clamp(56px,10vh,110px) 0}
 .lp-cta h2{color:#fff;font-size:clamp(28px,3.4vw,46px);margin:0 0 14px;font-weight:900;line-height:1.3}.lp-cta p{margin:0 auto 26px;font-size:17px;line-height:1.9;max-width:32em;color:#e6e6e2}
 .lp-cta .lp-btns{justify-content:center}
 .lp-two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 .lp-big{font:900 clamp(40px,5vw,64px)/1 Archivo,"Noto Sans JP",sans-serif;margin:6px 0 4px}.lp-big small{font-size:.35em;margin:0 4px}
 @media(max-width:800px){.lp-list[style]{columns:1!important}.lp-3,.lp-two{grid-template-columns:1fr}.lp-steps li{grid-template-columns:48px 1fr}.lp-steps .n{font-size:24px}.lp-cmp{font-size:14.5px}.lp-cmp th,.lp-cmp td{padding:10px}.lp-price li{grid-template-columns:1fr auto;}.lp-price s{grid-column:2;grid-row:1;justify-self:end}.lp-price b{grid-column:2}.lp-b{width:100%}}
+.lp-sec{background:url(img/mat/paper.webp) 0 0/600px}.lp-sec.alt{background:url(img/mat/grid.webp) center/cover}
+.lp-hero{background:linear-gradient(90deg,rgba(14,14,14,.94) 0 52%,rgba(14,14,14,.72)),var(--hbg) right center/cover,#121212 url(img/mat/ink-concrete.webp) center/cover}
+.lp-cta{background:#121212 url(img/mat/ink-concrete.webp) center/cover}
+.lp .mk{background:url(img/mat/marker.webp) no-repeat 0 92%/100% 44%;padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lp-k em{background:url(img/mat/stamp-rect.webp) center/100% 100% no-repeat!important;color:#ff5a74!important;padding:6px 14px!important;filter:none}
+.lp-card{position:relative}.lp-card h3{display:inline}
+.lp-cmp thead th:last-child{background:#ffd400 url(img/mat/marker.webp) center/140% 140% no-repeat}
+@media(max-width:800px){.lp-hero{background:linear-gradient(rgba(14,14,14,.86),rgba(14,14,14,.94)),var(--hbg) center/cover,#121212}}
 </style>
 
 <div class="lp">
@@ -80,7 +88,7 @@
 </section>
 <section class="lp-sec">
  <div class="wrap">
-  <h2>うまい・安い・早い、を、ホームページ制作で。</h2>
+  <h2><span class="mk">うまい・安い・早い</span>、を、ホームページ制作で。</h2>
   <p class="sub">余計な相談時間も、押し売りもありません。実際のデザインを見てから、買うかどうかを決められます。</p>
   <div class="lp-3">
    <div class="lp-card" style="--c:#ffd400"><h3>うまい</h3><p>東京理科大学発の制作チームが、色・文字・余白・写真の配置まで設計。雰囲気の違う3つのデザイン案から選べます。</p></div>
@@ -91,7 +99,7 @@
 </section>
 <section class="lp-sec alt">
  <div class="wrap">
-  <h2>こんなお悩みに</h2>
+  <h2>こんな<span class="mk">お悩み</span>に</h2>
   <ul class="lp-list" style="columns:2;gap:24px">
    <li><a href="web-nayami.html#q1">どこに頼めばいいかわからない</a></li>
    <li><a href="web-nayami.html#q2">Webサイト制作を頼むのが、なんとなく安心できない</a></li>
@@ -112,7 +120,7 @@
 </section>
 <section class="lp-sec">
  <div class="wrap">
-  <h2>よくあるホームページ制作との違い</h2>
+  <h2>よくあるホームページ制作との<span class="mk">違い</span></h2>
   <p class="sub">一般的な依頼の流れと比べると、デザインを見るタイミングが違います。</p>
   <table class="lp-cmp"><thead><tr><th></th><th>よくある流れ</th><th>ACTION Uの無料仮サイト</th></tr></thead><tbody>
    <tr><th>始め方</th><td>打ち合わせ・ヒアリングの日程を決める</td><td>フォームに入力するだけ（約1分）</td></tr>
@@ -124,7 +132,7 @@
 </section>
 <section class="lp-sec alt">
  <div class="wrap lp-two">
-  <div><h2>購入するときの料金</h2><p class="sub">期間限定で半額。2027年1月31日までのお申し込みが対象です（税別）。</p><ul class="lp-price">
+  <div><h2>購入するときの<span class="mk">料金</span></h2><p class="sub">期間限定で半額。2027年1月31日までのお申し込みが対象です（税別）。</p><ul class="lp-price">
  <li><span>LP（ランディングページ）<small>1ページ・修正2回・納期1〜2週間</small></span><s>10万円</s><b>5万円〜</b></li>
  <li><span>店舗・団体のサイト<small>最大5ページ・修正3回・納期2〜3週間</small></span><s>30万円</s><b>15万円〜</b></li>
  <li><span>コーポレートサイト<small>最大10ページ・修正5回・納期3〜6週間</small></span><s>70万円</s><b>35万円〜</b></li>

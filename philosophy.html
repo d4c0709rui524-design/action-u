@@ -15,10 +15,10 @@
 <meta name="theme-color" content="#f4f4f2">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/pages.css?v=20261220b">
-<link rel="stylesheet" href="css/pages-v2.css?v=1">
-<script src="js/fx.js?v=4"></script><script src="js/mv.js?v=3" defer></script>
+<link rel="stylesheet" href="css/pages-plus.css?v=1">
+<script src="js/fx.js?v=4"></script><script src="js/mv.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -26,7 +26,6 @@
 <div id="mnav" role="dialog" aria-modal="true" aria-label="メニュー"><div class="top"><b>ACTION U</b><button class="x2" type="button" id="mx" aria-label="メニューを閉じる">×</button></div><ol><li><a href="./" data-mclose><b>01</b><span>Top</span><small>トップ</small></a></li><li><a href="./#worry" data-mclose><b>02</b><span>Problem</span><small>よくあるお悩み</small></a></li><li><a href="./#trial" data-mclose><b>03</b><span>Free Trial</span><small>無料の仮サイト</small></a></li><li><a href="./#flow" data-mclose><b>04</b><span>Process</span><small>制作の流れ</small></a></li><li><a href="./#works" data-mclose><b>05</b><span>Works</span><small>実績</small></a></li><li><a href="./#price" data-mclose><b>06</b><span>Price</span><small>料金</small></a></li><li><a href="./#services" data-mclose><b>07</b><span>Services</span><small>制作内容</small></a></li><li><a href="philosophy.html" data-mclose><b>08</b><span>Philosophy</span><small>理念</small></a></li><li><a href="./#about" data-mclose><b>09</b><span>About</span><small>チーム</small></a></li><li><a href="./#business" data-mclose><b>10</b><span>Products</span><small>自社プロダクト</small></a></li><li><a href="./#news" data-mclose><b>11</b><span>News</span><small>お知らせ</small></a></li><li><a href="./#faq" data-mclose><b>12</b><span>FAQ</span><small>よくある質問</small></a></li><li><a href="./#contact" data-mclose><b>13</b><span>Contact</span><small>お問い合わせ</small></a></li></ol><p class="mthk"><a href="philosophy.html">Our Philosophy</a><a href="value.html">Value of Design</a><a href="calculator.html">Value Calculator</a><a href="founder.html">Why We Seek Beauty</a></p><a class="btn mcta" href="./#contact" data-mclose>制作について相談する <span aria-hidden="true">→</span></a></div>
 <nav class="subnav" aria-label="ACTION Uの考え方"><div class="wrap"><a href="philosophy.html">01 PHILOSOPHY</a><a href="value.html">02 VALUE OF DESIGN</a><a href="calculator.html">03 VALUE CALCULATOR</a><a href="founder.html">04 WHY WE SEEK BEAUTY</a></div></nav>
 <main id="main">
-<figure class="pg-band"><img src="img/v2/pg-phil.webp" alt="" width="1600" height="700"></figure>
 <style>
 /* 02 wireframes */
 .wfs{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1.2vw,16px)}
@@ -35,7 +34,7 @@
 .wf.one{position:relative;overflow:hidden;transition:none}
 .wf.one>*{transition:all .6s var(--ease)}
 .wf.one .alt{position:absolute;inset:0;opacity:var(--o,0);background:#0f0f0f;display:grid;grid-template:1fr auto/1fr;padding:10%}
-.wf.one .alt b{font:700 clamp(18px,2.4vw,34px)/.9 sans-serif;color:#fff;letter-spacing:-.04em;align-self:end}
+.wf.one .alt b{font:700 clamp(18px,2.4vw,34px)/.9 "Space Grotesk",sans-serif;color:#fff;letter-spacing:-.04em;align-self:end}
 .wf.one .alt em{position:absolute;right:-18%;top:-10%;width:78%;aspect-ratio:1;border-radius:50%;border:1px solid var(--yel)}
 .wf.one .alt s{position:absolute;left:10%;top:12%;width:22%;height:3px;background:var(--red)}
 .wf.one .alt u{display:block;width:44%;height:4px;background:var(--cyan);margin-top:10px}
@@ -45,7 +44,7 @@
 .split>div{padding:clamp(72px,9vw,140px) var(--pad)}
 .split .l{background:#e8e8e8 url(img/p2/phil-plaster.jpg) center/cover}
 .split .r{background:#0d0d0d;color:#f2f2ef}
-.split h3{font:700 clamp(36px,5vw,76px)/.9 sans-serif;letter-spacing:-.04em;margin:18px 0 14px}
+.split h3{font:700 clamp(36px,5vw,76px)/.9 "Space Grotesk",sans-serif;letter-spacing:-.04em;margin:18px 0 14px}
 .split .sm{font-size:15px;margin:0 0 32px;color:inherit;opacity:.8}
 .split .rows li{grid-template-columns:40px 1fr}
 @media(max-width:900px){.split{grid-template-columns:1fr;min-height:0}}
@@ -53,11 +52,11 @@
 /* 04 anatomy */
 .anat{position:relative;background:#fff;border:1px solid var(--ink);aspect-ratio:16/10;overflow:hidden}
 .anat .mock{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:12% 1fr 22%;padding:5%;gap:0 4%}
-.anat .mock .nav{grid-column:1/13;display:flex;justify-content:space-between;align-items:center;font:700 clamp(9px,1vw,13px) Archivo,"Helvetica Neue",Arial,sans-serif;border-bottom:1px solid #111}
-.anat .mock .ttl{grid-column:1/8;align-self:center;font:700 clamp(22px,4.4vw,64px)/.9 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em}
+.anat .mock .nav{grid-column:1/13;display:flex;justify-content:space-between;align-items:center;font:700 clamp(9px,1vw,13px) "Space Grotesk",Archivo,"Helvetica Neue",Arial,sans-serif;border-bottom:1px solid #111}
+.anat .mock .ttl{grid-column:1/8;align-self:center;font:700 clamp(22px,4.4vw,64px)/.9 "Space Grotesk",Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em}
 .anat .mock .ttl small{display:block;font:500 clamp(8px,.9vw,12px)/1.8 "Hiragino Sans",sans-serif;letter-spacing:0;margin-top:1em;color:#555}
 .anat .mock .pic{grid-column:8/13;grid-row:2/4;background:url(img/p2/atelier.jpg) center/cover;margin:6% 0}
-.anat .mock .cta{grid-column:1/4;grid-row:3;align-self:center;background:#111;color:#fff;font:700 clamp(8px,.9vw,12px) Archivo,"Helvetica Neue",Arial,sans-serif;padding:.9em 1.2em;width:max-content}
+.anat .mock .cta{grid-column:1/4;grid-row:3;align-self:center;background:#111;color:#fff;font:700 clamp(8px,.9vw,12px) "Space Grotesk",Archivo,"Helvetica Neue",Arial,sans-serif;padding:.9em 1.2em;width:max-content}
 .anat svg{position:absolute;inset:0;width:100%;height:100%}
 .anat svg *{vector-effect:non-scaling-stroke}
 .anat .g line{stroke:#25c9e855;stroke-width:1}
@@ -72,8 +71,8 @@
 .pr{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,32px);align-items:center;padding:clamp(56px,7vw,110px) 0;border-top:1px solid var(--line)}
 .pr .fig{aspect-ratio:4/3}
 .pr .t{position:relative}
-.pr .n{font:700 clamp(90px,14vw,220px)/.8 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px #111;display:block;margin-bottom:18px}
-.pr h3{font:700 clamp(28px,3.4vw,52px)/1 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em;margin:0 0 10px}
+.pr .n{font:700 clamp(90px,14vw,220px)/.8 "Space Grotesk",Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px #111;display:block;margin-bottom:18px}
+.pr h3{font:700 clamp(28px,3.4vw,52px)/1 "Space Grotesk",Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em;margin:0 0 10px}
 .pr .j{font-weight:700;font-size:clamp(19px,1.8vw,24px);margin:0 0 16px}
 .pr:nth-of-type(odd) .fig{grid-column:1/7}.pr:nth-of-type(odd) .t{grid-column:8/13}
 .pr:nth-of-type(even) .fig{grid-column:7/13;order:2}.pr:nth-of-type(even) .t{grid-column:1/6}
@@ -92,9 +91,9 @@
 .e1{font-family:Arial,sans-serif;background:#fff}.e1 .h{font-size:clamp(16px,2.2vw,28px);font-weight:700;color:#2a5bd7;margin:12% 0 4%;text-align:center}.e1 .p{height:30%;background:#d7d7d7;margin:4% 0}.e1 .b{margin:0 auto;width:30%;padding:2%;background:#2a5bd7;color:#fff;text-align:center;font-size:11px;border-radius:20px}
 .e2 .h{font:700 clamp(18px,2.6vw,34px) Arial;margin:10% 0 3%}.e2 .p{height:34%;background:url(img/p2/atelier.jpg) center/cover;margin:4% 0}.e2 .b{width:28%;padding:2%;background:#111;color:#fff;font:700 11px Arial;text-align:center}
 .e2 .tag{position:absolute;right:6%;top:30%;background:var(--yel);font:500 10px "IBM Plex Mono",ui-monospace,monospace;padding:6px 8px;transform:rotate(3deg)}
-.e3{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}.e3 .bar{grid-column:1/3}.e3 .h{font:700 clamp(22px,3.4vw,46px)/.95 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em}.e3 .p{height:80%;background:url(img/p2/atelier.jpg) center/cover}
-.e4{background:#f4f4f2;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:auto 1fr auto;gap:0 4%}.e4 .bar{grid-column:1/7;border-bottom:1px solid #111}.e4 .p{grid-column:3/7;grid-row:2/4;background:url(img/p2/atelier.jpg) center/cover;margin-top:6%}.e4 .h{grid-column:1/4;grid-row:2;font:700 clamp(26px,4vw,58px)/.88 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em;align-self:end;position:relative;z-index:1}
-.e5{background:#0e0e0e;color:#fff}.e5 .bar{border-bottom:1px solid #ffffff40}.e5 .p{position:absolute;inset:14% 0 0 38%;background:url(img/p2/atelier.jpg) center/cover;filter:grayscale(1) contrast(1.1)}.e5 .h{position:absolute;left:6%;bottom:12%;font:700 clamp(30px,5vw,74px)/.86 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em;z-index:1}.e5 .h i{display:block;width:40%;height:4px;background:var(--red);margin-top:18px}.e5 svg{position:absolute;inset:0;width:100%;height:100%}
+.e3{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}.e3 .bar{grid-column:1/3}.e3 .h{font:700 clamp(22px,3.4vw,46px)/.95 "Space Grotesk",Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em}.e3 .p{height:80%;background:url(img/p2/atelier.jpg) center/cover}
+.e4{background:#f4f4f2;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:auto 1fr auto;gap:0 4%}.e4 .bar{grid-column:1/7;border-bottom:1px solid #111}.e4 .p{grid-column:3/7;grid-row:2/4;background:url(img/p2/atelier.jpg) center/cover;margin-top:6%}.e4 .h{grid-column:1/4;grid-row:2;font:700 clamp(26px,4vw,58px)/.88 "Space Grotesk",Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em;align-self:end;position:relative;z-index:1}
+.e5{background:#0e0e0e;color:#fff}.e5 .bar{border-bottom:1px solid #ffffff40}.e5 .p{position:absolute;inset:14% 0 0 38%;background:url(img/p2/atelier.jpg) center/cover;filter:grayscale(1) contrast(1.1)}.e5 .h{position:absolute;left:6%;bottom:12%;font:700 clamp(30px,5vw,74px)/.86 "Space Grotesk",Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em;z-index:1}.e5 .h i{display:block;width:40%;height:4px;background:var(--red);margin-top:18px}.e5 svg{position:absolute;inset:0;width:100%;height:100%}
 .ev .stamp{position:absolute;left:12px;bottom:10px;font:500 10px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;color:#888}
 @media(max-width:900px){.iter{grid-template-columns:1fr}.iter .stick{position:static}.evo{height:300vh}}
 /* 07 tech */
@@ -109,15 +108,15 @@
 .wd h4{margin:0;font-weight:400;line-height:1}
 .wd p{margin:0;font-size:13px;line-height:1.7}
 .w1{background:#0f1512;color:#d6c08a}.w1 h4{font:400 clamp(40px,4vw,54px)/1 "Hiragino Mincho ProN","Yu Mincho",serif;writing-mode:vertical-rl;letter-spacing:.3em;margin:auto}
-.w2{background:#fff;color:#111}.w2 h4{font:700 96px/.8 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.08em;color:#ff1f1f}.w2::after{content:"";position:absolute;left:0;right:0;top:46%;height:18px;background:#111}
-.w3{background:#e9e9e6;color:#333}.w3 h4{font:300 34px/1.1 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:.18em}.w3::before{content:"";position:absolute;inset:22% 22px 38% 22px;border:1px solid #333}
+.w2{background:#fff;color:#111}.w2 h4{font:700 96px/.8 "Space Grotesk",Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.08em;color:#ff1f1f}.w2::after{content:"";position:absolute;left:0;right:0;top:46%;height:18px;background:#111}
+.w3{background:#e9e9e6;color:#333}.w3 h4{font:300 34px/1.1 "Space Grotesk",Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:.18em}.w3::before{content:"";position:absolute;inset:22% 22px 38% 22px;border:1px solid #333}
 .w4{background:#f3eee6;color:#6b6157}.w4 h4{font:400 30px/1.4 "Hiragino Mincho ProN",serif;letter-spacing:.5em}
 .w5{background:#05070d;color:#9ec3ff}.w5 h4{font:500 44px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:-.02em}.w5::before{content:"";position:absolute;width:150%;aspect-ratio:1;left:-25%;top:15%;border-radius:50%;border:1px solid #2f6bff66;box-shadow:0 0 0 30px #2f6bff0f,0 0 0 60px #2f6bff0a}
 .w6{background:#1f5fd6;color:#fff}.w6 h4{font:900 40px/1.1 "Hiragino Sans",sans-serif}.w6::after{content:"";position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;background:var(--yel);border-radius:50%}
 .w7{background:#2b211b;color:#e8dcc5}.w7 h4{font:400 32px/1.2 "Hiragino Mincho ProN",serif;letter-spacing:.24em}
 .w8{background:#f1e9d8;color:#1f2b4a}.w8 h4{font:900 40px/1.2 "Hiragino Mincho ProN",serif}.w8::before{content:"";position:absolute;right:18px;top:18px;width:56px;height:56px;background:#d9472b;border-radius:50%}
-.w9{background:#f8eef0;color:#8a6a73}.w9 h4{font:300 40px/1 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:.3em}
-.w10{background:#14213a;color:#cfd6e2}.w10 h4{font:700 28px/1.2 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em}.w10::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:24px 24px}
+.w9{background:#f8eef0;color:#8a6a73}.w9 h4{font:300 40px/1 "Space Grotesk",Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:.3em}
+.w10{background:#14213a;color:#cfd6e2}.w10 h4{font:700 28px/1.2 "Space Grotesk",Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em}.w10::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:24px 24px}
 .wd>*{position:relative;z-index:1}
 /* 09 promise */
 .prom li{grid-template-columns:56px 1fr;font-size:clamp(17px,1.6vw,21px);font-weight:500}
@@ -127,7 +126,7 @@
 .final .in{position:relative;width:100%}
 .final .s1{font-weight:700;font-size:clamp(28px,4.6vw,66px);line-height:1.5;margin:0 0 30vh}
 .final .s2{font-weight:700;font-size:clamp(22px,3vw,42px);line-height:1.6;margin:0 0 72px}
-.final .yy{font:700 clamp(36px,7vw,110px)/.92 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em;margin:0 0 96px}
+.final .yy{font:700 clamp(36px,7vw,110px)/.92 "Space Grotesk",Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em;margin:0 0 96px}
 .final .yy span{display:block}.final .yy span:nth-child(1){color:var(--red)}.final .yy span:nth-child(2){color:var(--yel)}.final .yy span:nth-child(3){color:var(--cyan)}
 .final .btns{justify-content:center}
 </style>
@@ -316,7 +315,7 @@
 </section>
 </main>
 <footer class="pf"><div class="wrap">
-<div class="stripe"><i style="background:var(--red)"></i><i style="background:var(--yel)"></i><i style="background:#f4f3ef"></i></div>
+<div class="stripe"><i style="background:var(--red)"></i><i style="background:var(--yel)"></i><i style="background:var(--cyan)"></i></div>
 <div class="cols">
  <div><h3>ACTION U</h3><p style="margin:0;font-size:15px;line-height:2;color:#d9d9d5">伝わるデザインを、論理でつくる。<br>東京理科大学発のデザインチーム。</p></div>
  <div><h3>THINKING</h3><a href="philosophy.html">Our Philosophy</a><a href="value.html">The Value of Design</a><a href="calculator.html">Value Calculator</a><a href="founder.html">Why We Seek Beauty</a></div>

@@ -38,3 +38,30 @@
 /* フッターの規約リンク */
 footer .lgl{display:flex;flex-wrap:wrap;gap:4px 20px;margin:20px 0 0;font-size:13px}
 footer .lgl a{min-height:44px;display:inline-flex;align-items:center;color:inherit}
+/* ひとつのプラン */
+#price .one{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.2vw,32px);margin:0 0 clamp(16px,2vw,24px)}
+#price .one .pc{display:flex;flex-direction:column;gap:12px;padding:clamp(20px,2.6vw,34px)}
+#price .one-p .yen{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#price .one-p .py{font-size:clamp(56px,6vw,92px);font-weight:900;line-height:1;letter-spacing:-.02em}
+#price .one-p .yen small{font-size:15px}
+#price .mo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#price .mo div{border:1px solid currentColor;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+#price .mo div:first-child{border-width:2px}
+#price .mo b{font-size:clamp(20px,1.8vw,26px);font-weight:900}
+#price .mo span{font-size:14px;opacity:.8}
+#price .one-c ul{margin:0;padding:0;list-style:none}
+#price .one-c li{padding:9px 0;border-bottom:1px dashed rgba(0,0,0,.25);font-size:16px}
+#price .one-n{font-size:15px;line-height:1.8;margin:auto 0 0}
+#price .adx{margin-top:clamp(28px,3vw,44px);border-top:2px solid currentColor;padding-top:clamp(20px,2.4vw,32px)}
+#price .adx h3{font-size:clamp(22px,2.2vw,32px);line-height:1.4;margin:0 0 18px;display:flex;flex-direction:column;gap:4px}
+#price .adx h3 .en{font-size:14px;letter-spacing:.12em;opacity:.7}
+#price .adf{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#price .adf li{border:1px solid currentColor;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.7}
+#price .adf b{font-size:22px;font-weight:900;line-height:1.1}
+#price .adr{margin:0 0 12px;padding-left:1.2em;font-size:16px;line-height:1.9}
+#price .adc{font-size:13px;opacity:.75;line-height:1.7;margin:0}
+#price .adc a{color:inherit}
+@media(max-width:900px){#price .one{grid-template-columns:minmax(0,1fr)}#price .adf{grid-template-columns:minmax(0,1fr)}#price .one-p .py{font-size:64px}}
+@media(max-width:420px){#price .mo{grid-template-columns:1fr}}
+#price .adx h3{font-size:clamp(28px,3.2vw,48px);font-weight:900}
+#price .adx h3 small{font-size:clamp(18px,1.6vw,24px);font-weight:700}

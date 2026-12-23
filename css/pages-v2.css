@@ -1,0 +1,51 @@
+/* ACTION U v2（サブページ）— 建築の線・紙の白・一点の黄 */
+:root{--bg:#f4f3ef;--yel:#ffd600;--red:#e2231a;--cyan:#0b0b0b;--e1:cubic-bezier(.4,0,.2,1);--e2:cubic-bezier(.16,1,.3,1)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em}
+html body{font-family:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;font-size:17px;line-height:1.9;letter-spacing:.04em;background-color:#f4f3ef}
+@media(max-width:900px){html body{font-size:16px;line-height:1.8;letter-spacing:.03em}}
+html body main p,html body main li{max-width:40em}
+html body .logo{font-family:Archivo,sans-serif}
+html body header nav a{min-height:44px;display:inline-flex;align-items:center}
+html body header nav a.fr{color:inherit!important;box-shadow:inset 0 -3px 0 var(--yel)}
+html body .btn{border-radius:0;min-height:52px}
+html body a.btn[href*="#apply"],html body .btn[data-trial],html body a.btn[href$="#trial"]{background:var(--yel)!important;background-image:none!important;color:#0b0b0b!important;border-color:#0b0b0b!important}
+@media(hover:hover){html body a.btn[href*="#apply"]:hover{background:#0b0b0b!important;color:var(--yel)!important}}
+html body .btn:active{transform:scale(.98)}
+html body :focus-visible{outline:3px solid #0b0b0b;outline-offset:3px;box-shadow:0 0 0 6px var(--yel)}
+html body .vb{border-radius:0;box-shadow:none;border:1px solid #0b0b0b;min-height:56px}
+html body .vb small{font:500 12px/1.3 "IBM Plex Mono",monospace}
+html body footer a{min-height:44px;display:inline-flex;align-items:center}
+html body footer .lgl{display:flex;flex-wrap:wrap;gap:4px 20px;margin:24px 0 8px;font-size:13px}
+html body footer .lgl a{color:#d9d9d5}
+/* 写真の帯（考え方のページ） */
+.pg-band{margin:0;height:clamp(220px,30vw,440px);overflow:hidden;border-bottom:1px solid #0b0b0b;position:relative}
+.pg-band img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.pg-band::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0b0b0f 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#0b0b0b0f 1px,transparent 1px) 0 0/24px 24px;pointer-events:none}
+/* 規約のページ */
+.doc .wrap{max-width:1120px;margin:0 auto;padding-inline:80px}
+@media(max-width:900px){.doc .wrap{padding-inline:20px}}
+.doc-h{color:#f4f3ef;padding:120px 0 96px;border-bottom:1px solid #0b0b0b}
+.doc-h .crumb{font-size:13px;margin:0 0 20px;color:#d6d5d0}.doc-h .crumb a{color:inherit}
+.doc-h h1{margin:0 0 20px;font-size:64px;line-height:1.3;font-weight:900;letter-spacing:.01em}
+.doc .doc-l{margin:0;font-size:17px;color:#e6e5e0;max-width:34em}
+.doc-b{padding-block:96px 128px}
+.doc section{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:40px 0;border-top:1px solid #0b0b0b26}
+.doc h2{display:flex;align-items:baseline;gap:16px;margin:0 0 8px;font-size:24px;line-height:1.4}
+.doc h2 .mono{font-size:13px;color:#55554f;font-weight:500}
+.doc p,.doc li{color:#2b2b28}
+.doc ul{margin:0;padding-left:1.2em}
+.doc a{color:#0b0b0b;text-underline-offset:4px}
+.doc-t{margin:0;border-top:1px solid #0b0b0b}
+.doc-t>div,.doc-m>div{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid #0b0b0b26}
+.doc dt{font-weight:700}
+.doc dd{margin:0;color:#2b2b28;max-width:40em}
+.doc-m{margin:48px 0 0}
+.doc-n{margin-top:40px}
+@media(max-width:900px){.doc-h{padding:72px 0 56px}.doc-h h1{font-size:34px}.doc-l{font-size:16px}.doc-b{padding-block:56px 80px}.doc h2{font-size:19px}.doc-t>div,.doc-m>div{grid-template-columns:1fr;gap:4px;padding:18px 0}}
+/* 12px未満の文字をなくす（実測から） */
+html body footer h3{font-size:13px!important}
+html body .scroll,html body p.cap,html body .cap,html body .lab,html body .stamp,html body span.tag,html body .lbl,html body p.lb,html body span.m,html body span.n,html body span.st,html body .ttl small,html body .key span,html body .tot small{font-size:12px!important}
+html body main li>a{min-height:44px;display:inline-flex;align-items:center}
+html body .logo{min-height:44px;display:inline-flex;align-items:center}
+html body .subnav a{min-height:44px;display:inline-flex;align-items:center}
+html body .ch button,html body .mode button{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}

@@ -4,15 +4,15 @@
   var V=[null,
     ['不安','ホームページ、頼むのこわくない？',34],
     ['解決','だから、先につくります。無料で。',39],
-    ['強み','うまい・安い・早い、をホームページで。',40],
+    ['強み','なんでこんなに安いの？',39],
     ['制作の流れ','申し込みから完成まで、6ステップ。',41],
     ['プラン','あなたのホームページ、どれにする？',28],
     ['よくあるお悩み','ホームページの、よくあるお悩み3つ',38],
     ['神楽坂','神楽坂のお店は、制作費3万円',34],
-    ['サークルプラン','サークルは、人数で選べる月額プラン',39],
+    ['サークル割引','サークルは制作費0円、月2,500円から',39],
     ['学生同士だから','学生同士だから、安心。',30],
     ['よくある質問','よくある質問に、答えます',30],
-    ['サイトの違い','LP・お店・会社のサイトの違い',41],
+    ['ひとつのプラン','プランはひとつ。15万円で全力で。',37],
     ['ACTION Uとは','ACTION Uって、どんなチーム？',32],
     ['見比べ方','3つのデザイン案の見比べ方',35],
     ['公開後の更新','公開したあとの更新',31],
@@ -48,8 +48,8 @@
   '@media(prefers-reduced-motion:reduce){#mvp{transition:none}}';
   document.head.appendChild(css);
 
-  function src(n){return base+'video/shorts/actionu-short-'+n+'.mp4'}
-  function poster(n){return base+'video/shorts/poster-'+n+'.jpg'}
+  function src(n){return base+'video/shorts/actionu-short-'+n+'.mp4?v=6'}
+  function poster(n){return base+'video/shorts/poster-'+n+'.jpg?v=6'}
   // 場面ボタンを描く： <button class="vb" data-mv="6" data-vlabel="任意の見出し"></button>
   function paint(){document.querySelectorAll('.vb[data-mv]:not([data-done])').forEach(function(b){var n=+b.dataset.mv,v=V[n];if(!v)return;b.dataset.done=1;b.type='button';
     b.innerHTML='<i style="background-image:url('+poster(n)+')"></i><span><b>'+(b.dataset.vlabel||'動画で見る')+'</b><small>'+v[0]+'・'+v[2]+'秒</small></span>';

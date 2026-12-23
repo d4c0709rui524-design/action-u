@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://action-u.com/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://action-u.com/img/og.jpg</image:loc></image:image></url>
-  <url><loc>https://action-u.com/free-trial.html</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://action-u.com/img/og/free-trial.jpg</image:loc></image:image></url>
-  <url><loc>https://action-u.com/kagurazaka.html</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://action-u.com/img/og/kagurazaka.jpg</image:loc></image:image></url>
-  <url><loc>https://action-u.com/web-nayami.html</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://action-u.com/img/og/web-nayami.jpg</image:loc></image:image></url>
-  <url><loc>https://action-u.com/circle.html</loc><lastmod>2026-12-22</lastmod><image:image><image:loc>https://action-u.com/img/og/circle.jpg</image:loc></image:image></url>
-  <url><loc>https://action-u.com/philosophy.html</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://action-u.com/img/og/philosophy.jpg</image:loc></image:image><image:image><image:loc>https://action-u.com/img/p2/pr-1.jpg</image:loc></image:image><image:image><image:loc>https://action-u.com/img/p2/pr-2.jpg</image:loc></image:image></url>
-  <url><loc>https://action-u.com/value.html</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://action-u.com/img/og/value.jpg</image:loc></image:image></url>
-  <url><loc>https://action-u.com/calculator.html</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://action-u.com/img/og/calculator.jpg</image:loc></image:image></url>
-  <url><loc>https://action-u.com/founder.html</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://action-u.com/img/og/founder.jpg</image:loc></image:image></url>
-  <url><loc>https://action-u.com/works/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://action-u.com/img/og/works.jpg</image:loc></image:image></url>
+  <url><loc>https://action-u.com/</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://action-u.com/img/og.jpg</image:loc></image:image></url>
+  <url><loc>https://action-u.com/free-trial.html</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://action-u.com/img/og/free-trial.jpg</image:loc></image:image></url>
+  <url><loc>https://action-u.com/kagurazaka.html</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://action-u.com/img/og/kagurazaka.jpg</image:loc></image:image></url>
+  <url><loc>https://action-u.com/web-nayami.html</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://action-u.com/img/og/web-nayami.jpg</image:loc></image:image></url>
+  <url><loc>https://action-u.com/circle.html</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://action-u.com/img/og/circle.jpg</image:loc></image:image></url>
+  <url><loc>https://action-u.com/philosophy.html</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://action-u.com/img/og/philosophy.jpg</image:loc></image:image><image:image><image:loc>https://action-u.com/img/p2/pr-1.jpg</image:loc></image:image><image:image><image:loc>https://action-u.com/img/p2/pr-2.jpg</image:loc></image:image></url>
+  <url><loc>https://action-u.com/value.html</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://action-u.com/img/og/value.jpg</image:loc></image:image></url>
+  <url><loc>https://action-u.com/calculator.html</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://action-u.com/img/og/calculator.jpg</image:loc></image:image></url>
+  <url><loc>https://action-u.com/founder.html</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://action-u.com/img/og/founder.jpg</image:loc></image:image></url>
+  <url><loc>https://action-u.com/works/</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://action-u.com/img/og/works.jpg</image:loc></image:image></url>
+  <url><loc>https://action-u.com/privacy.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://action-u.com/tokushoho.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

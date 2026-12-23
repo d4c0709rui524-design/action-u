@@ -1,0 +1,40 @@
+/* もとのデザインのまま、新しく足した中身（安心の約束・よくある質問・規約リンク）を載せる */
+/* よくある質問 */
+.fql{border-top:2px solid var(--ink);max-width:980px}
+.fq{border-bottom:1px solid var(--line)}
+.fq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px 1fr 28px;align-items:center;gap:8px;min-height:44px;padding:20px 0;font-weight:700;font-size:17px;line-height:1.55}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";font:800 26px/1 Archivo,sans-serif;transition:transform .25s var(--ease)}
+.fq[open] summary::after{transform:rotate(45deg)}
+.fq summary .mono{font-family:Archivo,sans-serif;font-weight:800;font-size:14px;color:var(--cyan)}
+.fq p{margin:0 0 24px 64px;color:var(--tx);font-size:15px;line-height:1.95}
+@media(max-width:760px){.fq summary{grid-template-columns:44px 1fr 24px;font-size:16px;padding:16px 0}.fq p{margin-left:0}}
+
+/* 安心の約束 */
+.pmg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pm{position:relative;display:flex;flex-direction:column;padding:26px 22px 22px;background:var(--paper);border:2px solid var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.pm::before{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:6px;background:var(--c,var(--cyan))}
+.pm:nth-child(4n+1){--c:var(--cyan)}.pm:nth-child(4n+2){--c:var(--yel)}.pm:nth-child(4n+3){--c:var(--red)}.pm:nth-child(4n+4){--c:var(--ink)}
+@media(hover:hover){.pm:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}}
+.pm-k{margin:0;font:800 14px/1 Archivo,sans-serif;color:var(--mute)}
+.pm-b{margin:12px 0 12px;font:900 40px/1.05 Archivo,"Noto Sans JP",sans-serif;letter-spacing:-.02em}
+.pm h3{margin:0 0 8px;font-size:18px;line-height:1.45}
+.pm p:not(.pm-k):not(.pm-b){margin:0 0 16px;font-size:14px;line-height:1.85;color:var(--tx)}
+.pm a{margin-top:auto;align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;font-weight:700;font-size:14px;color:var(--ink);text-underline-offset:4px}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.scope>div{padding:28px;background:var(--paper);border:2px solid var(--ink)}
+.sc-out{background:transparent!important;border-style:dashed!important}
+.scope h3{display:flex;flex-direction:column;gap:6px;margin:0 0 16px;font-size:20px}
+.scope h3 .mono{font:800 13px/1 Archivo,sans-serif;color:var(--cyan)}
+.sc-out h3 .mono{color:var(--mute)}
+.scope ul{margin:0;padding:0;list-style:none}
+.scope li{position:relative;padding:9px 0 9px 30px;border-top:1px solid var(--line);font-size:15px;line-height:1.7}
+.sc-in li::before{content:"";position:absolute;left:3px;top:16px;width:13px;height:7px;border-left:3px solid var(--cyan);border-bottom:3px solid var(--cyan);transform:rotate(-45deg)}
+.sc-out li::before{content:"";position:absolute;left:2px;top:21px;width:15px;border-top:3px solid var(--mute)}
+.sc-n{margin:16px 0 0;font-size:13px;color:var(--mute)}
+@media(max-width:1100px){.pmg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.pmg{grid-template-columns:1fr}.pm-b{font-size:34px}.scope{grid-template-columns:1fr}.scope>div{padding:22px 18px}}
+
+/* フッターの規約リンク */
+footer .lgl{display:flex;flex-wrap:wrap;gap:4px 20px;margin:20px 0 0;font-size:13px}
+footer .lgl a{min-height:44px;display:inline-flex;align-items:center;color:inherit}

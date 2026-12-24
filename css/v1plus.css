@@ -251,3 +251,12 @@ footer .lgl a{min-height:44px;display:inline-flex;align-items:center;color:inher
 #price .rs2 .why-hd{align-items:start;align-content:start}
 #team .pt.ph:has(img[src*="v2/team-c"])::before{left:auto;top:auto;right:8px;bottom:12px}
 @media(max-width:760px){#price .rs2 .rs-f b{width:76px;font-size:26px}#price .rs2 .rs-f li{padding:14px 16px;gap:12px}}
+#price .est-op li span small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+#price .est-op li b{font-size:15px;padding:4px 12px;white-space:nowrap}
+#price .terms{margin:24px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+#price .terms>div{padding:16px 18px;border-right:1px solid var(--line)}
+#price .terms>div:last-child{border-right:0}
+#price .terms dt{font-size:13px;font-weight:900;letter-spacing:.04em;margin:0 0 6px}
+#price .terms dd{margin:0;font-size:14px;line-height:1.75}
+@media(max-width:1100px){#price .terms{grid-template-columns:1fr 1fr}#price .terms>div{border-bottom:1px solid var(--line)}}
+@media(max-width:760px){#price .terms{grid-template-columns:minmax(0,1fr)}#price .terms>div{border-right:0}}

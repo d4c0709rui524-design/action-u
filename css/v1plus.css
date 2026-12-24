@@ -233,3 +233,6 @@ footer .lgl a{min-height:44px;display:inline-flex;align-items:center;color:inher
  #price .why-a{font-size:22px}
 }
 @media(max-width:760px){#price .rs-f b{width:80px;font-size:28px}}
+/* 文字の世界観：マーカー → 寸法線の下線（2026-12-24午後） */
+#price .why-a b{background:none;border-bottom:3px solid #0b0b0b;padding-bottom:1px}
+#promise .pm-b{background:none;border-bottom:3px solid var(--ink);padding-bottom:2px}

@@ -260,3 +260,10 @@ footer .lgl a{min-height:44px;display:inline-flex;align-items:center;color:inher
 #price .terms dd{margin:0;font-size:14px;line-height:1.75}
 @media(max-width:1100px){#price .terms{grid-template-columns:1fr 1fr}#price .terms>div{border-bottom:1px solid var(--line)}}
 @media(max-width:760px){#price .terms{grid-template-columns:minmax(0,1fr)}#price .terms>div{border-right:0}}
+#price .est-mi{margin:-8px 0 20px;padding:14px 16px;background:var(--bg);border:1px dashed var(--ink)}
+#price .est-mi-h{margin:0 0 8px;font-size:13px;font-weight:900;letter-spacing:.04em}
+#price .est-mi ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
+#price .est-mi li{font-size:14px;padding:3px 10px;border:1px solid var(--line);background:var(--paper)}
+#price .est-buy{margin:0 0 22px;padding:14px 16px;border-left:4px solid var(--ink);background:var(--paper)}
+#price .est-buy p{margin:0;font-size:15px;line-height:1.8}
+#price .est-buy b{display:block;font-size:16px}

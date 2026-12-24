@@ -236,3 +236,18 @@ footer .lgl a{min-height:44px;display:inline-flex;align-items:center;color:inher
 /* 文字の世界観：マーカー → 寸法線の下線（2026-12-24午後） */
 #price .why-a b{background:none;border-bottom:3px solid #0b0b0b;padding-bottom:1px}
 #promise .pm-b{background:none;border-bottom:3px solid var(--ink);padding-bottom:2px}
+/* うまい・早いを2列に（くり返しを弱める） */
+#price .rs2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,36px);margin-top:clamp(40px,5vw,72px)}
+#price .rs2 .rs{margin:0;display:flex;flex-direction:column}
+#price .rs2 .why-hd{grid-template-columns:minmax(0,1fr);flex:1}
+#price .rs2 .why-a{grid-column:1;grid-row:auto;font-size:clamp(20px,1.7vw,24px)}
+#price .rs2 .rs-f{grid-template-columns:minmax(0,1fr)}
+#price .rs2 .rs-f li{flex-direction:row;align-items:center;gap:16px;padding:14px 20px}
+#price .rs2 .rs-f b{flex:none;width:110px;font-size:clamp(26px,2.2vw,34px)}
+@media(max-width:900px){#price .rs2{grid-template-columns:minmax(0,1fr)}}
+/* チーム：写真が届くまでの表示 */
+#team .pt.ph:has(img[src*="v2/team-c"])::before{content:"写真は準備中";position:absolute;left:8px;top:8px;z-index:3;font-size:12px;font-weight:700;background:#0b0b0b;color:#fff;padding:3px 8px}
+#team .pt.ph{position:relative}
+#price .rs2 .why-hd{align-items:start;align-content:start}
+#team .pt.ph:has(img[src*="v2/team-c"])::before{left:auto;top:auto;right:8px;bottom:12px}
+@media(max-width:760px){#price .rs2 .rs-f b{width:76px;font-size:26px}#price .rs2 .rs-f li{padding:14px 16px;gap:12px}}
